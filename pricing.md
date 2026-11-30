@@ -337,6 +337,11 @@ Turnusnachlass: alle 3 Monate minus 15 %, alle 6 Monate minus 10 %, einmal jähr
 - Infobel: https://www.infobel.com/de/germany/nautilus_facility_cleaning/berlin/DE110619175-017622844636/businessdetails.aspx
 - Hotfrog: https://www.hotfrog.de/company/AaIYxUBocOaTisp2eslx3A/nautilus-facility-cleaning/berlin/building-cleaning-services
 - OpenStreetMap: https://www.openstreetmap.org/node/14420390264
+- Apple Karten: https://maps.apple/p/hG55Y2oW6fH3XI
+- Cylex: https://web2.cylex.de/firma-home/nautilus-facility-cleaning-17277277.html
+- 11880: https://www.11880.com/branchenbuch/berlin/061331911B114007934/
+- unternehmensverzeichnis.org: https://www.unternehmensverzeichnis.org/nautilus-facility-cleaning-berlin-2503387579919
+- North Data: https://www.northdata.de/Nautilus%20Security%20UG,%20Berlin/Amtsgericht%20Charlottenburg%20(Berlin)%20HRB%20282199%20B
 
 Bewertung: 4,9 Sterne bei Google.
 

@@ -17,11 +17,11 @@ if(typeof window.getCkyConsent==='function'){try{anwenden(window.getCkyConsent()
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Glasfassadenreinigung Berlin ab 137 € | Nautilus Facility Cleaning</title>
-<meta name="description" content="Glasfassadenreinigung für Gewerbe in Berlin: Schaufenster und Glasfronten bis ca. 15 m ohne Gerüst, ab 137 €. Antwort in 2 Std., Angebot in 24 Std.">
+<title>Glasfassadenreinigung Berlin ab 3,50 €/m² netto | Nautilus Facility Cleaning</title>
+<meta name="description" content="Glasfassadenreinigung für Gewerbe in Berlin: 3,50 bis 4,50 € je m² netto, bis ca. 15 m ohne Gerüst. Richtpreis sofort im Rechner, Angebot in 24 Std.">
 <link rel="canonical" href="https://nautilus-facility.de/glasreinigung-berlin/">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Glasfassadenreinigung Berlin ab 137 € | Nautilus Facility Cleaning">
+<meta property="og:title" content="Glasfassadenreinigung Berlin ab 3,50 €/m² netto | Nautilus Facility Cleaning">
 <meta property="og:description" content="Schaufenster, Glasfronten und Glasfassaden bis ca. 15 m Arbeitshöhe, ohne Gerüst und ohne Hubbühne, zum verbindlichen Festpreis, auf Wunsch im festen Turnus.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nautilus-facility.de/glasreinigung-berlin/">
@@ -302,8 +302,112 @@ footer .footer-col a{padding-top:5px;padding-bottom:5px}
 .faq-q{min-height:48px}
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:#fff;color:#06101f;padding:10px 16px;border-radius:8px;font-weight:700}.skip-link:focus{left:8px}
 .aip-scroll:focus{outline:2px solid var(--c);outline-offset:2px}
+
+/* glas-rechner-css */
+/* RECHNER (Booking-Card) */
+.booking-card{position:relative;z-index:1;background:var(--ink2);border-radius:var(--r);border:1px solid rgba(255,255,255,.12);box-shadow:var(--sh),0 0 60px rgba(6,182,212,.12);overflow:hidden;scroll-margin-top:100px}
+.bk-header{background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(6,182,212,.05));border-bottom:1px solid var(--bd);padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bk-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:9px}
+.bk-title svg{color:var(--c)}
+.bk-free{font-size:11px;color:var(--green);font-weight:700;white-space:nowrap}
+.bk-body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.bk-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mt);margin-bottom:7px}
+.bk-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--ink3);border:1px solid var(--bd);border-radius:10px;padding:3px}
+.bk-tab{border:0;background:transparent;color:var(--mt);font-size:12px;font-weight:700;padding:9px;border-radius:8px;cursor:pointer;transition:all .2s;min-height:40px}
+.bk-tab[aria-pressed="true"]{background:var(--c);color:var(--ink)}
+.bk-chips{display:flex;gap:6px;flex-wrap:wrap}
+.bk-chip{min-height:38px;min-width:44px;padding:7px 13px;border-radius:100px;border:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--tx);cursor:pointer;background:var(--ink3);transition:all .2s}
+.bk-chip:hover{border-color:rgba(6,182,212,.35)}
+.bk-chip[aria-pressed="true"]{border-color:var(--c);color:var(--c);background:var(--cs)}
+.bk-services{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.bk-svc{border-radius:9px;padding:10px 10px;cursor:pointer;border:1px solid var(--bd);transition:all .2s;background:var(--ink3);text-align:left;color:var(--white)}
+.bk-svc:hover{border-color:rgba(6,182,212,.35)}
+.bk-svc[aria-pressed="true"]{border-color:var(--c);background:var(--cs)}
+.bk-svc-name{font-size:12px;font-weight:700;display:block}
+.bk-svc[aria-pressed="true"] .bk-svc-name{color:var(--c)}
+.bk-svc-hint{font-size:10px;color:var(--mt);margin-top:2px;display:block;line-height:1.35}
+.bk-range{display:flex;align-items:center;gap:10px}
+.bk-range input[type=range]{flex:1;accent-color:var(--c);height:28px}
+.bk-num{width:84px;background:var(--ink3);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;color:var(--white);font-size:15px;font-weight:700;font-family:inherit;text-align:right}
+.bk-num:focus{border-color:var(--c);outline:none}
+.bk-unit{font-size:12px;color:var(--mt)}
+.bk-extras{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bk-extra{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;border:1px solid var(--bd);cursor:pointer;background:var(--ink3);transition:all .2s;text-align:left;color:var(--white);min-height:44px}
+.bk-extra:hover{border-color:rgba(6,182,212,.35)}
+.bk-extra[aria-pressed="true"]{border-color:rgba(6,182,212,.5);background:var(--cs)}
+.bk-extra-check{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--mt);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--ink)}
+.bk-extra-check svg{opacity:0;transition:opacity .15s}
+.bk-extra[aria-pressed="true"] .bk-extra-check{background:var(--c);border-color:var(--c)}
+.bk-extra[aria-pressed="true"] .bk-extra-check svg{opacity:1}
+.bk-extra-name{font-size:11px;font-weight:600;display:block;line-height:1.3}
+.bk-extra[aria-pressed="true"] .bk-extra-name{color:var(--c)}
+.bk-extra-price{font-size:10px;color:var(--mt);display:block}
+.bk-mengen{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.bk-menge{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 8px 7px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--ink3)}
+.bk-menge label{font-size:11px;font-weight:600;line-height:1.3}
+.bk-menge label small{display:block;font-size:10px;color:var(--mt);font-weight:500}
+.bk-menge .bk-num{width:64px;padding:6px 8px;font-size:14px}
+.bk-zwei{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+.bk-price-box{background:var(--ink3);border:1px solid rgba(6,182,212,.25);border-radius:11px;padding:13px 15px;position:relative;overflow:hidden}
+.bk-price-box::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.bk-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.bk-price-lbl{font-size:10px;color:var(--mt);margin-bottom:2px}
+.bk-price-val{font-size:30px;font-weight:900;color:var(--white);letter-spacing:-1px;line-height:1;transition:color .2s}
+.bk-price-val.flash{color:var(--c)}
+.bk-price-unit{font-size:10px;color:var(--mt);margin-top:3px}
+.bk-incl{font-size:10px;color:var(--green);font-weight:600;text-align:right;line-height:1.6}
+.bk-breakdown{margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);font-size:10.5px;color:var(--mt);display:flex;flex-direction:column;gap:2px}
+.bk-breakdown-line{display:flex;justify-content:space-between;gap:10px}
+.bk-breakdown-line span:last-child{white-space:nowrap}
+.bk-breakdown-line.total{color:var(--tx);font-weight:700;margin-top:3px;padding-top:4px;border-top:1px solid var(--bd)}
+.bk-hinweis{font-size:10.5px;color:var(--mt);line-height:1.5;margin-top:6px}
+.bk-btn{background:var(--wa);color:#06101f;border:none;border-radius:10px;padding:12px 16px;font-size:13.5px;font-weight:800;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.bk-btn:hover{background:#22c55e;transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.bk-btn-alt{background:transparent;color:var(--white);border:1px solid rgba(6,182,212,.45);margin-top:-6px}
+.bk-btn-alt:hover{background:var(--cs);border-color:var(--c);box-shadow:0 8px 24px rgba(6,182,212,.2)}
+.bk-sel{width:100%;background:var(--ink3);border:1px solid var(--bd);border-radius:9px;padding:9px 10px;color:var(--white);font-size:14px;font-family:inherit}
+.btn-primary,.form-submit,.step.s-active .step-num,.step.s-done .step-num,.bk-tab[aria-pressed="true"],.rc-badge{color:#000}
+.booking-card{border:1px solid var(--bd);box-shadow:var(--sh)}
+.booking-card{scroll-margin-top:104px}
+/* == Hausstil 16.11.2026: Rechner wie reinigung-nach-auszug-berlin (Pillen, Checkbox-Kacheln, Preisbox) == */
+.bk-body{gap:14px;padding:16px 20px 18px}
+.bk-body>div{min-width:0}
+.bk-label{font-size:11px;margin-bottom:7px}
+.bk-label::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.bk-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bk-tab{min-height:44px;min-width:0;font-family:inherit;line-height:1.2;padding:6px 8px}
+.bk-chip{min-height:44px;font-family:inherit;padding:8px 14px}
+.bk-chip:focus-visible,.bk-tab:focus-visible,.bk-extra:focus-visible,.rk-x-btn:focus-visible,.bk-btn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.bk-hinweis{font-size:12px;margin-top:6px;padding:0}
+.rk-genau{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mt)}
+.bk-num{min-height:44px;font-size:16px;width:84px}
+.bk-extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bk-extra{min-width:0;width:100%;min-height:48px;font-family:inherit}
+.bk-extra-txt{display:block;min-width:0;overflow-wrap:anywhere}
+.bk-extra-check{font-size:10px;font-weight:900;line-height:1}
+.bk-extra[aria-pressed="true"] .bk-extra-check::after,.rk-x-btn[aria-pressed="true"] .bk-extra-check::after{content:"✓"}
+.rk-x-btn[aria-pressed="true"] .bk-extra-check{background:var(--c);border-color:var(--c)}
+.rk-x-btn[aria-pressed="true"] .bk-extra-name{color:var(--c)}
+.rk-x-menge .bk-num{width:72px}
+.bk-price-lbl,.bk-price-unit{font-size:11px}
+.bk-price-val{font-size:32px}
+.bk-price-val.klein{font-size:17px;font-weight:800;letter-spacing:0;line-height:1.3}
+.bk-incl{font-size:11px;flex:none}
+.bk-breakdown{font-size:12px}
+.bk-btn{min-height:48px;text-decoration:none;text-align:center;line-height:1.2}
+.bk-btn-alt{margin-top:-4px}
+@media(max-width:600px){.bk-label{font-size:11px}.bk-svc-hint,.bk-extra-name,.bk-extra-price,.bk-chip,.bk-menge label{font-size:12px}.bk-breakdown,.bk-hinweis{font-size:12px}}
+@media(max-width:480px){.bk-svc{padding:9px 8px}.bk-svc-hint{font-size:10.5px}.bk-extras,.bk-mengen{grid-template-columns:1fr}.bk-zwei{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bk-price-val,.bk-chip,.bk-tab,.bk-extra,.bk-extra-check,.bk-btn{transition:none}.bk-btn:hover{transform:none}}
+.booking-card{--wa:#25d366;--cb:#22d3ee;--cd:#0891b2;--ink4:#16294a;text-align:left}
+.booking-card .bk-chips{margin:0}
+.booking-card [hidden]{display:none!important}
+.glas-rk-note{font-size:12px;color:var(--mt);line-height:1.5}
+@media(max-width:480px){#glas-rechner .bk-chips[aria-labelledby="lb-qm"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#glas-rechner .bk-chips[aria-labelledby="lb-qm"] .bk-chip{text-align:center}}
+@media(max-width:400px){#glas-rechner .bk-body{padding:14px 12px 16px}#glas-rechner .bk-header{padding:13px 12px}#glas-rechner .bk-extras{grid-template-columns:minmax(0,1fr)}}
+
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was kostet die Glasreinigung für Gewerbe in Berlin?","acceptedAnswer":{"@type":"Answer","text":"Gewerbliche Glasreinigung in Berlin kostet bei uns ab 137 EUR inklusive MwSt. für eine Ladenfront und ab 290 EUR für eine zweigeschossige Glasfront. Bei großen Glasfassaden kalkulieren wir nach Fläche, als Richtwert 3,50 bis 4,50 EUR je m² netto, das entspricht 4,17 bis 5,36 EUR brutto, je nach Zugänglichkeit und Verschmutzung. Der Mindestauftragswert je Einsatz beträgt 137 EUR brutto. Jedes Objekt bekommt einen verbindlichen Festpreis, den Sie vorab schriftlich erhalten, ohne Nachforderungen und ohne Stundenzettel."}},{"@type":"Question","name":"Was kostet Schaufensterreinigung in Berlin?","acceptedAnswer":{"@type":"Answer","text":"Eine Ladenfront beginnt bei Nautilus Facility Cleaning bei 137 EUR brutto je Einsatz, eine zweigeschossige Glasfront bei 290 EUR. Grundlage sind 3,50 bis 4,50 EUR je m² netto, abgerechnet wird die einmal gemessene Glasfläche, nicht beide Seiten. Im Turnus alle drei Monate sinkt der Preis um 15 %, halbjährlich um 10 %."}},{"@type":"Question","name":"Wie oft sollte gewerbliches Glas gereinigt werden?","acceptedAnswer":{"@type":"Answer","text":"Ladengeschäfte, Schaufenster und Autohäuser reinigen wir in der Regel alle drei Monate, Büros, Praxen, Ärztehäuser und Treppenhausverglasungen alle sechs Monate, Fensterbänder und Nebenflächen einmal jährlich. Wir empfehlen den Rhythmus, den Ihr Objekt braucht, nicht den teuersten."}},{"@type":"Question","name":"Bis zu welcher Höhe reinigen Sie Glasflächen ohne Gerüst?","acceptedAnswer":{"@type":"Answer","text":"Mit unserem Reinwasser-Teleskopsystem reinigen wir Glasflächen bis etwa 15 m Arbeitshöhe vom Boden aus, das entspricht im Neubau ungefähr dem vierten, im Altbau etwa dem dritten Obergeschoss. Auch verglaste Treppentürme, Glastürme und Foyer-Verglasungen liegen damit im Arbeitsbereich. Für Sie entfallen damit die Kosten für Gerüst oder Hubarbeitsbühne vollständig."}},{"@type":"Question","name":"Was ist Reinwasser und warum trocknet es streifenfrei?","acceptedAnswer":{"@type":"Answer","text":"Reinwasser ist entmineralisiertes Wasser, dem Kalk und Salze entzogen wurden. Da keine Mineralien zurückbleiben, trocknet es schlierenfrei und streifenfrei ab, ganz ohne Chemie und ohne Abziehen. Das Ergebnis bleibt außen deutlich länger sauber als bei klassischer Reinigung."}},{"@type":"Question","name":"Reinigen Sie auch die Innenseiten der Glasflächen?","acceptedAnswer":{"@type":"Answer","text":"Standard ist die Reinigung der Außenseiten, dort entsteht durch Wetter, Straßenstaub und Pollen die Verschmutzung. Innenseiten reinigen wir auf Wunsch mit, ebenerdig sind sie direkt zubuchbar. Höher gelegene Innenflächen kalkulieren wir nach einer kurzen Besichtigung."}},{"@type":"Question","name":"Wie schnell erhalte ich ein Angebot für die Glasreinigung?","acceptedAnswer":{"@type":"Answer","text":"Senden Sie uns zwei bis drei Fotos Ihrer Glasflächen per WhatsApp, dann erhalten Sie Ihr schriftliches Festpreisangebot innerhalb von 24 Stunden, oft schneller. Nach einer Besichtigung vor Ort liegt das Angebot ebenfalls innerhalb von 24 Stunden vor. Auf jede Anfrage antworten wir innerhalb von 2 Stunden."}},{"@type":"Question","name":"Stört die Glasreinigung meinen Geschäftsbetrieb?","acceptedAnswer":{"@type":"Answer","text":"Nein. Wir reinigen im laufenden Betrieb, ohne Lärm, ohne Chemiegeruch und ohne Absperrung. Auf Wunsch kommen wir vor Ladenöffnung oder nach Geschäftsschluss, dann ist Ihre Glasfront sauber, bevor die ersten Kunden da sind."}},{"@type":"Question","name":"Wie lange dauert die Schaufensterreinigung eines Ladengeschäfts?","acceptedAnswer":{"@type":"Answer","text":"Eine typische Ladenfront mit 15 bis 30 m² Glasfläche ist in etwa 45 bis 90 Minuten fertig, Rahmen und Falze inklusive. Größere Glasfassaden über mehrere Etagen planen wir mit einem halben bis ganzen Arbeitstag."}},{"@type":"Question","name":"Reinigen Sie auch Rahmen, Falze und Fensterbänke mit?","acceptedAnswer":{"@type":"Answer","text":"Ja, Rahmenreinigung ist bei jedem Auftrag inklusive. Wir reinigen Rahmen, Falze, Dichtungen und Fensterbänke der bearbeiteten Elemente mit, denn Schmutz aus dem Falz läuft sonst bei jedem Regen wieder über die saubere Scheibe."}},{"@type":"Question","name":"Reinigen Sie auch Glasdächer, Vordächer und Wintergärten?","acceptedAnswer":{"@type":"Answer","text":"Ja. Glasvordächer und Glasdächer an Gewerbeobjekten reinigen wir mit demselben Reinwasserverfahren vom Boden aus. Für private Wintergärten und Terrassendächer haben wir eigene Festpreise auf unseren Seiten zur Wintergartenreinigung und Glasdachreinigung."}},{"@type":"Question","name":"Reinigen Sie auch Putz- oder Steinfassaden?","acceptedAnswer":{"@type":"Answer","text":"Nein. Wir reinigen Glasflächen, Rahmen und Glasfassaden. Putz-, Klinker- und Steinfassaden sowie Algen- oder Graffitientfernung gehören nicht zu unserem Leistungsumfang, dafür sind Fassadensanierer die richtigen Ansprechpartner."}},{"@type":"Question","name":"In welchen Berliner Bezirken reinigen Sie Glasflächen?","acceptedAnswer":{"@type":"Answer","text":"In ganz Berlin, in allen zwölf Bezirken, die Anfahrt innerhalb der Stadtgrenze ist im Festpreis enthalten. Unser Schwerpunkt liegt im Osten und Nordosten: Lichtenberg, Marzahn-Hellersdorf, Hohenschönhausen, Pankow, Weißensee, Prenzlauer Berg und Friedrichshain. Das nahe Brandenburger Umland bedienen wir gegen eine Anfahrtspauschale von 40 EUR."}},{"@type":"Question","name":"Ist eine Besichtigung vor Ort notwendig?","acceptedAnswer":{"@type":"Answer","text":"Bei Ladengeschäften und einzelnen Glasfronten genügen uns Fotos für einen verbindlichen Festpreis. Bei mehreren Etagen, mehreren Fassaden oder Sonderverglasung kommen wir kostenfrei zur kurzen Besichtigung, das Angebot folgt dann innerhalb von 24 Stunden."}},{"@type":"Question","name":"Sind Sie versichert und stellen Sie eine ordentliche Rechnung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Wir sind betriebshaftpflichtversichert und rechnen als eingetragenes Unternehmen mit ausgewiesener MwSt. ab. Bezahlt wird per Überweisung nach der gemeinsamen Abnahme, Nacharbeit ist dabei kostenfrei."}},{"@type":"Question","name":"Können wir die Reinigungskosten steuerlich geltend machen?","acceptedAnswer":{"@type":"Answer","text":"Für Unternehmen sind Reinigungskosten in voller Höhe als Betriebsausgabe abzugsfähig. Die ausgewiesene Mehrwertsteuer ziehen Sie als Vorsteuer ab, sofern Sie vorsteuerabzugsberechtigt sind; Arztpraxen, WEGs und Vermieter von Wohnraum sind das meist nicht. Die Rechnung weist die Mehrwertsteuer gesondert aus, auf Wunsch mit Ihrer Kostenstelle."}},{"@type":"Question","name":"Welche Leistungen deckt der Preis ab?","acceptedAnswer":{"@type":"Answer","text":"Der genannte Betrag deckt alles ab, was zur Ausführung nötig ist: Personal, Reinigungsmittel, Maschinen, Anfahrt in Berlin und die kostenfreie Nachbesserung, falls Sie etwas beanstanden. Nachträgliche Positionen entstehen nur, wenn Sie zusätzliche Leistungen ausdrücklich beauftragen."}},{"@type":"Question","name":"Bringen Sie Reinigungsmittel und Geräte mit?","acceptedAnswer":{"@type":"Answer","text":"Ja, wir bringen alles mit: Reinigungsmittel, Geräte, Tücher und bei Glasarbeiten das Reinwasser-Teleskopsystem. Mittel und Geräte müssen Sie nicht bereitstellen. Benötigt wird nur ein Wasseranschluss, Strom brauchen wir nicht. Das Material ist im Festpreis enthalten."}},{"@type":"Question","name":"Wie wird die Qualität kontrolliert?","acceptedAnswer":{"@type":"Answer","text":"Jeder Einsatz wird im Dashboard dokumentiert und ist für Sie einsehbar, mit Datum, Objekt und Umfang. Auffälligkeiten und Schäden am Objekt erfassen wir vor Ort mit Foto und melden sie Ihnen. Beanstandungen arbeiten wir kostenfrei nach."}},{"@type":"Question","name":"Muss jemand von uns während der Reinigung anwesend sein?","acceptedAnswer":{"@type":"Answer","text":"Nein. Nach der ersten Einweisung arbeiten wir eigenständig, in der Regel außerhalb Ihrer Betriebszeiten. Schlüssel und Zugangsdaten werden schriftlich protokolliert. Jeder Einsatz wird digital dokumentiert, sodass Sie auch ohne Anwesenheit sehen, was wann gereinigt wurde."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was kostet die Glasreinigung für Gewerbe in Berlin?","acceptedAnswer":{"@type":"Answer","text":"Gewerbliche Glasreinigung in Berlin kostet bei uns 3,50 EUR je m² netto im Erdgeschoss, 4,00 EUR bis 2 Etagen und 4,50 EUR für Glasfassaden ab 3 Etagen bis ca. 15 m Höhe. Gemessen wird eine Seite, Rahmen, Falze und die Anfahrt in Berlin sind enthalten. Eine Ladenfront mit 30 m² liegt beim Mindestauftrag von 115,13 EUR netto (137,00 EUR brutto), eine Glasfront mit 60 m² über 2 Etagen bei 240 EUR netto. Den genauen Richtpreis zeigt der Rechner oben, den verbindlichen Festpreis erhalten Sie schriftlich, ohne Nachforderungen und ohne Stundenzettel."}},{"@type":"Question","name":"Was kostet Schaufensterreinigung in Berlin?","acceptedAnswer":{"@type":"Answer","text":"Eine Ladenfront im Erdgeschoss kostet bei Nautilus Facility Cleaning 3,50 EUR je m² netto, mindestens 115,13 EUR netto (137,00 EUR brutto) je Einsatz. Abgerechnet wird die einmal gemessene Glasfläche, nicht beide Seiten. Innenseiten ebenerdig kosten 50 % des Außenpreises zusätzlich. Im Turnus alle drei Monate sinkt der Preis um 15 %, halbjährlich um 10 %."}},{"@type":"Question","name":"Wie oft sollte gewerbliches Glas gereinigt werden?","acceptedAnswer":{"@type":"Answer","text":"Ladengeschäfte, Schaufenster und Autohäuser reinigen wir in der Regel alle drei Monate, Büros, Praxen, Ärztehäuser und Treppenhausverglasungen alle sechs Monate, Fensterbänder und Nebenflächen einmal jährlich. Wir empfehlen den Rhythmus, den Ihr Objekt braucht, nicht den teuersten."}},{"@type":"Question","name":"Bis zu welcher Höhe reinigen Sie Glasflächen ohne Gerüst?","acceptedAnswer":{"@type":"Answer","text":"Mit unserem Reinwasser-Teleskopsystem reinigen wir Glasflächen bis etwa 15 m Arbeitshöhe vom Boden aus, das entspricht im Neubau ungefähr dem vierten, im Altbau etwa dem dritten Obergeschoss. Auch verglaste Treppentürme, Glastürme und Foyer-Verglasungen liegen damit im Arbeitsbereich. Für Sie entfallen damit die Kosten für Gerüst oder Hubarbeitsbühne vollständig."}},{"@type":"Question","name":"Was ist Reinwasser und warum trocknet es streifenfrei?","acceptedAnswer":{"@type":"Answer","text":"Reinwasser ist entmineralisiertes Wasser, dem Kalk und Salze entzogen wurden. Da keine Mineralien zurückbleiben, trocknet es schlierenfrei und streifenfrei ab, ganz ohne Chemie und ohne Abziehen. Das Ergebnis bleibt außen deutlich länger sauber als bei klassischer Reinigung."}},{"@type":"Question","name":"Reinigen Sie auch die Innenseiten der Glasflächen?","acceptedAnswer":{"@type":"Answer","text":"Standard ist die Reinigung der Außenseiten, dort entsteht durch Wetter, Straßenstaub und Pollen die Verschmutzung. Innenseiten reinigen wir auf Wunsch mit, ebenerdig sind sie direkt zubuchbar. Höher gelegene Innenflächen kalkulieren wir nach einer kurzen Besichtigung."}},{"@type":"Question","name":"Wie schnell erhalte ich ein Angebot für die Glasreinigung?","acceptedAnswer":{"@type":"Answer","text":"Senden Sie uns zwei bis drei Fotos Ihrer Glasflächen per WhatsApp, dann erhalten Sie Ihr schriftliches Festpreisangebot innerhalb von 24 Stunden, oft schneller. Nach einer Besichtigung vor Ort liegt das Angebot ebenfalls innerhalb von 24 Stunden vor. Auf jede Anfrage antworten wir innerhalb von 2 Stunden."}},{"@type":"Question","name":"Stört die Glasreinigung meinen Geschäftsbetrieb?","acceptedAnswer":{"@type":"Answer","text":"Nein. Wir reinigen im laufenden Betrieb, ohne Lärm, ohne Chemiegeruch und ohne Absperrung. Auf Wunsch kommen wir vor Ladenöffnung oder nach Geschäftsschluss, dann ist Ihre Glasfront sauber, bevor die ersten Kunden da sind."}},{"@type":"Question","name":"Wie lange dauert die Schaufensterreinigung eines Ladengeschäfts?","acceptedAnswer":{"@type":"Answer","text":"Eine typische Ladenfront mit 15 bis 30 m² Glasfläche ist in etwa 45 bis 90 Minuten fertig, Rahmen und Falze inklusive. Größere Glasfassaden über mehrere Etagen planen wir mit einem halben bis ganzen Arbeitstag."}},{"@type":"Question","name":"Reinigen Sie auch Rahmen, Falze und Fensterbänke mit?","acceptedAnswer":{"@type":"Answer","text":"Ja, Rahmenreinigung ist bei jedem Auftrag inklusive. Wir reinigen Rahmen, Falze, Dichtungen und Fensterbänke der bearbeiteten Elemente mit, denn Schmutz aus dem Falz läuft sonst bei jedem Regen wieder über die saubere Scheibe."}},{"@type":"Question","name":"Reinigen Sie auch Glasdächer, Vordächer und Wintergärten?","acceptedAnswer":{"@type":"Answer","text":"Ja. Glasvordächer und Glasdächer an Gewerbeobjekten reinigen wir mit demselben Reinwasserverfahren vom Boden aus. Für private Wintergärten und Terrassendächer haben wir eigene Festpreise auf unseren Seiten zur Wintergartenreinigung und Glasdachreinigung."}},{"@type":"Question","name":"Reinigen Sie auch Putz- oder Steinfassaden?","acceptedAnswer":{"@type":"Answer","text":"Nein. Wir reinigen Glasflächen, Rahmen und Glasfassaden. Putz-, Klinker- und Steinfassaden sowie Algen- oder Graffitientfernung gehören nicht zu unserem Leistungsumfang, dafür sind Fassadensanierer die richtigen Ansprechpartner."}},{"@type":"Question","name":"In welchen Berliner Bezirken reinigen Sie Glasflächen?","acceptedAnswer":{"@type":"Answer","text":"In ganz Berlin, in allen zwölf Bezirken, die Anfahrt innerhalb der Stadtgrenze ist im Festpreis enthalten. Unser Schwerpunkt liegt im Osten und Nordosten: Lichtenberg, Marzahn-Hellersdorf, Hohenschönhausen, Pankow, Weißensee, Prenzlauer Berg und Friedrichshain. Das nahe Brandenburger Umland bedienen wir gegen eine Anfahrtspauschale von 40 EUR."}},{"@type":"Question","name":"Ist eine Besichtigung vor Ort notwendig?","acceptedAnswer":{"@type":"Answer","text":"Bei Ladengeschäften und einzelnen Glasfronten genügen uns Fotos für einen verbindlichen Festpreis. Bei mehreren Etagen, mehreren Fassaden oder Sonderverglasung kommen wir kostenfrei zur kurzen Besichtigung, das Angebot folgt dann innerhalb von 24 Stunden."}},{"@type":"Question","name":"Sind Sie versichert und stellen Sie eine ordentliche Rechnung?","acceptedAnswer":{"@type":"Answer","text":"Ja. Wir sind betriebshaftpflichtversichert und rechnen als eingetragenes Unternehmen mit ausgewiesener MwSt. ab. Bezahlt wird per Überweisung nach der gemeinsamen Abnahme, Nacharbeit ist dabei kostenfrei."}},{"@type":"Question","name":"Können wir die Reinigungskosten steuerlich geltend machen?","acceptedAnswer":{"@type":"Answer","text":"Für Unternehmen sind Reinigungskosten in voller Höhe als Betriebsausgabe abzugsfähig. Die ausgewiesene Mehrwertsteuer ziehen Sie als Vorsteuer ab, sofern Sie vorsteuerabzugsberechtigt sind; Arztpraxen, WEGs und Vermieter von Wohnraum sind das meist nicht. Die Rechnung weist die Mehrwertsteuer gesondert aus, auf Wunsch mit Ihrer Kostenstelle."}},{"@type":"Question","name":"Welche Leistungen deckt der Preis ab?","acceptedAnswer":{"@type":"Answer","text":"Der genannte Betrag deckt alles ab, was zur Ausführung nötig ist: Personal, Reinigungsmittel, Maschinen, Anfahrt in Berlin und die kostenfreie Nachbesserung, falls Sie etwas beanstanden. Nachträgliche Positionen entstehen nur, wenn Sie zusätzliche Leistungen ausdrücklich beauftragen."}},{"@type":"Question","name":"Bringen Sie Reinigungsmittel und Geräte mit?","acceptedAnswer":{"@type":"Answer","text":"Ja, wir bringen alles mit: Reinigungsmittel, Geräte, Tücher und bei Glasarbeiten das Reinwasser-Teleskopsystem. Mittel und Geräte müssen Sie nicht bereitstellen. Benötigt wird nur ein Wasseranschluss, Strom brauchen wir nicht. Das Material ist im Festpreis enthalten."}},{"@type":"Question","name":"Wie wird die Qualität kontrolliert?","acceptedAnswer":{"@type":"Answer","text":"Jeder Einsatz wird im Dashboard dokumentiert und ist für Sie einsehbar, mit Datum, Objekt und Umfang. Auffälligkeiten und Schäden am Objekt erfassen wir vor Ort mit Foto und melden sie Ihnen. Beanstandungen arbeiten wir kostenfrei nach."}},{"@type":"Question","name":"Muss jemand von uns während der Reinigung anwesend sein?","acceptedAnswer":{"@type":"Answer","text":"Nein. Nach der ersten Einweisung arbeiten wir eigenständig, in der Regel außerhalb Ihrer Betriebszeiten. Schlüssel und Zugangsdaten werden schriftlich protokolliert. Jeder Einsatz wird digital dokumentiert, sodass Sie auch ohne Anwesenheit sehen, was wann gereinigt wurde."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://nautilus-facility.de/"},{"@type":"ListItem","position":2,"name":"Glasreinigung Berlin","item":"https://nautilus-facility.de/glasreinigung-berlin/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://nautilus-facility.de/glasreinigung-berlin/#service","name":"Glasreinigung Berlin","alternateName":"Glasfassadenreinigung Berlin","serviceType":"Glasreinigung für Gewerbe","url":"https://nautilus-facility.de/glasreinigung-berlin/","description":"Glasreinigung in Berlin für Gewerbe: Schaufenster, Glasfronten, Glasfassaden und Fensterbänder bis ca. 15 m Arbeitshöhe, ohne Gerüst und ohne Hubarbeitsbühne, per Reinwasser-Teleskopsystem zum verbindlichen Festpreis, auf Wunsch im festen Turnus.","areaServed":[{"@type":"City","name":"Berlin"},{"@type":"City","name":"Lichtenberg"},{"@type":"City","name":"Marzahn-Hellersdorf"},{"@type":"City","name":"Berlin-Mitte"},{"@type":"City","name":"Prenzlauer Berg"},{"@type":"City","name":"Friedrichshain-Kreuzberg"},{"@type":"City","name":"Pankow"}],"offers":{"@type":"Offer","priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","minPrice":137,"priceCurrency":"EUR"}},"provider":{"@id":"https://nautilus-facility.de/#organization"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Glas- und Fassadenreinigung für Gewerbe Berlin","serviceType":"Glasfassadenreinigung, Schaufensterreinigung, Rahmenreinigung, Unterhaltsglasreinigung","provider":{"@id":"https://nautilus-facility.de/#organization"},"areaServed":[{"@type":"City","name":"Berlin"},{"@type":"City","name":"Lichtenberg"},{"@type":"City","name":"Alt-Friedrichsfelde"},{"@type":"City","name":"Marzahn"},{"@type":"City","name":"Alt-Hohenschönhausen"},{"@type":"City","name":"Neu-Hohenschönhausen"},{"@type":"City","name":"Pankow"},{"@type":"City","name":"Weißensee"},{"@type":"City","name":"Prenzlauer Berg"},{"@type":"City","name":"Friedrichshain"},{"@type":"City","name":"Hellersdorf"},{"@type":"City","name":"Köpenick"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Glasreinigungsleistungen für Gewerbe","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Schaufenster und Ladenfronten"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Glasfassaden und Fensterbänder"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Glastüren, Windfänge und Automatiktüren"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Glastrennwände und Vitrinen"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Glasdächer und Vordächer"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sonderverglasung (Sprossen-, Kasten-, Lamellenfenster)"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Rahmen, Falze und Fensterbänke"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Spiegel- und Edelstahlflächen im Eingangsbereich"}}]}}</script>
@@ -431,10 +535,10 @@ table.rhythmus-table{width:100%;border-collapse:collapse;background:var(--ink2)}
 <style>/* nfc-foto */.nfc-foto{max-width:420px;margin:28px auto 8px;text-align:center}.nfc-foto img{width:100%;height:auto;border-radius:14px;border:1px solid var(--bd);display:block}.nfc-foto figcaption{font-size:13.5px;color:var(--mt);line-height:1.55;margin-top:10px}</style>
 
 <link rel="icon" type="image/png" sizes="32x32" href="https://nautilus-facility.de/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="https://nautilus-facility.de/android-chrome-192x192.png"><link rel="apple-touch-icon" href="https://nautilus-facility.de/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://nautilus-facility.de/glasreinigung-berlin/#webpage","url":"https://nautilus-facility.de/glasreinigung-berlin/","name":"Glasfassadenreinigung Berlin ab 137 € | Nautilus Facility Cleaning","description":"Glasfassadenreinigung für Gewerbe in Berlin: Schaufenster und Glasfronten bis ca. 15 m ohne Gerüst, ab 137 €. Antwort in 2 Std., Angebot in 24 Std.","dateModified":"2026-10-25","inLanguage":"de-DE","isPartOf":{"@id":"https://nautilus-facility.de/#website"},"publisher":{"@id":"https://nautilus-facility.de/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".faq-a-inner",".seo-section p"]},"author":{"@id":"https://nautilus-facility.de/ueber-uns/#philipp-de-boer"},"about":{"@id":"https://nautilus-facility.de/glasreinigung-berlin/#service"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://nautilus-facility.de/glasreinigung-berlin/#webpage","url":"https://nautilus-facility.de/glasreinigung-berlin/","name":"Glasfassadenreinigung Berlin ab 3,50 €/m² netto | Nautilus Facility Cleaning","description":"Glasfassadenreinigung für Gewerbe in Berlin: 3,50 bis 4,50 € je m² netto, bis ca. 15 m ohne Gerüst. Richtpreis sofort im Rechner, Angebot in 24 Std.","dateModified":"2026-10-25","inLanguage":"de-DE","isPartOf":{"@id":"https://nautilus-facility.de/#website"},"publisher":{"@id":"https://nautilus-facility.de/#organization"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".faq-a-inner",".seo-section p"]},"author":{"@id":"https://nautilus-facility.de/ueber-uns/#philipp-de-boer"},"about":{"@id":"https://nautilus-facility.de/glasreinigung-berlin/#service"}}</script>
 <!-- ai-seo:review -->
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Markus L."},"reviewBody":"Das Team von Nautilus war heute für die Fensterreinigung bei uns im Büro. Ging alles super schnell und die Leute vor Ort waren echt freundlich. Fenster sind wieder top und komplett streifenfrei.","inLanguage":"de-DE","itemReviewed":{"@id":"https://nautilus-facility.de/#organization"}},{"@context":"https://schema.org","@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Thomas M."},"reviewBody":"Super Service! Schnell, pünktlich und das Ergebnis ist perfekt. Wir sind rundum zufrieden mit Nautilus und werden definitiv weiter mit ihnen arbeiten.","inLanguage":"de-DE","itemReviewed":{"@id":"https://nautilus-facility.de/#organization"}},{"@context":"https://schema.org","@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"author":{"@type":"Person","name":"Rino E."},"reviewBody":"Auf der Suche nach einer zuverlässigen Gebäudereinigung für unser 50 qm Büro sind wir auf Nautilus Facility Cleaning gestoßen. Von der ersten Kontaktaufnahme bis zur eigentlichen Reinigung lief alles reibungslos und hochprofessionell. Unsere Räumlichkeiten strahlen wieder und auch schwierige Ecken wurden makellos gesäubert.","inLanguage":"de-DE","itemReviewed":{"@id":"https://nautilus-facility.de/#organization"}}]</script>
-<!-- ai-seo:entity --><!-- ai-seo:fanout --><!-- ai-seo:fanout2 --><!-- ai-seo:entity2 --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Glasfassadenreinigung Berlin ab 137 € | Nautilus Facility Cleaning"><meta name="twitter:description" content="Schaufenster, Glasfronten und Glasfassaden bis ca. 15 m Arbeitshöhe, ohne Gerüst und ohne Hubbühne, zum verbindlichen Festpreis, auf Wunsch im festen Turnus."><meta name="twitter:image" content="https://nautilus-facility.de/images/og-gewerbe.jpg"><!-- ai-seo:tech --><!-- ai-seo:offers3 -->
+<!-- ai-seo:entity --><!-- ai-seo:fanout --><!-- ai-seo:fanout2 --><!-- ai-seo:entity2 --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Glasfassadenreinigung Berlin ab 3,50 €/m² netto | Nautilus Facility Cleaning"><meta name="twitter:description" content="Schaufenster, Glasfronten und Glasfassaden bis ca. 15 m Arbeitshöhe, ohne Gerüst und ohne Hubbühne, zum verbindlichen Festpreis, auf Wunsch im festen Turnus."><meta name="twitter:image" content="https://nautilus-facility.de/images/og-gewerbe.jpg"><!-- ai-seo:tech --><!-- ai-seo:offers3 -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","name":"Preise und Festpreise von Nautilus Facility Cleaning","url":"https://nautilus-facility.de/glasreinigung-berlin/","provider":{"@id":"https://nautilus-facility.de/#organization"},"itemListElement":[{"@type":"Offer","name":"Fensterreinigung 1 bis 5 Fenster, innen und außen","price":"89","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 1 bis 5 Fenster","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 6 bis 10 Fenster, innen und außen","price":"137","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 6 bis 10 Fenster","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 11 bis 15 Fenster, innen und außen","price":"184","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 11 bis 15 Fenster","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 16 bis 20 Fenster, innen und außen","price":"256","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 16 bis 20 Fenster","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 21 bis 25 Fenster, innen und außen","price":"321","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 21 bis 25 Fenster","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 1 bis 5 Fenster im Halbjahres-Rhythmus, je Termin","price":"80","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 1 bis 5 Fenster im Halbjahres-Rhythmus","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 6 bis 10 Fenster im Halbjahres-Rhythmus, je Termin","price":"123","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 6 bis 10 Fenster im Halbjahres-Rhythmus","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 11 bis 15 Fenster im Halbjahres-Rhythmus, je Termin","price":"166","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 11 bis 15 Fenster im Halbjahres-Rhythmus","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 16 bis 20 Fenster im Halbjahres-Rhythmus, je Termin","price":"230","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 16 bis 20 Fenster im Halbjahres-Rhythmus","areaServed":{"@type":"City","name":"Berlin"}}},{"@type":"Offer","name":"Fensterreinigung 21 bis 25 Fenster im Halbjahres-Rhythmus, je Termin","price":"289","priceCurrency":"EUR","valueAddedTaxIncluded":true,"availability":"https://schema.org/InStock","priceValidUntil":"2027-08-22","itemOffered":{"@type":"Service","name":"Fensterreinigung 21 bis 25 Fenster im Halbjahres-Rhythmus","areaServed":{"@type":"City","name":"Berlin"}}}]}</script>
 <!-- ai-seo:entity4 --><!-- ai-seo:entity5 --><!-- ai-seo:entity6 --><!-- ai-seo:entity7 --><!-- ai-seo:entity8 --><!-- ai-seo:entity9 --><style>/* h1-lang 18.10.2026: laengere H1 mit Keyword */@media(min-width:421px){.hero h1{font-size:clamp(34px,3.6vw,46px)}}</style>
 <style>/* nfc-einsaetze */.einsatz-section{padding:8px 24px 56px}.einsatz-wrap{max-width:760px;margin:0 auto;text-align:center}.einsatz-wrap h2{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-1px;margin:0 0 8px}.einsatz-sub{font-size:13.5px;color:var(--mt);margin:0 0 18px}.nfc-carousel{position:relative;max-width:430px;margin:0 auto;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--bd);background:#0b1220}.nfc-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease}.nfc-carousel img.on{opacity:1}.nfc-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;z-index:2}.nfc-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);border:0;padding:0;cursor:pointer}.nfc-dot.on{background:#fff}@media(prefers-reduced-motion:reduce){.nfc-carousel img{transition:none}}</style>
@@ -477,77 +581,7 @@ table.rhythmus-table{width:100%;border-collapse:collapse;background:var(--ink2)}
       </div>
     </div>
     <div class="hero-right reveal">
-      <div class="konf-glow"></div>
-      <div class="konf-box" id="glas-konf">
-        <div class="konf-title">Ihre Anfrage in 4 Schritten</div>
-        <div class="konf-sub">In vier Klicks zu Ihrer Anfrage. Danach erhalten Sie Ihren schriftlichen, verbindlichen Festpreis.</div>
-        <div class="konf-progress" id="konf-progress">
-          <div class="konf-progress-step active" data-step="1"><span>1</span></div>
-          <div class="konf-progress-line"></div>
-          <div class="konf-progress-step" data-step="2"><span>2</span></div>
-          <div class="konf-progress-line"></div>
-          <div class="konf-progress-step" data-step="3"><span>3</span></div>
-          <div class="konf-progress-line"></div>
-          <div class="konf-progress-step" data-step="4"><span>4</span></div>
-        </div>
-
-        <div class="konf-panel active" id="konf-panel-1" data-step="1">
-          <div class="konf-label">1. Objektart</div>
-          <div class="konf-cards" id="konf-objekt">
-            <button type="button" class="konf-card" data-val="Ladengeschäft"><span class="konf-card-check">✓</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11a1 1 0 001 1h14a1 1 0 001-1V9"/><path d="M9 21v-6h6v6"/></svg><span>Ladengeschäft</span></button>
-            <button type="button" class="konf-card" data-val="Autohaus/Showroom"><span class="konf-card-check">✓</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l2-6-3-1-2-4H8L6 10l-3 1z"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg><span>Autohaus/Showroom</span></button>
-            <button type="button" class="konf-card" data-val="Büro oder Praxis"><span class="konf-card-check">✓</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg><span>Büro oder Praxis</span></button>
-            <button type="button" class="konf-card" data-val="Hausverwaltung"><span class="konf-card-check">✓</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg><span>Hausverwaltung</span></button>
-            <button type="button" class="konf-card" data-val="Anderes Objekt"><span class="konf-card-check">✓</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Anderes Objekt</span></button>
-          </div>
-          <div class="konf-nav"><span></span><button type="button" class="konf-next" data-goto="2">Weiter →</button></div>
-        </div>
-
-        <div class="konf-panel" id="konf-panel-2" data-step="2">
-          <div class="konf-label">2. Umfang <span class="konf-hint">(Mehrfachauswahl möglich)</span></div>
-          <div class="konf-chips" id="konf-umfang">
-            <button type="button" class="konf-chip" data-val="Schaufenster/Ladenfront">Schaufenster/Ladenfront</button>
-            <button type="button" class="konf-chip" data-val="Glasfront/Fassade bis 2 Etagen">Glasfront/Fassade bis 2 Etagen</button>
-            <button type="button" class="konf-chip" data-val="Glasfassade 3 Etagen oder mehr">Glasfassade 3 Etagen oder mehr</button>
-            <button type="button" class="konf-chip" data-val="Fensterbänder/Einzelfenster">Fensterbänder/Einzelfenster</button>
-            <button type="button" class="konf-chip" data-val="Treppenhausverglasung">Treppenhausverglasung</button>
-          </div>
-          <div class="konf-nav"><button type="button" class="konf-back" data-goto="1">← Zurück</button><button type="button" class="konf-next" data-goto="3">Weiter →</button></div>
-        </div>
-
-        <div class="konf-panel" id="konf-panel-3" data-step="3">
-          <div class="konf-label">3. Seiten</div>
-          <div class="konf-cards konf-cards-2" id="konf-seiten">
-            <button type="button" class="konf-card konf-card-wide" data-val="Nur Außenseiten (Standard)"><span class="konf-card-check">✓</span><span>Nur Außenseiten (Standard)</span></button>
-            <button type="button" class="konf-card konf-card-wide" data-val="Außen und Innen"><span class="konf-card-check">✓</span><span>Außen und Innen</span></button>
-          </div>
-          <div class="konf-nav"><button type="button" class="konf-back" data-goto="2">← Zurück</button><button type="button" class="konf-next" data-goto="4">Weiter →</button></div>
-        </div>
-
-        <div class="konf-panel" id="konf-panel-4" data-step="4">
-          <div class="konf-label">4. Rhythmus</div>
-          <div class="konf-chips" id="konf-rhythmus">
-            <button type="button" class="konf-chip" data-val="einmalig">einmalig</button>
-            <button type="button" class="konf-chip" data-val="alle 3 Monate">alle 3 Monate</button>
-            <button type="button" class="konf-chip" data-val="alle 6 Monate">alle 6 Monate</button>
-            <button type="button" class="konf-chip" data-val="1x jährlich">1x jährlich</button>
-            <button type="button" class="konf-chip" data-val="noch unklar">noch unklar</button>
-          </div>
-          <div class="konf-nav"><button type="button" class="konf-back" data-goto="3">← Zurück</button><button type="button" class="konf-next" id="konf-finish" data-goto="result">Zur Zusammenfassung →</button></div>
-        </div>
-
-        <div class="konf-panel" id="konf-panel-result" data-step="result">
-          <div class="konf-result">
-            <div class="konf-result-title">Ihr Festpreis in 24 Stunden</div>
-            <p id="konf-summary">Ihre Auswahl: Ladengeschäft, Schaufensterreinigung, Außenseiten, einmalig.</p>
-            <p>Senden Sie uns Ihre Auswahl per WhatsApp, gern mit 2 bis 3 Fotos der Glasflächen. Sie erhalten Ihr verbindliches Festpreisangebot schriftlich, ohne Nachforderungen.</p>
-            <a class="konf-wa-btn" id="konf-wa" href="https://wa.me/4917622844636" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a13 13 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Auswahl per WhatsApp senden</a>
-            <div class="konf-mail">oder <a href="#anfrage" id="konf-mailbtn">per E-Mail anfragen</a>, Ihre Auswahl wird ins Formular übernommen</div>
-            <div class="konf-besichtigung-note">Bei größeren Objekten (mehrere Etagen, mehrere Fassaden) kommen wir zur kurzen Besichtigung vorbei, Angebot in 24 Stunden.</div>
-            <button type="button" class="konf-restart" id="konf-restart">Auswahl neu starten</button>
-          </div>
-        </div>
-      </div>
+      <!-- glas-rechner --><div class="booking-card" id="glas-rechner"><div class="bk-header"><div class="bk-title">Preisrechner Glasreinigung</div><div class="bk-free">✓ Unverbindlich</div></div><div class="bk-body"><div><div class="bk-label" id="lb-obj">Objektart</div><div class="bk-chips" role="group" aria-labelledby="lb-obj"><button type="button" class="bk-chip" data-g="obj" data-w="Ladengeschäft" aria-pressed="true">Ladengeschäft</button><button type="button" class="bk-chip" data-g="obj" data-w="Autohaus-Showroom" aria-pressed="false">Autohaus/Showroom</button><button type="button" class="bk-chip" data-g="obj" data-w="Büro oder Praxis" aria-pressed="false">Büro oder Praxis</button><button type="button" class="bk-chip" data-g="obj" data-w="Hausverwaltung-Objekt" aria-pressed="false">Hausverwaltung</button><button type="button" class="bk-chip" data-g="obj" data-w="Anderes Objekt" aria-pressed="false">Anderes Objekt</button></div></div><div><div class="bk-label" id="lb-qm">Glasfläche (eine Seite gemessen)</div><div class="bk-chips" role="group" aria-labelledby="lb-qm"><button type="button" class="bk-chip" data-g="qm" data-w="15" aria-pressed="false">15 m²</button><button type="button" class="bk-chip" data-g="qm" data-w="30" aria-pressed="true">30 m²</button><button type="button" class="bk-chip" data-g="qm" data-w="50" aria-pressed="false">50 m²</button><button type="button" class="bk-chip" data-g="qm" data-w="80" aria-pressed="false">80 m²</button><button type="button" class="bk-chip" data-g="qm" data-w="120" aria-pressed="false">120 m²</button><button type="button" class="bk-chip" data-g="qm" data-w="200" aria-pressed="false">200 m²</button><label class="rk-genau">genau: <input type="text" class="bk-num" id="glas-qm" value="30" inputmode="decimal" autocomplete="off" aria-label="Glasfläche in Quadratmetern, bis 500"> m²</label></div><div class="bk-hinweis">Typische Ladenfront 15 bis 30 m². Über 500 m² erstellen wir ein Angebot nach Besichtigung.</div></div><div><div class="bk-label" id="lb-hoehe">Höhe der Glasflächen</div><div class="bk-services" role="group" aria-labelledby="lb-hoehe"><button type="button" class="bk-svc" data-g="hoehe" data-w="3.5" aria-pressed="true"><span class="bk-svc-name">Erdgeschoss</span><span class="bk-svc-hint">3,50 EUR je m²</span></button><button type="button" class="bk-svc" data-g="hoehe" data-w="4" aria-pressed="false"><span class="bk-svc-name">bis 2 Etagen</span><span class="bk-svc-hint">4,00 EUR je m²</span></button><button type="button" class="bk-svc" data-g="hoehe" data-w="4.5" aria-pressed="false"><span class="bk-svc-name">3 Etagen und mehr</span><span class="bk-svc-hint">bis ca. 15 m, 4,50 EUR je m²</span></button></div></div><div><div class="bk-label" id="lb-rh">Rhythmus</div><div class="bk-chips" role="group" aria-labelledby="lb-rh"><button type="button" class="bk-chip" data-g="rh" data-w="0" aria-pressed="true">Einmalig</button><button type="button" class="bk-chip" data-g="rh" data-w="0.15" aria-label="Alle 3 Monate, minus 15 Prozent" aria-pressed="false">Alle 3 Monate -15 %</button><button type="button" class="bk-chip" data-g="rh" data-w="0.10" aria-label="Alle 6 Monate, minus 10 Prozent" aria-pressed="false">Alle 6 Monate -10 %</button><button type="button" class="bk-chip" data-g="rh" data-w="0j" aria-pressed="false">1x jährlich</button></div></div><div><div class="bk-label" id="lb-lage">Lage</div><div class="bk-chips" role="group" aria-labelledby="lb-lage"><button type="button" class="bk-chip" data-g="umland" data-w="0" aria-pressed="true">Berlin</button><button type="button" class="bk-chip" data-g="umland" data-w="1" aria-label="Brandenburger Umland, plus 33 EUR netto" aria-pressed="false">Umland +33 EUR</button></div></div><div><div class="bk-label" id="lb-ex">Extras (optional)</div><div class="bk-extras" role="group" aria-labelledby="lb-ex"><button type="button" class="bk-extra" data-t="innen" aria-pressed="false"><span class="bk-extra-check" aria-hidden="true"></span><span class="bk-extra-txt"><span class="bk-extra-name">Innenseiten mitreinigen</span><span class="bk-extra-price">+50 % auf den Außenpreis, ebenerdig erreichbar</span></span></button><button type="button" class="bk-extra" data-t="stark" aria-pressed="false"><span class="bk-extra-check" aria-hidden="true"></span><span class="bk-extra-txt"><span class="bk-extra-name">Stark verschmutzt oder Erstreinigung</span><span class="bk-extra-price">+25 %</span></span></button></div><div class="bk-hinweis">Innenflächen über Kopfhöhe, Bau- und Farbreste sowie Sprossen- und Lamellenfenster kalkulieren wir nach Fotos.</div></div><div class="bk-price-box"><div class="bk-price-row"><div><div class="bk-price-lbl">Ihr Richtpreis je Einsatz</div><div class="bk-price-val" id="glas-preis" aria-live="polite" aria-atomic="true">115,13</div><div class="bk-price-unit" id="glas-unit">EUR netto zzgl. 19 % MwSt., brutto 137,00 EUR</div></div><div class="bk-incl">✓ Rahmen und Falze<br>✓ Anfahrt Berlin</div></div><div class="bk-breakdown" id="glas-aufschl"></div><div class="bk-hinweis" id="glas-hinweis">Unverbindlicher Richtpreis netto, verbindlicher Festpreis nach Fotos oder kurzer Besichtigung, Angebot in 24 Stunden.</div></div><a class="bk-btn" id="glas-wa" href="https://wa.me/4917622844636" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 00-3.48-8.41z"/></svg>Angebot per WhatsApp anfragen</a><a class="bk-btn bk-btn-alt" id="glas-form" href="#anfrage"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>Festpreis per Formular anfragen</a></div></div>
     </div>
   </div>
 </section>
@@ -794,29 +828,28 @@ table.rhythmus-table{width:100%;border-collapse:collapse;background:var(--ink2)}
   </div>
 </section>
 
-<!-- PREISBEISPIELE -->
-<section class="price-section">
+<!-- PREISBEISPIELE --><!-- glas-preise -->
+<section class="price-section" id="preise">
   <div class="price-inner reveal">
-    <div class="section-tag">Preisbeispiele</div>
-    <h2>Festpreise statt Überraschungen</h2>
-    <div class="price-band">
-      <div class="price-card">
-        <div class="p-obj">Ladenfront</div>
-        <div class="p-val"><span class="a">ab</span> 137 €</div>
-        <div class="p-note">inkl. MwSt.</div>
-      </div>
-      <div class="price-card">
-        <div class="p-obj">Zweigeschossige Glasfront</div>
-        <div class="p-val"><span class="a">ab</span> 290 €</div>
-        <div class="p-note">inkl. MwSt.</div>
-      </div>
-      <div class="price-card">
-        <div class="p-obj">Größere Objekte</div>
-        <div class="p-val">Festpreis</div>
-        <div class="p-note">nach kurzer Besichtigung</div>
-      </div>
+    <div class="section-tag">Preise</div>
+    <h2>Glasfassadenreinigung Berlin: Preise netto je m²</h2>
+    <p style="color:var(--tx);font-size:14.5px;line-height:1.75;max-width:680px;margin:0 auto 22px">Glasfassadenreinigung in Berlin kostet bei Nautilus Facility Cleaning 3,50 bis 4,50 EUR je m² Glasfläche netto, je nach Höhe. Gemessen wird eine Seite, Rahmen, Falze und die Anfahrt in Berlin sind im Preis enthalten. Der Mindestauftrag liegt bei 115,13 EUR netto (137,00 EUR brutto) je Einsatz.</p>
+    <div class="rhythmus-table-wrap">
+      <table class="rhythmus-table">
+        <thead><tr><th>Leistung</th><th>Preis netto</th><th>Beispiel</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Leistung">Erdgeschoss: Schaufenster, Ladenfront, Glastür</td><td data-label="Preis netto">3,50 EUR je m²</td><td data-label="Beispiel">30 m² Ladenfront: 115,13 EUR (Mindestauftrag)</td></tr>
+          <tr><td data-label="Leistung">Glasfront bis 2 Etagen</td><td data-label="Preis netto">4,00 EUR je m²</td><td data-label="Beispiel">60 m²: 240,00 EUR</td></tr>
+          <tr><td data-label="Leistung">Glasfassade 3 Etagen und mehr, bis ca. 15 m</td><td data-label="Preis netto">4,50 EUR je m²</td><td data-label="Beispiel">150 m²: 675,00 EUR</td></tr>
+          <tr><td data-label="Leistung">Innenseiten, ebenerdig erreichbar</td><td data-label="Preis netto">plus 50 % des Außenpreises</td><td data-label="Beispiel">30 m² im Erdgeschoss: plus 52,50 EUR</td></tr>
+          <tr><td data-label="Leistung">Starke Verschmutzung oder Erstreinigung</td><td data-label="Preis netto">plus 25 %</td><td data-label="Beispiel">nach Fotos</td></tr>
+          <tr><td data-label="Leistung">Turnus alle 3 Monate oder alle 6 Monate</td><td data-label="Preis netto">minus 15 % oder minus 10 %</td><td data-label="Beispiel">je Termin</td></tr>
+          <tr><td data-label="Leistung">Anfahrt Brandenburger Umland</td><td data-label="Preis netto">plus 33 EUR</td><td data-label="Beispiel">Berlin ohne Aufpreis</td></tr>
+          <tr><td data-label="Leistung">Über 500 m² Glasfläche</td><td data-label="Preis netto">Festpreis nach Besichtigung</td><td data-label="Beispiel">Besichtigung kostenfrei</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="price-claim">Jeder Preis vorab schriftlich und verbindlich, ohne Nachforderungen.</p>
+    <p class="price-claim">Alle Preise netto zuzüglich 19 % MwSt. Ihren verbindlichen Festpreis erhalten Sie schriftlich nach Fotos oder kurzer Besichtigung, ohne Nachforderungen. <a href="#glas-rechner" style="color:var(--c);font-weight:600">Zum Preisrechner</a></p>
   </div>
 </section>
 
@@ -921,11 +954,11 @@ table.rhythmus-table{width:100%;border-collapse:collapse;background:var(--ink2)}
     <div class="reveal"><h2>Häufige Fragen</h2></div>
     <div class="faq-item">
       <button class="faq-q">Was kostet die Glasreinigung für Gewerbe in Berlin?</button>
-      <div class="faq-a"><div class="faq-a-inner">Gewerbliche Glasreinigung in Berlin kostet bei uns ab 137 EUR inklusive MwSt. für eine Ladenfront und ab 290 EUR für eine zweigeschossige Glasfront. Bei großen Glasfassaden kalkulieren wir nach Fläche, als Richtwert 3,50 bis 4,50 EUR je m² netto, das entspricht 4,17 bis 5,36 EUR brutto, je nach Zugänglichkeit und Verschmutzung. Der Mindestauftragswert je Einsatz beträgt 137 EUR brutto. Jedes Objekt bekommt einen verbindlichen Festpreis, den Sie vorab schriftlich erhalten, ohne Nachforderungen und ohne Stundenzettel.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Gewerbliche Glasreinigung in Berlin kostet bei uns 3,50 EUR je m² netto im Erdgeschoss, 4,00 EUR bis 2 Etagen und 4,50 EUR für Glasfassaden ab 3 Etagen bis ca. 15 m Höhe. Gemessen wird eine Seite, Rahmen, Falze und die Anfahrt in Berlin sind enthalten. Eine Ladenfront mit 30 m² liegt beim Mindestauftrag von 115,13 EUR netto (137,00 EUR brutto), eine Glasfront mit 60 m² über 2 Etagen bei 240 EUR netto. Den genauen Richtpreis zeigt der Rechner oben, den verbindlichen Festpreis erhalten Sie schriftlich, ohne Nachforderungen und ohne Stundenzettel.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q">Was kostet Schaufensterreinigung in Berlin?</button>
-      <div class="faq-a"><div class="faq-a-inner">Eine Ladenfront beginnt bei Nautilus Facility Cleaning bei 137 EUR brutto je Einsatz, eine zweigeschossige Glasfront bei 290 EUR. Grundlage sind 3,50 bis 4,50 EUR je m² netto, abgerechnet wird die einmal gemessene Glasfläche, nicht beide Seiten. Im Turnus alle drei Monate sinkt der Preis um 15 %, halbjährlich um 10 %.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Eine Ladenfront im Erdgeschoss kostet bei Nautilus Facility Cleaning 3,50 EUR je m² netto, mindestens 115,13 EUR netto (137,00 EUR brutto) je Einsatz. Abgerechnet wird die einmal gemessene Glasfläche, nicht beide Seiten. Innenseiten ebenerdig kosten 50 % des Außenpreises zusätzlich. Im Turnus alle drei Monate sinkt der Preis um 15 %, halbjährlich um 10 %.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q">Wie oft sollte gewerbliches Glas gereinigt werden?</button>
@@ -1261,129 +1294,88 @@ setTimeout(()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classLi
     finally{btn.disabled=false;btn.textContent='Kostenlos anfragen →';}
   });
 })();
-// Angebots-Konfigurator (4 Schritte, ohne Preisanzeige)
-function initGlasKonf(){
-  var box=document.getElementById('glas-konf');
+// glas-rechner-js
+var GLAS={MIN:115.13,UMLAND:33,INNEN:0.5,STARK:1.25,MAXQM:500};
+function glasRechne(st){
+  var qm=st.qm;
+  if(!(qm>0))return {fehler:true};
+  if(qm>GLAS.MAXQM)return {besichtigung:true};
+  var zeilen=[];
+  var glas=qm*st.satz;
+  zeilen.push(['Glasfläche außen '+fmtZ(qm)+' m² × '+fmtE(st.satz),glas]);
+  var summe=glas;
+  if(st.innen){var i=glas*GLAS.INNEN;zeilen.push(['Innenseiten ebenerdig +50 %',i]);summe+=i;}
+  if(st.stark){var z=summe*(GLAS.STARK-1);zeilen.push(['Starke Verschmutzung +25 %',z]);summe+=z;}
+  if(st.rabatt>0){var r=-summe*st.rabatt;zeilen.push(['Rhythmus -'+Math.round(st.rabatt*100)+' %',r]);summe+=r;}
+  var mind=false;
+  if(summe<GLAS.MIN){zeilen.push(['Aufstockung auf Mindestauftrag',GLAS.MIN-summe]);summe=GLAS.MIN;mind=true;}
+  if(st.umland){zeilen.push(['Anfahrt Umland',GLAS.UMLAND]);summe+=GLAS.UMLAND;}
+  summe=Math.round(summe*100)/100;
+  return {netto:summe,brutto:Math.round(summe*119)/100,zeilen:zeilen,mind:mind};
+}
+function fmtE(v){return v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' EUR';}
+function fmtZ(v){return v.toLocaleString('de-DE',{maximumFractionDigits:1});}
+function initGlasRechner(){
+  var box=document.getElementById('glas-rechner');
   if(!box||box.dataset.init==='1')return;
   box.dataset.init='1';
-  var state={
-    objekt:null,
-    umfang:[],
-    seiten:null,
-    rhythmus:null
-  };
-  var panels=box.querySelectorAll('.konf-panel');
-  var progressSteps=box.querySelectorAll('.konf-progress-step');
-  var progressLines=box.querySelectorAll('.konf-progress-line');
-
-  function goTo(step){
-    panels.forEach(function(p){p.classList.toggle('active',p.dataset.step===String(step));});
-    if(step==='result'){
-      progressSteps.forEach(function(s){s.classList.add('done');s.classList.remove('active');});
-      progressLines.forEach(function(l){l.style.background='var(--c)';});
-      renderSummary();
-      updateKonfWA();
-    }else{
-      var n=parseInt(step,10);
-      progressSteps.forEach(function(s){
-        var sn=parseInt(s.dataset.step,10);
-        s.classList.toggle('active',sn===n);
-        s.classList.toggle('done',sn<n);
-      });
-      progressLines.forEach(function(l,idx){l.style.background=idx<n-1?'var(--c)':'var(--bd)';});
-    }
-    box.scrollIntoView({block:'nearest',behavior:'smooth'});
+  var st={obj:'Ladengeschäft',objForm:'Ladengeschäft',qm:30,satz:3.5,hoehe:'Erdgeschoss',rabatt:0,rhythmus:'Einmalig',umland:false,innen:false,stark:false};
+  var inp=document.getElementById('glas-qm');
+  function gruppe(g,cb){
+    var bs=box.querySelectorAll('[data-g="'+g+'"]');
+    bs.forEach(function(b){b.addEventListener('click',function(){
+      bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      cb(b);upd();
+    });});
   }
-
-  box.querySelectorAll('[data-goto]').forEach(function(btn){
-    btn.addEventListener('click',function(){goTo(btn.dataset.goto);});
+  gruppe('obj',function(b){st.obj=b.textContent;st.objForm=b.dataset.w;});
+  gruppe('qm',function(b){st.qm=parseFloat(b.dataset.w);inp.value=b.dataset.w;});
+  gruppe('hoehe',function(b){st.satz=parseFloat(b.dataset.w);st.hoehe=b.querySelector('.bk-svc-name').textContent;});
+  gruppe('rh',function(b){st.rabatt=b.dataset.w==='0j'?0:parseFloat(b.dataset.w);st.rhythmus=b.textContent.replace(/\s*[--]\d+ %/,'');});
+  gruppe('umland',function(b){st.umland=b.dataset.w==='1';});
+  box.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');st[b.dataset.t]=on;upd();
+  });});
+  inp.addEventListener('input',function(){
+    var v=parseFloat(inp.value.replace(',','.'));st.qm=v;
+    box.querySelectorAll('[data-g="qm"]').forEach(function(x){x.setAttribute('aria-pressed',parseFloat(x.dataset.w)===v?'true':'false');});
+    upd();
   });
-
-  var restart=document.getElementById('konf-restart');
-  if(restart)restart.addEventListener('click',function(){goTo('1');});
-
-  function bindSingle(groupId,key){
-    var group=document.getElementById(groupId);
-    if(!group)return;
-    group.querySelectorAll('[data-val]').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        group.querySelectorAll('[data-val]').forEach(function(x){x.classList.remove('sel');});
-        btn.classList.add('sel');
-        state[key]=btn.dataset.val;
-      });
-    });
+  function upd(){
+    var r=glasRechne(st),pv=document.getElementById('glas-preis'),pu=document.getElementById('glas-unit'),ab=document.getElementById('glas-aufschl');
+    if(r.fehler){pv.textContent='?';pv.classList.add('klein');pu.textContent='Bitte Glasfläche eingeben';ab.innerHTML='';return;}
+    if(r.besichtigung){pv.textContent='Festpreis nach Besichtigung';pv.classList.add('klein');pu.textContent='Bei über 500 m² kommen wir kostenfrei vorbei, Angebot in 24 Stunden.';ab.innerHTML='';waUpd(null);return;}
+    pv.classList.remove('klein');
+    pv.textContent=r.netto.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+    pu.textContent='EUR netto zzgl. 19 % MwSt., brutto '+fmtE(r.brutto);
+    var h='';r.zeilen.forEach(function(z){h+='<div class="bk-breakdown-line"><span>'+z[0]+'</span><span>'+(z[1]<0?'-':'')+fmtE(Math.abs(z[1]))+'</span></div>';});
+    h+='<div class="bk-breakdown-line total"><span>Richtpreis netto</span><span>'+fmtE(r.netto)+'</span></div>';
+    ab.innerHTML=h;waUpd(r);
   }
-
-  function bindMulti(groupId,key){
-    var group=document.getElementById(groupId);
-    if(!group)return;
-    group.querySelectorAll('[data-val]').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        btn.classList.toggle('sel');
-        var val=btn.dataset.val;
-        var idx=state[key].indexOf(val);
-        if(btn.classList.contains('sel')&&idx===-1)state[key].push(val);
-        if(!btn.classList.contains('sel')&&idx>-1)state[key].splice(idx,1);
-      });
-    });
+  function text(r){
+    var s='Glasreinigung Gewerbe: '+st.obj+', '+(st.qm>0?fmtZ(st.qm):'?')+' m² Glasfläche, '+st.hoehe+', '+(st.innen?'außen und innen':'nur außen')+(st.stark?', stark verschmutzt':'')+', Rhythmus: '+st.rhythmus+(st.umland?', Umland':', Berlin');
+    if(r)s+='. Richtpreis laut Rechner: '+fmtE(r.netto)+' netto je Einsatz';
+    return s+'.';
   }
-
-  bindSingle('konf-objekt','objekt');
-  bindMulti('konf-umfang','umfang');
-  bindSingle('konf-seiten','seiten');
-  bindSingle('konf-rhythmus','rhythmus');
-
-  function renderSummary(){
-    var objekt=state.objekt||'Ihr Objekt';
-    var umfang=state.umfang.length?state.umfang.join(', '):'Glasflächen nach Absprache';
-    var seiten=state.seiten||'Nur Außenseiten (Standard)';
-    var rhythmus=state.rhythmus||'noch unklar';
-    var el=document.getElementById('konf-summary');
-    if(el)el.textContent='Ihre Auswahl: '+objekt+', '+umfang+', '+seiten+', '+rhythmus+'.';
+  function waUpd(r){
+    document.getElementById('glas-wa').href='https://wa.me/4917622844636?text='+encodeURIComponent('Guten Tag, ich bitte um ein Festpreisangebot. '+text(r)+' Fotos der Glasflächen sende ich gern hier.');
   }
-
-  function updateKonfWA(){
-    var objekt=state.objekt||'Objekt nach Absprache';
-    var umfang=state.umfang.length?state.umfang.join(', '):'Glasflächen nach Absprache';
-    var seiten=state.seiten||'Nur Außenseiten (Standard)';
-    var rhythmus=state.rhythmus||'noch unklar';
-    var msg='Guten Tag, ich bitte um ein Festpreisangebot für Glasreinigung: '+objekt+'. Umfang: '+umfang+'. Seiten: '+seiten+'. Rhythmus: '+rhythmus+'. Fotos sende ich gern hier.';
-    var url='https://wa.me/4917622844636?text='+encodeURIComponent(msg);
-    var wa=document.getElementById('konf-wa');
-    if(wa)wa.href=url;
-  }
-
-  // Auswahl ins Kontaktformular übernehmen und dorthin führen
-  var OBJ_MAP={'Ladengeschäft':'Ladengeschäft','Autohaus/Showroom':'Autohaus-Showroom','Büro oder Praxis':'Büro oder Praxis','Hausverwaltung':'Hausverwaltung-Objekt','Anderes Objekt':'Anderes Objekt'};
-  var FRQ_MAP={'einmalig':'Einmalig','alle 3 Monate':'Alle 3 Monate','alle 6 Monate':'Alle 6 Monate','1x jährlich':'1x jährlich','noch unklar':'Noch nicht sicher'};
-  function setSelect(el,val){
-    if(!el||!val)return;
-    for(var i=0;i<el.options.length;i++){
-      if(el.options[i].text.trim()===val){el.selectedIndex=i;el.dispatchEvent(new Event('change',{bubbles:true}));return;}
-    }
-  }
-  function fillContactForm(){
-    setSelect(document.getElementById('cf-objekt'),OBJ_MAP[state.objekt]||'');
-    setSelect(document.getElementById('cf-freq'),FRQ_MAP[state.rhythmus]||'');
-    var msg=document.getElementById('cf-msg');
-    if(msg){
-      var lines=[];
-      if(state.umfang.length)lines.push('Umfang: '+state.umfang.join(', '));
-      lines.push('Seiten: '+(state.seiten||'Nur Außenseiten (Standard)'));
-      var vorhandener=msg.value.replace(/^Umfang:[\s\S]*?(?:\n\n|$)/,'').trim();
-      msg.value=lines.join('\n')+'\n\n'+vorhandener;
-    }
-    var target=document.getElementById('anfrage');
-    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
-    setTimeout(function(){
-      var first=document.getElementById('cf-name');
-      if(first)first.focus({preventScroll:true});
-    },600);
-  }
-  var mailbtn=document.getElementById('konf-mailbtn');
-  if(mailbtn)mailbtn.addEventListener('click',function(e){e.preventDefault();fillContactForm();});
+  var FRQ={'Einmalig':'Einmalig','Alle 3 Monate':'Alle 3 Monate','Alle 6 Monate':'Alle 6 Monate','1x jährlich':'1x jährlich'};
+  document.getElementById('glas-form').addEventListener('click',function(e){
+    e.preventDefault();
+    var o=document.getElementById('cf-objekt');
+    if(o){for(var j=0;j<o.options.length;j++){if(o.options[j].text.trim()===st.objForm){o.selectedIndex=j;break;}}}
+    var f=document.getElementById('cf-freq');
+    if(f){for(var i=0;i<f.options.length;i++){if(f.options[i].text.trim()===FRQ[st.rhythmus]){f.selectedIndex=i;break;}}}
+    var m=document.getElementById('cf-msg');
+    if(m){var r=glasRechne(st);var alt=m.value.replace(/^Glasreinigung Gewerbe:[^\n]*\n*/,'');m.value=text(r.netto?r:null)+'\n\n'+alt;}
+    var a=document.getElementById('anfrage');if(a)a.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){var n=document.getElementById('cf-name');if(n)n.focus({preventScroll:true});},600);
+  });
+  upd();
 }
-initGlasKonf();
+initGlasRechner();
+
 </script>
 <div class="sticky-cta" id="sticky-cta">
   <div class="sc-price"><span>Glasreinigung Gewerbe</span><strong>Antwort in 2 Std.</strong></div>

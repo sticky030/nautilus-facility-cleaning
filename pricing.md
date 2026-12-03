@@ -302,13 +302,17 @@ Zusatzpositionen: Restmüll bis 1 m³ (keine Praxis-, Sonder- oder Medikamentena
 
 Abgerechnet wird die einmal gemessene Glasfläche, also Breite mal Höhe je Element, nicht die Summe beider Seiten. Abweichend von allen anderen Leistungen wird der Quadratmeterpreis hier netto genannt, weil es sich um reines Geschäftskundengeschäft handelt. Der Mindestauftragswert ist ein Bruttobetrag.
 
-| Position | Preis |
+| Position | Preis netto |
 |---|---|
-| Außenseiten (Standard) | 3,50 bis 4,50 € je m² Glasfläche netto (4,17 bis 5,36 € brutto) |
+| Erdgeschoss: Schaufenster, Ladenfront, Glastür | 3,50 € je m² Glasfläche |
+| Glasfront bis 2 Etagen | 4,00 € je m² |
+| Glasfassade 3 Etagen und mehr, bis ca. 15 m | 4,50 € je m² |
 | Innenseiten ebenerdig, zubuchbar | plus 50 % auf den Außenpreis der betreffenden Flächen |
 | Innenseiten ab rund 3 m Höhe | nur nach Besichtigung |
-| Mindestwert je Einsatz | 137 € |
-| Umland Brandenburg | plus 40 € Anfahrtpauschale |
+| Starke Verschmutzung oder Erstreinigung | plus 25 % |
+| Mindestwert je Einsatz | 115,13 € netto (137,00 € brutto) |
+| Umland Brandenburg | plus 33 € netto (39,27 € brutto) |
+| Über 500 m² Glasfläche | Festpreis nach Besichtigung |
 
 Turnusnachlass: alle 3 Monate minus 15 %, alle 6 Monate minus 10 %, einmal jährlich ohne Nachlass mit Terminerinnerung. Wöchentliche und 14-tägige Glasreinigung wird nicht angeboten.
 

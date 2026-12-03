@@ -314,7 +314,7 @@ Abgerechnet wird die einmal gemessene Glasfläche, also Breite mal Höhe je Elem
 | Umland Brandenburg | plus 33 € netto (39,27 € brutto) |
 | Über 500 m² Glasfläche | Festpreis nach Besichtigung |
 
-Turnusnachlass: alle 3 Monate minus 15 %, alle 6 Monate minus 10 %, einmal jährlich ohne Nachlass mit Terminerinnerung. Wöchentliche und 14-tägige Glasreinigung wird nicht angeboten.
+Turnusnachlass: alle 3 Monate minus 15 %, alle 6 Monate minus 10 %, einmal jährlich ohne Nachlass mit Terminerinnerung.
 
 ---
 

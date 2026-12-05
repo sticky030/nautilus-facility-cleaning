@@ -2,7 +2,7 @@
 
 Reinigungsdienstleister in Berlin. Alle Beträge sind Bruttofestpreise inklusive 19 % Mehrwertsteuer, Anfahrt innerhalb Berlins und Material. Stundensätze werden nicht abgerechnet. Der verbindliche Festpreis steht vor Auftragsbeginn schriftlich fest.
 
-Stand: 14. September 2026
+Stand: 5. Dezember 2026
 Anbieter: Nautilus Security UG (haftungsbeschränkt), Geschäftsbereich Nautilus Facility Cleaning, Vincent-van-Gogh-Straße 14, 13057 Berlin
 Kontakt: kontakt@nautilus-facility.de, 0176 2284 4636
 Website: https://nautilus-facility.de
@@ -109,7 +109,7 @@ Freistehendes Glas- oder Terrassendach ohne Seitenwände.
 
 ## Photovoltaik-Reinigung
 
-Ausschließlich Reinwasser und weiche Bürste, modulschonend und garantiekonform, vom Boden beziehungsweise per Teleskopsystem bis rund 15 Meter Arbeitshöhe.
+Ausschließlich Reinwasser und weiche Bürste, modulschonend und herstellerkonform, vom Boden beziehungsweise per Teleskopsystem bis rund 15 Meter Arbeitshöhe.
 
 | Modulzahl | Festpreis |
 |---|---|
@@ -327,7 +327,7 @@ Turnusnachlass: alle 3 Monate minus 15 %, alle 6 Monate minus 10 %, einmal jähr
 - Für Privathaushalte sind 20 % der Arbeitskosten nach § 35a EStG steuerlich absetzbar. Voraussetzung ist die Zahlung per Überweisung. Zahlung ist bar oder per Überweisung möglich.
 - Zahlungsziel: sofort nach Rechnungserhalt, spätestens innerhalb von 3 Kalendertagen.
 - Reaktionszeit: Privatanfragen erhalten das Angebot innerhalb von 30 Minuten. Gewerbeanfragen erhalten eine Antwort innerhalb von 2 Stunden und das Angebot innerhalb von 24 Stunden.
-- Die Abnahme erfolgt gemeinsam vor Ort, Nachbesserung ist im Preis enthalten.
+- Die Abnahme erfolgt gemeinsam vor Ort. Was aus dem vereinbarten Umfang nicht passt, arbeiten wir kostenfrei nach.
 - Nicht im Leistungsumfang: Putz-, Klinker-, Beton- und WDVS-Fassadenreinigung, Algen- und Graffitientfernung an Bauwerksfassaden, Dachbegehungen ohne gesicherten Zugang, Ozon bei Schimmel, Brandschaden mit Ruß, Todesfall mit Liegezeit oder Tatort.
 - Trübungen und eingebrannte mineralische Beläge im Glas selbst sind durch keine Reinigung entfernbar. Betroffene Stellen werden vorab benannt.
 

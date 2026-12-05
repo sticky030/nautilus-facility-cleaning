@@ -267,7 +267,9 @@ Preis je Einsatz, unabhängig vom gewählten Turnus. Reinigung außerhalb der Be
 | 300 bis 500 m² | 243 € | 289 € | 630 € |
 | ab 500 m² | nach Besichtigung | nach Besichtigung | nach Besichtigung |
 
-Bei wöchentlichem Turnus sind rund 4,33 Einsätze je Monat anzusetzen. Behandlungsräume in Praxen mit erhöhtem Hygieneaufwand werden gesondert auf Grundlage des Hygieneplans kalkuliert. Die Rechnung weist die Mehrwertsteuer gesondert aus, sie ist für vorsteuerabzugsberechtigte Auftraggeber in voller Höhe als Vorsteuer abziehbar. 
+Bei wöchentlichem Turnus sind rund 4,33 Einsätze je Monat anzusetzen. Behandlungsräume in Praxen mit erhöhtem Hygieneaufwand werden gesondert auf Grundlage des Hygieneplans kalkuliert. Die Rechnung weist die Mehrwertsteuer gesondert aus, sie ist für vorsteuerabzugsberechtigte Auftraggeber in voller Höhe als Vorsteuer abziehbar.
+
+Diese Preise gelten in ganz Berlin gleich, die Anfahrt innerhalb Berlins ist enthalten. Für 23 Ortsteile gibt es eigene Seiten je Leistung, zum Beispiel https://nautilus-facility.de/bueroreinigung-pankow/, https://nautilus-facility.de/praxisreinigung-weissensee/, https://nautilus-facility.de/kanzleireinigung-moabit/, https://nautilus-facility.de/hausverwaltungen-marzahn/ und https://nautilus-facility.de/gebaeudereinigung-friedrichshain/ (Ortsteile: Berlin-Mitte, Tiergarten, Moabit, Wedding, Prenzlauer Berg, Pankow, Niederschönhausen, Weißensee, Alt-Hohenschönhausen, Neu-Hohenschönhausen, Lichtenberg, Friedrichsfelde, Karlshorst, Rummelsburg, Friedrichshain, Friedrichshain-Kreuzberg, Kreuzberg, Marzahn, Marzahn-Hellersdorf, Hellersdorf, Biesdorf, Kaulsdorf, Mahlsdorf). Alle Adressen stehen in https://nautilus-facility.de/llms.txt. 
 
 ## Gewerbe-Sonderreinigung
 

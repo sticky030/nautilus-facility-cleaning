@@ -65,7 +65,7 @@ Preis je Reinigung. Keine Mindestlaufzeit, monatlich kündbar, feste Reinigungsk
 | 110 bis 150 m² | 142 € | 167 € | 200 € |
 | über 150 m² | 177 € | 208 € | 250 € |
 
-Zubuchbar je Reinigung: Fenster innen und Rahmen bis 6 Fenster 19 €, Backofen oder Kühlschrank innen im Wechsel 29 €, Balkon oder Terrasse 19 €, Wäsche und Bügeln bis 30 Minuten 25 €, Umland Brandenburg 40 € je Termin. Über 150 m² oder mehr als zwei Bäder: Festpreis nach Besichtigung.
+Zubuchbar je Reinigung: Fenster innen und Rahmen bis 6 Fenster 35 €, Backofen oder Kühlschrank innen im Wechsel 39 €, Balkon oder Terrasse 19 €, Wäsche zusammenlegen bis 30 Minuten 25 €, Umland Brandenburg 40 € je Termin. Über 150 m² oder mehr als zwei Bäder: Festpreis nach Besichtigung.
 
 ## Fensterreinigung
 

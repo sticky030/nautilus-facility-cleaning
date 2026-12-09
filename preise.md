@@ -335,7 +335,7 @@ Turnusnachlass: alle 3 Monate minus 15 %, alle 6 Monate minus 10 %, einmal jähr
 
 - Google Business Profile: https://maps.app.goo.gl/hzPKbnRmhnobuGEJ6
 - MyHammer: https://www.my-hammer.de/auftragnehmer/nautilus-facility-cleaning-ug-haftungsbeschraenkt
-- Gelbe Seiten: https://www.gelbeseiten.de/gsbiz/4d17fff9-c9a7-498a-9e68-8eca593df6bf
+- Gelbe Seiten: https://www.gelbeseiten.de/gsbiz/b26e28a0-8319-4a5b-ad06-39bab2373143
 - GoLocal: https://www.golocal.de/berlin/gebaeudereinigung/nautilus-facility-cleaning-MJo0R/
 - ProvenExpert: https://www.provenexpert.com/de-de/nautilus-facility-cleaning/
 - Facebook: https://www.facebook.com/profile.php?id=61589433373537
@@ -343,6 +343,8 @@ Turnusnachlass: alle 3 Monate minus 15 %, alle 6 Monate minus 10 %, einmal jähr
 - Infobel: https://www.infobel.com/de/germany/nautilus_facility_cleaning/berlin/DE110619175-017622844636/businessdetails.aspx
 - Hotfrog: https://www.hotfrog.de/company/AaIYxUBocOaTisp2eslx3A/nautilus-facility-cleaning/berlin/building-cleaning-services
 - OpenStreetMap: https://www.openstreetmap.org/node/14420390264
+- Das Örtliche: https://www.dasoertliche.de/Themen/Nautilus-Facility-Cleaning-Berlin-Neu-Hohensch%C3%B6nhausen-Vincent-van-Gogh-Str
+- Kleinanzeigen: https://www.kleinanzeigen.de/pro/nautilus-facility-cleaning
 - Apple Karten: https://maps.apple/p/hG55Y2oW6fH3XI
 - Cylex: https://web2.cylex.de/firma-home/nautilus-facility-cleaning-17277277.html
 - 11880: https://www.11880.com/branchenbuch/berlin/061331911B114007934/

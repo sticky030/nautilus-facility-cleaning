@@ -215,18 +215,18 @@ Entrümpelung von Wohnungen, Häusern, Kellern, Dachböden und Garagen in ganz B
 
 | Objekt, privat brutto, normal eingerichtet | Menge | Richtpreis |
 |---|---|---|
-| Einzelne Möbel | bis 3 m³ | 335 € |
-| Kellerabteil | rund 6 m³ | 551 € |
-| 1 Zimmer | rund 12 m³ | 963 € |
-| 2 Zimmer | rund 20 m³ | 1.459 € |
-| 3 Zimmer | rund 28 m³ | 1.931 € |
-| 4 Zimmer | rund 36 m³ | 2.363 € |
-| 5 Zimmer | rund 44 m³ | 2.795 € |
+| Einzelne Möbel | bis 3 m³ | 286 € |
+| Kellerabteil | rund 6 m³ | 463 € |
+| 1 Zimmer | rund 12 m³ | 803 € |
+| 2 Zimmer | rund 20 m³ | 1.219 € |
+| 3 Zimmer | rund 28 m³ | 1.614 € |
+| 4 Zimmer | rund 36 m³ | 1.974 € |
+| 5 Zimmer | rund 44 m³ | 2.334 € |
 | ab 6 Zimmern | | nach Fotos |
 
-Berechnung privat brutto: Grundpauschale 119 € plus 72 € je m³ bis 10 m³, 62 € vom 11. bis 25. m³, 54 € ab dem 26. m³. Zuschläge: ab dem 3. Obergeschoss ohne Aufzug 4 € je m³ und Etage, Laufweg über 30 m 3 € je m³, Halteverbotszone 120 €, Einbauküche abbauen 59 € je laufendem Meter, Teppich oder PVC lose 5 € je m², Elektro-Großgerät 25 € je Stück, Umland bis 25 km 49 €, Express-Termin innerhalb von 3 Werktagen nach Verfügbarkeit plus 10 %, Termin am Samstag nach Verfügbarkeit plus 15 %. Kaum eingerichtet Faktor 0,6, sehr voll Faktor 1,4. Ein Kellerabteil zusätzlich zur Wohnung zählt mit rund 6 m³, 2 Zimmer mit Kellerabteil kosten 1.823 €. Verbindlicher Festpreis nach Fotos oder kostenloser Besichtigung, keine Vorkasse. Schadstoffe und Asbest holen zugelassene Fachbetriebe ab, im selben Festpreisangebot.
+Berechnung privat brutto: Grundpauschale 109 € plus 59 € je m³ bis 10 m³, 52 € vom 11. bis 25. m³, 45 € ab dem 26. m³. Zuschläge: ab dem 3. Obergeschoss ohne Aufzug 4 € je m³ und Etage, Laufweg über 30 m 3 € je m³, Halteverbotszone 120 €, Einbauküche abbauen 59 € je laufendem Meter, Teppich oder PVC lose 5 € je m², Elektro-Großgerät 25 € je Stück, Umland bis 25 km 49 €, Express-Termin innerhalb von 3 Werktagen nach Verfügbarkeit plus 10 %, Termin am Samstag nach Verfügbarkeit plus 15 %. Kaum eingerichtet Faktor 0,6, sehr voll Faktor 1,4. Ein Kellerabteil zusätzlich zur Wohnung zählt mit rund 6 m³, 2 Zimmer mit Kellerabteil kosten 1.524 €. Verbindlicher Festpreis nach Fotos oder kostenloser Besichtigung, keine Vorkasse. Schadstoffe und Asbest holen zugelassene Fachbetriebe ab, im selben Festpreisangebot.
 
-Gewerbe-Entrümpelung und Büroauflösung, netto zuzüglich 19 % MwSt.: bis 3 m³ 280 €, Lager oder Keller 10 m³ 700 €, Büro 80 m² 1.705 €, Büro 120 m² 2.425 €, Büroetage 200 m² 3.865 €, ab 300 m² nach Besichtigung. Berechnung netto: Grundpauschale 100 € plus 60 € je m³ bis 10 m³, 52 € bis 25 m³, 45 € darüber. Zuschläge netto: Etage ohne Aufzug ab 3. OG 3,30 € je m³ und Etage, Laufweg über 30 m 2,50 € je m³, Halteverbotszone 100 €, Küchenzeile 49 € je laufendem Meter, Teppich oder PVC 4 € je m², Elektro-Großgerät 21 €, Umland 41 €, Express plus 10 %, Samstag plus 15 %. Seite: https://nautilus-facility.de/gewerbe-entruempelung-berlin/
+Gewerbe-Entrümpelung und Büroauflösung, netto zuzüglich 19 % MwSt.: bis 3 m³ 238 €, Lager oder Keller 10 m³ 581 €, Büro 80 m² 1.411 €, Büro 120 m² 2.003 €, Büroetage 200 m² 3.187 €, ab 300 m² nach Besichtigung. Berechnung netto: Grundpauschale 91 € plus 49 € je m³ bis 10 m³, 43 € bis 25 m³, 37 € darüber. Zuschläge netto: Etage ohne Aufzug ab 3. OG 3,30 € je m³ und Etage, Laufweg über 30 m 2,50 € je m³, Halteverbotszone 100 €, Küchenzeile 49 € je laufendem Meter, Teppich oder PVC 4 € je m², Elektro-Großgerät 21 €, Umland 41 €, Express plus 10 %, Samstag plus 15 %. Seite: https://nautilus-facility.de/gewerbe-entruempelung-berlin/
 
 ## Bauendreinigung und Baufeinreinigung
 

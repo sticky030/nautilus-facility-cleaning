@@ -1,182 +1,104 @@
-import { useEffect, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useCallback, useEffect, useState } from 'react'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import Sidebar from '../components/Sidebar'
-import { ArrowLeft, FileText, AlertTriangle, CheckCircle2, Calendar, Download, CheckCheck } from 'lucide-react'
-import { generateSchadenPDF } from '../lib/generatePDF'
-import { format } from 'date-fns'
-import { de } from 'date-fns/locale'
+import Rahmen, { Kopf, Laden, Leer, Meldung } from '../components/Rahmen'
+import { EinsatzTabelle, PdfKnopf, Fotos } from '../components/Listen'
+import { einsaetze, ladeKunde, naechsterTermin, offeneHinweise } from '../lib/kundendaten'
+import { leistungVon } from '../lib/konstanten'
+import { signiert, blobSpeichern, dateienLoeschen } from '../lib/dateien'
+import { tag, tagLang, wann, heuteISO } from '../lib/zeit'
+import { ArrowLeft, Download, CheckCheck, Trash2 } from 'lucide-react'
 
-const STATUS = {
-  ok:       { cls: 'ok',       label: 'Alles OK' },
-  hinweis:  { cls: 'warn',     label: 'Hinweis gemeldet' },
-  dringend: { cls: 'dringend', label: 'Dringender Hinweis' },
-}
-
-function Tab({ active, onClick, children }) {
-  return (
-    <button onClick={onClick}
-      style={{
-        padding: '10px 4px', marginRight: 24, fontSize: 14, fontWeight: 600,
-        background: 'none', border: 'none', borderBottom: '2px solid',
-        borderColor: active ? 'var(--c)' : 'transparent',
-        color: active ? 'var(--white)' : 'var(--mt)',
-        cursor: 'pointer', fontFamily: 'inherit', transition: 'all .15s'
-      }}>
-      {children}
-    </button>
-  )
-}
-
-export default function PropertyDetail({ session }) {
+export default function PropertyDetail({ session, isAdmin }) {
   const { id } = useParams()
   const navigate = useNavigate()
-  const [objekt, setObjekt] = useState(null)
-  const [protokolle, setProtokolle] = useState([])
-  const [schaeden, setSchaeden] = useState([])
-  const [tab, setTab] = useState('protokolle')
-  const [loading, setLoading] = useState(true)
-  const isAdmin = session?.user?.email === import.meta.env.VITE_ADMIN_EMAIL
+  const [suche, setSuche] = useSearchParams()
+  const tab = suche.get('bereich') || 'protokolle'
+  const [d, setD] = useState(null)
+  const [urls, setUrls] = useState({})
+  const [fehler, setFehler] = useState('')
 
-  useEffect(() => {
-    async function load() {
-      const [{ data: obj }, { data: proto }, { data: sch }] = await Promise.all([
-        supabase.from('objekte').select('*').eq('id', id).single(),
-        supabase.from('protokolle').select('*').eq('objekt_id', id).order('datum', { ascending: false }),
-        supabase.from('schadensmeldungen').select('*').eq('objekt_id', id).order('created_at', { ascending: false }),
-      ])
-      setObjekt(obj); setProtokolle(proto || []); setSchaeden(sch || [])
-      setLoading(false)
-    }
-    load()
-  }, [id])
+  const laden = useCallback(async () => {
+    try {
+      let daten = await ladeKunde({ session, isAdmin })
+      let o = daten.objekte.find(x => x.id === id)
+      if (!o && isAdmin) {   // Objekt eines anderen Kunden: Ansicht umschalten
+        const { data } = await supabase.from('objekte').select('hausverwaltung_id').eq('id', id).maybeSingle()
+        if (data) { sessionStorage.setItem('nfc-kunde', data.hausverwaltung_id); daten = await ladeKunde({ session, isAdmin }); o = daten.objekte.find(x => x.id === id) }
+      }
+      setD({ ...daten, o: o || null })
+      if (o) setUrls(await signiert([...o.protokolle.flatMap(p => p.foto_pfade || []), ...o.schadensmeldungen.flatMap(s => s.foto_pfade || [])]))
+    } catch { setFehler('Die Daten sind gerade nicht erreichbar. Bitte laden Sie die Seite neu.') }
+  }, [id, session.user.id, isAdmin])
+  useEffect(() => { laden() }, [laden])
 
-  const st = STATUS[objekt?.status] || STATUS.ok
+  const o = d?.o
+  const protokolle = (o?.protokolle || []).slice().sort((a, b) => (b.datum + (b.zeit_bis || '')).localeCompare(a.datum + (a.zeit_bis || '')))
+  const hinweise = (o?.schadensmeldungen || []).slice().sort((a, b) => (a.behoben - b.behoben) || b.created_at.localeCompare(a.created_at))
+  const termine = o ? einsaetze([o]).filter(e => e.status !== 'erledigt' && e.datum >= heuteISO()).sort((a, b) => a.datum.localeCompare(b.datum)) : []
+  const n = o && naechsterTermin(o)
+
+  async function behoben(s) {
+    const { error } = await supabase.from('schadensmeldungen').update({ behoben: !s.behoben, behoben_am: s.behoben ? null : new Date().toISOString() }).eq('id', s.id)
+    if (error) alert(error.message); else laden()
+  }
+  async function loeschen(tabelle, zeile, name) {
+    if (!window.confirm(`${name} endgültig löschen? Das lässt sich nicht rückgängig machen.`)) return
+    const { error } = await supabase.from(tabelle).delete().eq('id', zeile.id)
+    if (error) return alert(error.message)
+    await dateienLoeschen([...(zeile.foto_pfade || []), zeile.pdf_pfad]); laden()
+  }
+  async function hinweisPdf(s) {
+    try {
+      const { generateSchadenPDF } = await import('../lib/generatePDF')
+      blobSpeichern(await generateSchadenPDF({
+        objekt: o, kunde: d.kunde?.name, titel: s.titel, nummer: s.nummer, beschreibung: s.beschreibung,
+        datum: s.created_at.slice(0, 10), behoben: s.behoben, fotoUrls: (s.foto_pfade || []).map(p => urls[p]).filter(Boolean),
+      }), `${s.nummer || 'Hinweis'}.pdf`)
+    } catch (e) { alert('PDF konnte nicht erstellt werden: ' + e.message) }
+  }
+
+  const Reiter = ({ k, children }) => <button className={`reiter${tab === k ? ' an' : ''}`} aria-pressed={tab === k} onClick={() => setSuche({ bereich: k }, { replace: true })}>{children}</button>
 
   return (
-    <div className="app">
-      <Sidebar session={session} view={null} onSelect={() => navigate('/dashboard')} />
+    <Rahmen kunde={d?.kunde} isAdmin={isAdmin} ansicht="objekte" offen={offeneHinweise(d?.objekte || []).length}>
+      <button onClick={() => navigate('/dashboard/uebersicht')} className="zurueck"><ArrowLeft />Zur Übersicht</button>
+      <Meldung text={fehler} fehler />
+      {!d ? (fehler ? null : <Laden />) : !o ? <Leer>Dieses Objekt gibt es nicht oder es gehört nicht zu Ihrem Konto.</Leer> : <>
+        <Kopf titel={o.name} unter={o.adresse} rechts={<span className={`lage${o.status !== 'ok' ? ' warn' : ''}`}>● {o.status === 'ok' ? 'Alles in Ordnung' : 'Hinweis offen'}</span>} />
+        <dl className="fakten">
+          <div><dt>Leistung</dt><dd>{leistungVon(o)}</dd></div>
+          {o.turnus && <div><dt>Turnus</dt><dd>{o.turnus}</dd></div>}
+          <div><dt>Nächster Einsatz</dt><dd>{n ? wann(n.datum, n.zeit) : 'noch nicht geplant'}</dd></div>
+        </dl>
+        <div className="reiterleiste"><Reiter k="protokolle">Protokolle ({protokolle.length})</Reiter><Reiter k="hinweise">Hinweise ({hinweise.length})</Reiter><Reiter k="termine">Termine ({termine.length})</Reiter></div>
 
-      <main className="main">
-        <button onClick={() => navigate('/dashboard')} className="btn-line" style={{ padding: '8px 14px', fontSize: 13, marginBottom: 22 }}>
-          <ArrowLeft size={15} /> Zurück zur Übersicht
-        </button>
+        {tab === 'protokolle' && (protokolle.length ? protokolle.map(p => (
+          <article key={p.id} className="panel eintrag">
+            <header><div><h2>{tagLang(p.datum)}</h2><p>{[p.nummer, p.zeit_von && p.zeit_bis && `${p.zeit_von.slice(0, 5)} bis ${p.zeit_bis.slice(0, 5)} Uhr`, p.mitarbeiter].filter(Boolean).join(' · ')}</p></div>
+              <div className="aktionen">{p.pdf_pfad && <PdfKnopf pfad={p.pdf_pfad} name={`${p.nummer || 'Protokoll'}.pdf`} />}
+                {isAdmin && <button className="btn-klein rot" onClick={() => loeschen('protokolle', p, 'Protokoll')} aria-label="Protokoll löschen"><Trash2 /></button>}</div></header>
+            {p.bereiche?.length > 0 && <ul className="bereiche">{p.bereiche.map(b => <li key={b.name} className={b.erledigt ? '' : 'offen'}>{b.erledigt ? '✓' : '○'} {b.name}{b.notiz && <em>{b.notiz}</em>}</li>)}</ul>}
+            {p.maengel && <p className="gelb-text">Auffälligkeit: {p.maengel}</p>}
+            {p.notizen && <p>{p.notizen}</p>}
+            <Fotos urls={(p.foto_pfade || []).map(x => urls[x]).filter(Boolean)} />
+          </article>
+        )) : <Leer>Noch keine Protokolle vorhanden.</Leer>)}
 
-        {loading ? (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '5rem 0' }}><div className="spin" /></div>
-        ) : (
-          <>
-            <div className="head" style={{ marginBottom: 20 }}>
-              <div>
-                <div className="head-tag">Objekt</div>
-                <h1>{objekt?.name}</h1>
-                <p style={{ color: 'var(--mt)', fontSize: 13, marginTop: 4 }}>{objekt?.adresse}</p>
-              </div>
-              <span className={`badge ${st.cls}`}><span className="d" />{st.label}</span>
-            </div>
+        {tab === 'hinweise' && (hinweise.length ? hinweise.map(s => (
+          <article key={s.id} className="panel eintrag">
+            <header><div><h2>{s.titel}</h2><p>{[s.nummer, `Gemeldet ${tag(s.created_at)}`, s.behoben_am && `behoben ${tag(s.behoben_am)}`].filter(Boolean).join(' · ')}</p></div>
+              <div className="aktionen"><span className={`pille${s.behoben ? '' : s.dringend ? ' rot' : ' warn'}`}>{s.behoben ? '✓ Behoben' : s.dringend ? 'Dringend' : 'Offen'}</span>
+                <button className="btn-klein" onClick={() => hinweisPdf(s)}><Download />PDF</button>
+                {isAdmin && <button className="btn-klein" onClick={() => behoben(s)}><CheckCheck />{s.behoben ? 'Wieder öffnen' : 'Behoben'}</button>}
+                {isAdmin && <button className="btn-klein rot" onClick={() => loeschen('schadensmeldungen', s, 'Hinweis')} aria-label="Hinweis löschen"><Trash2 /></button>}</div></header>
+            {s.beschreibung && <p>{s.beschreibung}</p>}
+            <Fotos urls={(s.foto_pfade || []).map(x => urls[x]).filter(Boolean)} />
+          </article>
+        )) : <Leer>Keine Hinweise zu diesem Objekt.</Leer>)}
 
-            {/* Tabs */}
-            <div style={{ borderBottom: '1px solid var(--bd)', marginBottom: 22 }}>
-              <Tab active={tab === 'protokolle'} onClick={() => setTab('protokolle')}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}><FileText size={15} /> Protokolle ({protokolle.length})</span>
-              </Tab>
-              <Tab active={tab === 'schaden'} onClick={() => setTab('schaden')}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}><AlertTriangle size={15} /> Hinweise ({schaeden.length})</span>
-              </Tab>
-            </div>
-
-            {tab === 'protokolle' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {protokolle.length === 0
-                  ? <div className="empty">Noch keine Protokolle vorhanden.</div>
-                  : protokolle.map(p => (
-                    <div key={p.id} className="panel" style={{ padding: 18, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 14 }}>
-                      <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                          <Calendar size={14} style={{ color: 'var(--c)' }} />
-                          <span style={{ fontWeight: 700, fontSize: 14 }}>{format(new Date(p.datum), 'dd. MMMM yyyy', { locale: de })}</span>
-                          {p.nummer && <span style={{ fontSize: 11, color: 'var(--mt)', fontFamily: 'monospace' }}>{p.nummer}</span>}
-                        </div>
-                        {p.notizen && <p style={{ fontSize: 13, color: 'var(--tx)', marginTop: 6 }}>{p.notizen}</p>}
-                        {p.mitarbeiter && <p style={{ fontSize: 12, color: 'var(--mt)', marginTop: 4 }}>Mitarbeiter: {p.mitarbeiter}</p>}
-                      </div>
-                      {p.pdf_url && (
-                        <a href={p.pdf_url} target="_blank" rel="noopener noreferrer" className="btn-line" style={{ padding: '7px 13px', fontSize: 12, flexShrink: 0 }}>
-                          <Download size={13} /> PDF
-                        </a>
-                      )}
-                    </div>
-                  ))}
-              </div>
-            )}
-
-            {tab === 'schaden' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {schaeden.length === 0
-                  ? <div className="empty"><CheckCircle2 size={30} style={{ color: 'var(--green)', margin: '0 auto 8px', display: 'block' }} />Keine Hinweise vorhanden.</div>
-                  : schaeden.map(s => (
-                    <div key={s.id} className="panel" style={{ padding: 18 }}>
-                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
-                        <div style={{ flex: 1, minWidth: 200 }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                            <span style={{ width: 8, height: 8, borderRadius: '50%', background: s.behoben ? 'var(--green)' : 'var(--yellow)' }} />
-                            <span style={{ fontWeight: 700, fontSize: 14 }}>{s.titel}</span>
-                            {s.nummer && <span style={{ fontSize: 11, color: 'var(--mt)', fontFamily: 'monospace' }}>{s.nummer}</span>}
-                          </div>
-                          {s.beschreibung && <p style={{ fontSize: 13, color: 'var(--tx)', marginTop: 4 }}>{s.beschreibung}</p>}
-                          <p style={{ fontSize: 12, color: 'var(--mt)', marginTop: 6 }}>Gemeldet: {format(new Date(s.created_at), 'dd.MM.yyyy', { locale: de })}</p>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                          <span className={`badge ${s.behoben ? 'ok' : 'warn'}`}><span className="d" />{s.behoben ? 'Behoben' : 'Offen'}</span>
-                          {isAdmin && !s.behoben && (
-                            <button
-                              onClick={async () => {
-                                await supabase.from('schadensmeldungen').update({ behoben: true }).eq('id', s.id)
-                                await supabase.from('objekte').update({ status: 'ok' }).eq('id', id)
-                                setSchaeden(prev => prev.map(x => x.id === s.id ? { ...x, behoben: true } : x))
-                              }}
-                              className="btn-line" style={{ padding: '7px 13px', fontSize: 12, color: 'var(--green)', borderColor: 'rgba(16,185,129,.3)' }}>
-                              <CheckCheck size={13} /> Als behoben
-                            </button>
-                          )}
-                          <button
-                            onClick={async () => {
-                              const blob = await generateSchadenPDF({
-                                objekt, hausverwaltung: '', titel: s.titel, nummer: s.nummer,
-                                beschreibung: s.beschreibung, datum: s.created_at?.split('T')[0],
-                                behoben: s.behoben,
-                                fotoUrls: (s.foto_urls && s.foto_urls.length) ? s.foto_urls : (s.foto_url ? [s.foto_url] : [])
-                              })
-                              const url = URL.createObjectURL(blob)
-                              const a = document.createElement('a')
-                              a.href = url; a.download = `Hinweis_${s.titel?.slice(0, 20)}.pdf`
-                              a.click(); URL.revokeObjectURL(url)
-                            }}
-                            className="btn-line" style={{ padding: '7px 13px', fontSize: 12 }}>
-                            <Download size={13} /> PDF
-                          </button>
-                        </div>
-                      </div>
-                      {(() => {
-                        const gal = (s.foto_urls && s.foto_urls.length) ? s.foto_urls : (s.foto_url ? [s.foto_url] : [])
-                        if (!gal.length) return null
-                        return (
-                          <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: gal.length === 1 ? '1fr' : 'repeat(2, 1fr)', gap: 10 }}>
-                            {gal.map((u, i) => (
-                              <a key={i} href={u} target="_blank" rel="noopener noreferrer">
-                                <img src={u} alt={`Hinweis Foto ${i + 1}`} style={{ borderRadius: 12, width: '100%', objectFit: 'cover', maxHeight: gal.length === 1 ? 400 : 220, border: '1px solid var(--bd)' }} />
-                              </a>
-                            ))}
-                          </div>
-                        )
-                      })()}
-                    </div>
-                  ))}
-              </div>
-            )}
-          </>
-        )}
-      </main>
-    </div>
+        {tab === 'termine' && <EinsatzTabelle zeilen={termine} leer="Zurzeit sind keine Termine eingetragen." />}
+      </>}
+    </Rahmen>
   )
 }

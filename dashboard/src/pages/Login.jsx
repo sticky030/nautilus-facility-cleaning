@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { Rechtslinks } from '../components/Rahmen'
 import { Mail, Lock } from 'lucide-react'
 
 export default function Login() {
@@ -61,6 +62,7 @@ export default function Login() {
 
         <div className="auth-foot">
           Bei Problemen: <a href="mailto:kontakt@nautilus-facility.de" style={{ color: 'var(--tx)' }}>kontakt@nautilus-facility.de</a>
+          <Rechtslinks />
         </div>
       </div>
     </div>

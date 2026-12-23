@@ -1,5 +1,7 @@
 import jsPDF from 'jspdf'
-import 'jspdf-autotable'
+import autoTable from 'jspdf-autotable/es'
+import { monatLang } from './zeit'
+import { leistungVon } from './konstanten'
 
 // ─── Nautilus Design-Token (dunkelblau + Cyan, druckfreundlich) ───
 const INK    = [  6,  16,  31]   // #06101F  Kopfband, Tabellenkopf
@@ -17,29 +19,44 @@ const AMBER  = [180,  90,  10]
 const PW = 210
 const M  = 18
 
+// Die PDF-Schrift kennt nur westeuropaeische Zeichen: ş wird s, Emojis fallen weg, Umlaute und Euro bleiben
+const lesbar = t => String(t).replace(/[^\u0000-\u00ff€„“”‚‘’…–—•]/g, z => z.normalize('NFKD').replace(/[^\u0000-\u00ff]/g, '') || ({ 'ı': 'i', 'ł': 'l', 'Ł': 'L', 'đ': 'd', 'Đ': 'D' }[z] ?? ''))
+function neuesPdf() {
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true })
+  const text = doc.text.bind(doc)
+  doc.text = (t, ...rest) => text(Array.isArray(t) ? t.map(lesbar) : lesbar(t), ...rest)
+  return doc
+}
+
 function fmtDate(d) {
   if (!d) return ''
   const [y, mo, day] = d.split('-')
   return `${day}.${mo}.${y}`
 }
 
-async function imgToBase64(url) {
+// Bild laden, auf max Pixel verkleinern (haelt die PDF klein) und Seitenverhaeltnis mitgeben
+async function bildLaden(url, max = 1100, typ = 'image/jpeg') {
   try {
-    const r = await fetch(url)
-    const b = await r.blob()
-    return await new Promise(res => {
-      const fr = new FileReader()
-      fr.onloadend = () => res(fr.result)
-      fr.readAsDataURL(b)
-    })
+    const b = await createImageBitmap(await (await fetch(url)).blob())
+    const f = Math.min(1, max / Math.max(b.width, b.height))
+    const c = document.createElement('canvas')
+    c.width = Math.round(b.width * f); c.height = Math.round(b.height * f)
+    c.getContext('2d').drawImage(b, 0, 0, c.width, c.height)
+    return { data: c.toDataURL(typ, 0.82), w: c.width, h: c.height }
   } catch { return null }
+}
+// Bild unverzerrt in einen Rahmen einpassen
+function einpassen(doc, bild, x, y, w, h) {
+  const f = Math.min(w / bild.w, h / bild.h)
+  const bw = bild.w * f, bh = bild.h * f
+  doc.addImage(bild.data, 'JPEG', x + (w - bw) / 2, y + (h - bh) / 2, bw, bh)
 }
 
 // Freigestelltes Logo einmalig laden (Fallback: Wortmarke im Kopf)
 let LOGO
 const LOGO_RATIO = 668 / 469 // Breite / Hoehe des freigestellten PNG
 async function ensureLogo() {
-  if (LOGO === undefined) LOGO = await imgToBase64('/nautilus-logo-transparent.png')
+  if (!LOGO) LOGO = (await bildLaden('/nautilus-logo-transparent.png', 420, 'image/png'))?.data || null
 }
 
 // Weisse Seite + heller Body
@@ -71,18 +88,22 @@ function leftBar(doc, x, y, h) {
 // Gerahmter Info-Kopfblock mit Trennern (2..4 Spalten)
 function infoPanel(doc, y, items) {
   const TW = PW - 2 * M
-  const infoH = 25
+  const icw = TW / items.length
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5)
+  const gross = items.map(it => doc.splitTextToSize(lesbar(it[1] || 'k. A.'), icw - 12))
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(7)
+  const klein = items.map(it => (it[2] ? doc.splitTextToSize(lesbar(it[2]), icw - 12) : []))
+  const infoH = Math.max(25, ...items.map((_, i) => 14 + (gross[i].length - 1) * 3.7 + 5.2 + klein[i].length * 3.1 + 2))
   doc.setFillColor(...PAPER); doc.setDrawColor(...BORDER); doc.setLineWidth(0.3)
   doc.roundedRect(M, y, TW, infoH, 3, 3, 'FD')
-  const icw = TW / items.length
   items.forEach((it, i) => {
     const x = M + i * icw + 8
     if (i > 0) { doc.setDrawColor(...BORDER); doc.setLineWidth(0.3); doc.line(M + i * icw, y + 4.5, M + i * icw, y + infoH - 4.5) }
     doc.setFont('helvetica', 'bold'); doc.setFontSize(5.8); doc.setTextColor(...CYAND); doc.setCharSpace(0.4)
     doc.text(it[0], x, y + 7.5); doc.setCharSpace(0)
     doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...DARK)
-    doc.text(it[1] || 'k. A.', x, y + 14, { maxWidth: icw - 12 })
-    if (it[2]) { doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...MUTED); doc.text(it[2], x, y + 19.5, { maxWidth: icw - 12 }) }
+    doc.text(gross[i], x, y + 14, { lineHeightFactor: 1.23 })
+    if (it[2]) { doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...MUTED); doc.text(klein[i], x, y + 19.2 + (gross[i].length - 1) * 3.7, { lineHeightFactor: 1.25 }) }
   })
   return y + infoH
 }
@@ -141,10 +162,10 @@ function drawFooter(doc, pageNum, totalPages) {
 // ─────────────────────────────────────────────────────────
 export async function generateProtocolPDF({
   objekt, datum, zeitVon, zeitBis, mitarbeiter,
-  bereiche, gesamtNotizen, maengel,
+  bereiche, notizen, maengel,
   nummer = null, signatureDataURL, fotoUrls = []
 }) {
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
+  const doc = neuesPdf()
   const nr  = nummer || `NFD-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 900 + 100))}`
   await ensureLogo()
 
@@ -163,19 +184,9 @@ export async function generateProtocolPDF({
 
   // Reinigungsbereiche
   y = sectionTitle(doc, 'REINIGUNGSBEREICHE', y)
-  const labels = {
-    eingang: 'Eingangsbereich / Haustür', treppenhaus: 'Treppenhaus', aufzug: 'Aufzug / Fahrstuhl',
-    keller: 'Keller / Kellergang', muellraum: 'Müllraum', fahrradraum: 'Fahrradraum',
-    aussenanlage: 'Außenanlage / Gehweg', tiefgarage: 'Tiefgarage / Stellplätze',
-    waschraum: 'Wasch- / Trockenraum', dachboden: 'Dachboden / Gemeinschaftsraum',
-  }
-  const rows = Object.entries(bereiche).map(([key, val]) => [
-    labels[key] || key,
-    val.erledigt ? 'Gereinigt' : 'Nicht erledigt',
-    val.notiz || '',
-  ])
+  const rows = bereiche.map(b => [b.name, b.erledigt ? 'Gereinigt' : 'Nicht erledigt', b.notiz || ''])
 
-  doc.autoTable({
+  autoTable(doc, {
     startY: y,
     margin: { left: M, right: M },
     head: [['Bereich', 'Status', 'Anmerkung']],
@@ -218,10 +229,11 @@ export async function generateProtocolPDF({
 
   // Maengel
   if (maengel?.trim()) {
-    if (y > 238) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38 }
-    y = sectionTitle(doc, 'MÄNGEL / BESONDERHEITEN', y)
-    const lines = doc.splitTextToSize(maengel, PW - M * 2 - 14)
-    const bh = lines.length * 5.5 + 12
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8)
+    const lines = doc.splitTextToSize(lesbar(maengel.trim()), PW - M * 2 - 14)
+    const bh = lines.length * 3.3 + 9
+    if (y + bh > 262) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38 }
+    y = sectionTitle(doc, 'AUFFÄLLIGKEITEN', y)
     doc.setFillColor(254, 246, 246); doc.setDrawColor(232, 200, 200); doc.setLineWidth(0.3)
     doc.roundedRect(M, y, PW - M * 2, bh, 2, 2, 'FD')
     doc.setFillColor(...RED); doc.rect(M, y, 2.5, bh, 'F')
@@ -230,17 +242,18 @@ export async function generateProtocolPDF({
     y += bh + 12
   }
 
-  // Notizen: freies Feld fuer handschriftliche Vermerke
-  {
-    const bh = 34
-    if (y > 250 - bh) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38 }
-    y = sectionTitle(doc, 'NOTIZEN', y)
-    doc.setFillColor(...WHITE); doc.setDrawColor(...BORDER); doc.setLineWidth(0.3)
+  // Notiz fuer den Kunden
+  if (notizen?.trim()) {
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8)
+    const lines = doc.splitTextToSize(lesbar(notizen.trim()), PW - M * 2 - 14)
+    const bh = lines.length * 3.3 + 9
+    if (y + bh > 262) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38 }
+    y = sectionTitle(doc, 'NOTIZ', y)
+    doc.setFillColor(...PAPER); doc.setDrawColor(...BORDER); doc.setLineWidth(0.3)
     doc.roundedRect(M, y, PW - M * 2, bh, 2, 2, 'FD')
     leftBar(doc, M, y, bh)
-    // dezente Schreiblinien
-    doc.setDrawColor(...BORDER); doc.setLineWidth(0.2)
-    for (let ly = y + 11; ly < y + bh - 3; ly += 8) doc.line(M + 9, ly, PW - M - 7, ly)
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...DARK)
+    doc.text(lines, M + 8, y + 7.5)
     y += bh + 12
   }
 
@@ -262,23 +275,23 @@ export async function generateProtocolPDF({
       doc.setFillColor(...WHITE); doc.setDrawColor(...BORDER); doc.setLineWidth(0.3)
       doc.roundedRect(fx, y, fw, fh + 9, 2, 2, 'FD')
       doc.setFillColor(...CYAN); doc.rect(fx, y, fw, 2, 'F')
-      const data = await imgToBase64(fotoUrls[i])
-      if (data) { try { doc.addImage(data, data.startsWith('data:image/png') ? 'PNG' : 'JPEG', fx + 2, y + 4.5, fw - 4, fh - 1) } catch {} }
+      const bild = await bildLaden(fotoUrls[i])
+      if (bild) { try { einpassen(doc, bild, fx + 2, y + 4, fw - 4, fh - 1) } catch { /* Foto auslassen */ } }
       doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(...MUTED)
       doc.text(`Foto ${i + 1}  ·  ${fmtDate(datum)}`, fx + 4, y + fh + 7)
     }
     y += fh + 20
   }
 
-  // Unterschrift Mitarbeiter
-  {
+  // Unterschrift Mitarbeiter (nur wenn vorhanden)
+  if (signatureDataURL) {
     if (y > 196) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38 }
     y = sectionTitle(doc, 'UNTERSCHRIFT MITARBEITER', y)
     const sw = PW - M * 2
     const sh = 40
     doc.setFillColor(...WHITE); doc.setDrawColor(...BORDER); doc.setLineWidth(0.3)
     doc.roundedRect(M, y, sw, sh, 2, 2, 'FD')
-    if (signatureDataURL) { try { doc.addImage(signatureDataURL, 'PNG', M + 4, y + 3, sw - 8, sh - 6) } catch {} }
+    try { const uh = sh - 6, uw = uh * 500 / 150; doc.addImage(signatureDataURL, 'PNG', M + 6, y + 3, uw, uh) } catch { /* ohne Bild */ }
     doc.setDrawColor(...CYAN); doc.setLineWidth(0.4)
     doc.line(M + 5, y + sh + 6, M + 90, y + sh + 6)
     doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...DARK)
@@ -293,7 +306,7 @@ export async function generateProtocolPDF({
     doc.roundedRect(M, y, hw, 14, 2, 2, 'FD')
     leftBar(doc, M, y, 14)
     doc.setFont('helvetica', 'italic'); doc.setFontSize(6.5); doc.setTextColor(...MUTED)
-    doc.text('Mit seiner Unterschrift bestätigt der Mitarbeiter die ordnungsgemäße Durchführung aller Reinigungsarbeiten.', M + 7, y + 5.5, { maxWidth: hw - 10 })
+    doc.text('Mit der Unterschrift bestätigt der Mitarbeiter die Durchführung der oben als erledigt markierten Arbeiten.', M + 7, y + 5.5, { maxWidth: hw - 10 })
     doc.text('Dieses Protokoll wurde digital erstellt und ist ohne Stempel gültig.', M + 7, y + 11)
   }
 
@@ -306,10 +319,10 @@ export async function generateProtocolPDF({
 // HINWEIS PDF (Schadensmeldung)
 // ─────────────────────────────────────────────────────────
 export async function generateSchadenPDF({
-  objekt, hausverwaltung, titel, beschreibung, datum, nummer = null, behoben = false, fotoUrl = null, fotoUrls = []
+  objekt, kunde, titel, beschreibung, datum, nummer = null, behoben = false, fotoUrl = null, fotoUrls = []
 }) {
   const fotos = (fotoUrls && fotoUrls.length) ? fotoUrls : (fotoUrl ? [fotoUrl] : [])
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
+  const doc = neuesPdf()
   const nr  = nummer || `NFS-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 900 + 100))}`
   const d   = datum || new Date().toISOString().split('T')[0]
   await ensureLogo()
@@ -321,23 +334,25 @@ export async function generateSchadenPDF({
   const TW = PW - 2 * M
   y = infoPanel(doc, y, [
     ['OBJEKT', objekt?.name || 'k. A.', objekt?.adresse || ''],
-    ['KUNDE', hausverwaltung || 'k. A.', ''],
+    ['KUNDE', kunde || 'k. A.', ''],
     ['GEMELDET AM', fmtDate(d), ''],
   ]) + 13
 
   y = sectionTitle(doc, 'HINWEIS', y)
   doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(...DARK)
-  doc.text(titel || 'Ohne Titel', M, y - 2, { maxWidth: TW })
-  y += 10
+  const zeilen = doc.splitTextToSize(lesbar(titel || 'Ohne Titel'), TW)
+  doc.text(zeilen, M, y + 1)
+  y += zeilen.length * 5.3 + 8
 
   if (beschreibung?.trim()) {
     y = sectionTitle(doc, 'BESCHREIBUNG', y)
-    const lines = doc.splitTextToSize(beschreibung, PW - M * 2 - 14)
-    const bh = lines.length * 5.5 + 12
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8)
+    const lines = doc.splitTextToSize(lesbar(beschreibung.trim()), PW - M * 2 - 14)
+    const bh = lines.length * 3.3 + 9
     doc.setFillColor(...PAPER); doc.setDrawColor(...BORDER); doc.setLineWidth(0.3)
     doc.roundedRect(M, y, PW - M * 2, bh, 2, 2, 'FD')
     leftBar(doc, M, y, bh)
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...MUTED)
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...DARK)
     doc.text(lines, M + 8, y + 7.5)
     y += bh + 12
   }
@@ -360,8 +375,8 @@ export async function generateSchadenPDF({
       doc.setFillColor(...WHITE); doc.setDrawColor(...BORDER); doc.setLineWidth(0.3)
       doc.roundedRect(fx, y, fw, fh + 9, 2, 2, 'FD')
       doc.setFillColor(...CYAN); doc.rect(fx, y, fw, 2, 'F')
-      const data = await imgToBase64(fotos[i])
-      if (data) { try { doc.addImage(data, data.startsWith('data:image/png') ? 'PNG' : 'JPEG', fx + 2, y + 4.5, fw - 4, fh - 1) } catch {} }
+      const bild = await bildLaden(fotos[i])
+      if (bild) { try { einpassen(doc, bild, fx + 2, y + 4, fw - 4, fh - 1) } catch { /* Foto auslassen */ } }
       doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(...MUTED)
       doc.text(`Foto ${i + 1}  ·  ${fmtDate(d)}`, fx + 4, y + fh + 7)
     }
@@ -391,6 +406,53 @@ export async function generateSchadenPDF({
   doc.setFont('helvetica', 'italic'); doc.setFontSize(6.5); doc.setTextColor(...MUTED)
   doc.text('Dieser Hinweis wurde durch das Nautilus Facility Cleaning Portal erstellt.', M + 7, y + 6, { maxWidth: PW - M * 2 - 10 })
 
+  const total = doc.internal.getNumberOfPages()
+  for (let i = 1; i <= total; i++) { doc.setPage(i); drawFooter(doc, i, total) }
+  return doc.output('blob')
+}
+
+// ─────────────────────────────────────────────────────────
+// MONATSBERICHT PDF
+// ─────────────────────────────────────────────────────────
+export async function generateBerichtPDF({ kunde, monat, zeilen, summe }) {
+  const doc = neuesPdf()
+  const heute = new Date().toISOString().slice(0, 10)
+  await ensureLogo()
+  const kopf = () => { bgPage(doc); drawHeader(doc, 'Reinigungsbericht', heute, monatLang(monat)) }
+  kopf()
+  let y = infoPanel(doc, 38, [
+    ['KUNDE', kunde?.name || 'k. A.', kunde?.ansprechpartner || ''],
+    ['ZEITRAUM', monatLang(monat), ''],
+    ['REINIGUNGEN', String(summe.erledigt), ''],
+    ['HINWEISE', `${summe.gemeldet} gemeldet`, `${summe.behoben} behoben, ${summe.offen} offen`],
+  ]) + 13
+  const stil = {
+    margin: { left: M, right: M, top: 38, bottom: 22 }, theme: 'plain',
+    styles: { font: 'helvetica', fontSize: 8, textColor: DARK, cellPadding: { top: 3.2, bottom: 3.2, left: 5, right: 5 }, lineColor: BORDER, lineWidth: { top: 0, right: 0, bottom: 0.15, left: 0 } },
+    headStyles: { fillColor: INK, textColor: WHITE, fontSize: 7, fontStyle: 'bold', lineWidth: 0 },
+    alternateRowStyles: { fillColor: [250, 251, 253] }, willDrawPage: d => { if (d.pageNumber > 1) kopf() },
+  }
+  for (const z of zeilen) {
+    if (y > 235) { doc.addPage(); kopf(); y = 38 }
+    y = sectionTitle(doc, `${z.objekt.name}`.toUpperCase(), y)
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...MUTED)
+    doc.text([leistungVon(z.objekt), z.objekt.adresse].filter(Boolean).join('  ·  '), M, y - 2.5)
+    y += 2
+    if (z.erledigt.length) {
+      autoTable(doc, { ...stil, startY: y, head: [['Datum', 'Protokoll', 'Bereiche erledigt', 'Auffälligkeiten']],
+        body: z.erledigt.slice().sort((a, b) => a.datum.localeCompare(b.datum)).map(e => {
+          const b = e.protokoll.bereiche || []
+          return [fmtDate(e.datum), e.protokoll.nummer || '', b.length ? `${b.filter(x => x.erledigt).length} von ${b.length}` : '', e.protokoll.maengel || '']
+        }), columnStyles: { 0: { cellWidth: 28 }, 1: { cellWidth: 34 }, 2: { cellWidth: 34 } } })
+      y = doc.lastAutoTable.finalY + 6
+    } else { doc.setFontSize(8); doc.setTextColor(...DARK); doc.text('Keine Reinigung in diesem Monat.', M, y + 3); y += 9 }
+    if (z.gemeldet.length) {
+      autoTable(doc, { ...stil, startY: y, head: [['Hinweis', 'Nummer', 'Gemeldet', 'Status']],
+        body: z.gemeldet.map(h => [h.titel, h.nummer || '', fmtDate(h.created_at.slice(0, 10)), h.behoben ? 'Behoben' : 'Offen']), columnStyles: { 1: { cellWidth: 34 }, 2: { cellWidth: 26 }, 3: { cellWidth: 24 } } })
+      y = doc.lastAutoTable.finalY + 6
+    }
+    y += 8
+  }
   const total = doc.internal.getNumberOfPages()
   for (let i = 1; i <= total; i++) { doc.setPage(i); drawFooter(doc, i, total) }
   return doc.output('blob')

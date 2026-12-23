@@ -1,56 +1,20 @@
-# Nautilus Dashboard – Setup in 15 Minuten
+# Kundenportal dashboard.nautilus-facility.de
 
-## 1. Supabase einrichten (kostenlos)
+Stand: 23.12.2026. Aussehen wie das große Dashboard-Beispiel auf den Gewerbeseiten.
 
-1. Gehe auf https://supabase.com → „Start your project" → kostenloses Konto anlegen
-2. Neues Projekt erstellen: Name „nautilus-dashboard", Region „Frankfurt (eu-central-1)"
-3. Passwort notieren, dann warten bis das Projekt bereit ist (~1 Min)
-4. Links auf **SQL Editor** → Inhalt von `supabase-schema.sql` reinkopieren → **Run**
-5. Unter **Project Settings → API** notieren:
-   - Project URL (z.B. https://xxxxx.supabase.co)
-   - anon public key
+## Aufbau
+- **Oberfläche:** `src/` (React, Vite). Veröffentlichen: Philipp führt `bash dashboard-deploy.sh` aus, Vercel baut automatisch.
+- **Datenbank, Anmeldung, Dateien:** Supabase, Projekt „Nautilus-Dashboard“, Frankfurt. Zugriffsregeln in `supabase-update-2026-12.sql` (ausgeführt). Kunden sehen nur eigene Objekte, Verwaltung ist, wer in der Tabelle `admins` steht.
+- **Server-Funktionen:** `supabase/functions/` (`kunde-zugang` = Zugangslink, `benachrichtigung` = E-Mail). Änderungen im Supabase-Editor einspielen. Der Schalter „Verify JWT with legacy secret“ muss bei beiden AUS sein, weil das Projekt neue Schlüssel nutzt. Die Berechtigung prüft jede Funktion selbst über `is_admin`.
+- **E-Mail:** Geheimnisse `SMTP_BENUTZER` und `SMTP_PASSWORT` in Supabase (Edge Functions, Secrets). Fehlen sie, läuft alles normal, nur ohne E-Mail.
 
-## 2. .env Datei anlegen
+## Alltag (Verwaltung)
+- **Kunden:** Kunde anlegen, Objekt anlegen, „Zugang“ klicken, Link an den Kunden schicken. Er vergibt sein Passwort selbst. Der Link gilt 24 Stunden und nur einmal.
+- **Termine:** einzeln oder als Serie, bis 60 Termine. „Entfällt“ mit kurzem Grund für den Kunden.
+- **Protokoll:** Objekt wählen, „Alle erledigt“, bei Bedarf Fotos und Auffälligkeiten, speichern. PDF entsteht automatisch, der Termin des Tages wird erledigt.
+- **Hinweis:** Schaden mit Foto melden. „Behoben“ wird im Objekt unter Hinweise gesetzt.
+- **Ansicht:** zeigt das Portal genau so, wie der Kunde es sieht.
 
-Im `dashboard/` Ordner eine Datei `.env` erstellen:
-
-```
-VITE_SUPABASE_URL=https://DEINE-ID.supabase.co
-VITE_SUPABASE_ANON_KEY=dein-anon-key
-VITE_ADMIN_EMAIL=philipp.deboer97@yahoo.com
-```
-
-## 3. Dependencies installieren & starten
-
-```bash
-cd dashboard
-npm install
-npm run dev
-```
-
-→ Öffnet sich unter http://localhost:5173
-
-## 4. Ersten Admin-User anlegen
-
-In Supabase → **Authentication → Users → Add user**:
-- Deine E-Mail: philipp.deboer97@yahoo.com
-- Passwort nach Wahl
-- „Auto Confirm User" aktivieren
-
-## 5. Auf Vercel deployen (kostenlos)
-
-1. https://vercel.com → kostenloses Konto
-2. „New Project" → GitHub Repo verknüpfen oder Ordner hochladen
-3. Environment Variables eintragen (wie in .env)
-4. Deploy → fertig
-5. Eigene Domain: In Vercel „Domains" → dashboard.nautilus-facility.de eintragen
-   Dann beim Domain-Anbieter einen CNAME-Eintrag auf cname.vercel-dns.com setzen
-
-## Tägliche Nutzung
-
-- **Protokoll eintragen:** /admin → „Protokoll eintragen"
-- **Schaden melden:** /admin → „Schaden melden" (mit Foto)
-- **Neuen Kunden anlegen:** /admin → „Neue Hausverwaltung"
-- **Neues Objekt:** /admin → „Neues Objekt"
-
-Der Kunde bekommt seine Login-Daten und sieht unter /dashboard nur seine eigenen Objekte.
+## Regeln
+- Fotos nur vom Objekt, keine Personen, Akten oder Bildschirme.
+- Wird ein Kunde gelöscht, verschwinden auch Protokolle, Fotos und sein Zugang endgültig.

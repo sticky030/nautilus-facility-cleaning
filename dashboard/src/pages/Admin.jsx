@@ -1,307 +1,232 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { addDays, addMonths, format, parseISO } from 'date-fns'
 import { supabase } from '../lib/supabase'
-import { generateSchadenPDF } from '../lib/generatePDF'
-import { sendEmail } from '../lib/sendEmail'
-import Sidebar from '../components/Sidebar'
-import ProtocolForm from '../components/ProtocolForm'
-import { FileText, AlertTriangle, Building2, Users, Check } from 'lucide-react'
+import Rahmen, { Kopf, Laden, Leer, Meldung } from '../components/Rahmen'
+import ProtocolForm, { ObjektWahl, FotoWahl, benachrichtigen } from '../components/ProtocolForm'
+import { ARTEN, bereicheVon } from '../lib/konstanten'
+import { fotosHochladen, dateienLoeschen } from '../lib/dateien'
+import { funktion, pruefe } from '../lib/funktionen'
+import { kundeMerken } from '../lib/kundendaten'
+import { heuteISO, wann } from '../lib/zeit'
+import { Copy, Eye, KeyRound, Pencil, Plus, Trash2 } from 'lucide-react'
 
-export default function Admin({ session }) {
-  const [activeSection, setActiveSection] = useState('protokoll')
-  const [kunden, setKunden] = useState([])
-  const [success, setSuccess] = useState('')
-  const [loading, setLoading] = useState(false)
-  const navigate = useNavigate()
+const TEILE = [['protokoll', 'Protokoll'], ['hinweis', 'Hinweis'], ['termine', 'Termine'], ['kunden', 'Kunden']]
 
-  // Hinweis form
-  const [selectedHV, setSelectedHV] = useState('')
-  const [selectedObjekt, setSelectedObjekt] = useState('')
-  const [objekte, setObjekte] = useState([])
-  const [schadenTitel, setSchadenTitel] = useState('')
-  const [schadenBeschreibung, setSchadenBeschreibung] = useState('')
-  const [schadenFotos, setSchadenFotos] = useState([])
-
-  // Kunde form
-  const [hvName, setHvName] = useState('')
-  const [hvEmail, setHvEmail] = useState('')
-  const [hvRegistrierLink, setHvRegistrierLink] = useState('')
-
-  // Objekt form
-  const [objektName, setObjektName] = useState('')
-  const [objektAdresse, setObjektAdresse] = useState('')
-  const [objektGroesse, setObjektGroesse] = useState('')
-  const [objektTurnus, setObjektTurnus] = useState('')
-
-  useEffect(() => {
-    supabase.from('hausverwaltungen').select('id, name').then(({ data }) => setKunden(data || []))
-  }, [])
-
-  useEffect(() => {
-    if (!selectedHV) { setObjekte([]); setSelectedObjekt(''); return }
-    supabase.from('objekte').select('id, name').eq('hausverwaltung_id', selectedHV)
-      .then(({ data }) => setObjekte(data || []))
-  }, [selectedHV])
-
-  function showSuccess(msg) {
-    setSuccess(msg)
-    setTimeout(() => setSuccess(''), 4000)
-  }
-
-  async function handleSchadenseintrag(e) {
-    e.preventDefault(); setLoading(true)
+export default function Admin() {
+  const [teil, setTeil] = useState('protokoll')
+  const [d, setD] = useState(null)
+  const [fehler, setFehler] = useState('')
+  const laden = useCallback(async () => {
     try {
-      const fotoUrls = []
-      for (const foto of schadenFotos) {
-        const path = `schaeden/${selectedObjekt}/${Date.now()}_${foto.name}`
-        const { data: up } = await supabase.storage.from('fotos').upload(path, foto)
-        if (up) fotoUrls.push(supabase.storage.from('fotos').getPublicUrl(path).data.publicUrl)
-      }
-
-      const objekt = objekte.find(o => o.id === selectedObjekt)
-      const hv = kunden.find(h => h.id === selectedHV)
-
-      // Fortlaufende Hinweis-Nummer atomar aus der Datenbank
-      const { data: nummer } = await supabase.rpc('next_beleg', { p_prefix: 'NFS' })
-
-      const pdfBlob = await generateSchadenPDF({
-        objekt, hausverwaltung: hv?.name, titel: schadenTitel,
-        beschreibung: schadenBeschreibung, nummer,
-        datum: new Date().toISOString().split('T')[0], fotoUrls,
-      })
-      const pdfPath = `schaeden/${selectedObjekt}/hinweis_${Date.now()}.pdf`
-      await supabase.storage.from('fotos').upload(pdfPath, pdfBlob, { contentType: 'application/pdf' })
-
-      await supabase.from('schadensmeldungen').insert({
-        objekt_id: selectedObjekt, titel: schadenTitel,
-        beschreibung: schadenBeschreibung, nummer,
-        foto_url: fotoUrls[0] || null, foto_urls: fotoUrls, behoben: false
-      })
-      await supabase.from('objekte').update({ status: 'hinweis' }).eq('id', selectedObjekt)
-
-      const { data: hvFull } = await supabase.from('hausverwaltungen').select('email').eq('id', selectedHV).single()
-      if (hvFull?.email) {
-        await sendEmail({
-          to: hvFull.email,
-          subject: `Neuer Hinweis, ${objekt?.name}`,
-          html: `
-            <div style="font-family:sans-serif;max-width:520px;margin:0 auto;color:#0f172a">
-              <div style="background:#06101f;padding:22px 30px">
-                <p style="color:#06b6d4;font-size:11px;letter-spacing:2px;margin:0">NAUTILUS FACILITY CLEANING</p>
-              </div>
-              <div style="padding:30px;border:1px solid #e2e8f0;border-top:none">
-                <h2 style="margin:0 0 14px;font-size:19px">Neuer Hinweis eingegangen</h2>
-                <p style="color:#475569;margin:0 0 8px">Für Ihr Objekt <strong>${objekt?.name}</strong> wurde ein Hinweis erfasst.</p>
-                <div style="background:#fff7ed;border-left:3px solid #f59e0b;padding:12px 16px;margin:16px 0;border-radius:4px">
-                  <p style="margin:0;font-weight:600;color:#b45309">${schadenTitel}</p>
-                  ${schadenBeschreibung ? `<p style="margin:8px 0 0;color:#475569;font-size:14px">${schadenBeschreibung}</p>` : ''}
-                </div>
-                <a href="https://dashboard.nautilus-facility.de" style="background:#06b6d4;color:#04121f;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block">Im Portal ansehen</a>
-                <p style="color:#94a3b8;font-size:12px;margin-top:30px">Nautilus Facility Cleaning · Berlin · kontakt@nautilus-facility.de</p>
-              </div>
-            </div>`
-        })
-      }
-
-      setSchadenTitel(''); setSchadenBeschreibung(''); setSchadenFotos([])
-      showSuccess('Hinweis und PDF gespeichert.')
-    } catch (err) {
-      showSuccess('Fehler: ' + err.message)
-    }
-    setLoading(false)
-  }
-
-  async function handleNeuerKunde(e) {
-    e.preventDefault(); setLoading(true)
-    const { error } = await supabase.from('hausverwaltungen').insert({ name: hvName, email: hvEmail })
-    if (!error) {
-      setHvRegistrierLink(`${window.location.origin}/signup`)
-      showSuccess('Kunde angelegt. Registrierungslink kopieren.')
-    } else {
-      showSuccess('Fehler: ' + (error?.message || 'Unbekannt'))
-    }
-    setLoading(false)
-  }
-
-  async function handleNeuesObjekt(e) {
-    e.preventDefault(); setLoading(true)
-    const { error } = await supabase.from('objekte').insert({
-      hausverwaltung_id: selectedHV, name: objektName, adresse: objektAdresse,
-      groesse: objektGroesse || null, turnus: objektTurnus || null, status: 'ok'
-    })
-    if (error) {
-      showSuccess('Fehler: ' + (error.message || 'Unbekannt'))
-    } else {
-      setObjektName(''); setObjektAdresse(''); setObjektGroesse(''); setObjektTurnus('')
-      showSuccess('Objekt angelegt.')
-    }
-    setLoading(false)
-  }
-
-  const sections = [
-    { id: 'protokoll', label: 'Protokoll erstellen', icon: <FileText size={15} /> },
-    { id: 'schaden', label: 'Hinweis melden', icon: <AlertTriangle size={15} /> },
-    { id: 'objekt', label: 'Neues Objekt', icon: <Building2 size={15} /> },
-    { id: 'hv', label: 'Neuer Kunde', icon: <Users size={15} /> },
-  ]
-
+      const [k, o, t] = await Promise.all([
+        supabase.from('hausverwaltungen').select('id, name, email, ansprechpartner, funktion, benachrichtigung, user_id').order('name'),
+        supabase.from('objekte').select('id, hausverwaltung_id, name, adresse, art, gebiet, leistung, groesse, turnus, bereiche').order('name'),
+        supabase.from('termine').select('id, objekt_id, datum, zeit, leistung, status, hinweis').gte('datum', heuteISO()).order('datum').order('zeit'),
+      ])
+      setD({ kunden: pruefe(k), objekte: pruefe(o), termine: pruefe(t) }); setFehler('')
+    } catch (e) { setFehler('Daten nicht erreichbar: ' + e.message) }
+  }, [])
+  useEffect(() => { laden() }, [laden])
+  const Teil = { protokoll: ProtokollTeil, hinweis: HinweisTeil, termine: TermineTeil, kunden: KundenTeil }[teil]
   return (
-    <div className="app">
-      <Sidebar session={session} view={null} onSelect={() => navigate('/dashboard')} />
+    <Rahmen isAdmin ansicht="admin">
+      <Kopf titel="Verwaltung" />
+      <div className="reiterleiste">{TEILE.map(([k, l]) => <button key={k} className={`reiter${teil === k ? ' an' : ''}`} aria-pressed={teil === k} onClick={() => setTeil(k)}>{l}</button>)}</div>
+      <Meldung text={fehler} fehler />
+      {!d ? (fehler ? null : <Laden />) : (teil !== 'kunden' && !d.objekte.length)
+        ? <Leer>Bitte zuerst unter „Kunden“ einen Kunden mit Objekt anlegen.</Leer>
+        : <Teil {...d} neu={laden} />}
+    </Rahmen>
+  )
+}
 
-      <main className="main" style={{ maxWidth: 900 }}>
-        <div className="head" style={{ marginBottom: 22 }}>
-          <div>
-            <div className="head-tag">Verwaltung</div>
-            <h1>Admin</h1>
-          </div>
+const ProtokollTeil = ({ kunden, objekte, neu }) => <ProtocolForm kunden={kunden} objekte={objekte} onFertig={neu} />
+
+function HinweisTeil({ kunden, objekte, neu }) {
+  const leer = { objekt: '', titel: '', beschreibung: '', dringend: false }
+  const [f, setF] = useState(leer); const [fotos, setFotos] = useState([])
+  const [m, setM] = useState({}); const [laeuft, setLaeuft] = useState(false)
+  async function speichern(e) {
+    e.preventDefault(); setM({}); setLaeuft(true)
+    let pfade = []
+    try {
+      pfade = await fotosHochladen('schaeden', f.objekt, fotos)
+      const nummer = pruefe(await supabase.rpc('next_beleg', { p_prefix: 'NFS' }))
+      const h = pruefe(await supabase.from('schadensmeldungen').insert({ objekt_id: f.objekt, nummer, titel: f.titel.trim(), beschreibung: f.beschreibung.trim() || null, dringend: f.dringend, behoben: false, foto_pfade: pfade }).select('id').single())
+      pfade = []
+      const mail = await benachrichtigen('hinweis', h.id)
+      setF(leer); setFotos([]); setM({ text: `Hinweis ${nummer} gespeichert.${mail}` }); neu()
+    } catch (err) { await dateienLoeschen(pfade); setM({ text: 'Nicht gespeichert: ' + err.message, fehler: true }) }
+    setLaeuft(false)
+  }
+  return (
+    <form className="panel formular" onSubmit={speichern}>
+      <h2>Hinweis oder Schaden melden</h2>
+      <label className="flabel" htmlFor="objekt">Objekt</label>
+      <ObjektWahl kunden={kunden} objekte={objekte} wert={f.objekt} onWahl={v => setF({ ...f, objekt: v })} />
+      <label className="flabel" htmlFor="ht">Kurz gesagt</label>
+      <input id="ht" className="field" maxLength={90} placeholder="z. B. Glühbirne defekt, Flur 2. OG" value={f.titel} onChange={e => setF({ ...f, titel: e.target.value })} required />
+      <label className="flabel" htmlFor="hb">Beschreibung (optional)</label>
+      <textarea id="hb" className="field" rows={3} value={f.beschreibung} onChange={e => setF({ ...f, beschreibung: e.target.value })} />
+      <FotoWahl fotos={fotos} setFotos={setFotos} />
+      <label className="haken"><input type="checkbox" checked={f.dringend} onChange={e => setF({ ...f, dringend: e.target.checked })} />Dringend</label>
+      <button className="btn-c breit" disabled={laeuft}>{laeuft ? 'Wird gespeichert …' : 'Hinweis speichern'}</button>
+      <Meldung {...m} />
+    </form>
+  )
+}
+
+function TermineTeil({ kunden, objekte, termine, neu }) {
+  const [f, setF] = useState({ objekt: '', datum: heuteISO(), zeit: '', takt: '7', anzahl: 12, leistung: '' })
+  const [m, setM] = useState({})
+  async function anlegen(e) {
+    e.preventDefault(); setM({})
+    const start = parseISO(f.datum); const n = f.takt === '0' ? 1 : Math.min(60, Math.max(1, +f.anzahl || 1))
+    const reihe = Array.from({ length: n }, (_, i) => ({
+      objekt_id: f.objekt, zeit: f.zeit || null, leistung: f.leistung.trim() || null,
+      datum: format(f.takt === 'm' ? addMonths(start, i) : addDays(start, i * +f.takt), 'yyyy-MM-dd'),
+    }))
+    const { error } = await supabase.from('termine').insert(reihe)
+    if (error) return setM({ text: error.code === '23505' ? 'An einem dieser Tage steht zur selben Uhrzeit schon ein Termin für dieses Objekt.' : error.message, fehler: true })
+    setM({ text: n === 1 ? 'Termin eingetragen.' : `${n} Termine eingetragen, letzter am ${wann(reihe[n - 1].datum)}.` }); neu()
+  }
+  async function aendern(t, werte) { const { error } = await supabase.from('termine').update(werte).eq('id', t.id); if (error) alert(error.message); neu() }
+  async function weg(t) { const { error } = await supabase.from('termine').delete().eq('id', t.id); if (error) alert(error.message); neu() }
+  function entfaellt(t) {
+    if (t.status === 'entfallen') return aendern(t, { status: 'geplant', hinweis: null })
+    const grund = window.prompt('Kurzer Grund für den Kunden (optional), z. B. „Feiertag, Ersatz am 07.01.“', '')
+    if (grund !== null) aendern(t, { status: 'entfallen', hinweis: grund.trim() || null })
+  }
+  return (
+    <>
+      <form className="panel formular" onSubmit={anlegen}>
+        <h2>Termine planen</h2>
+        <label className="flabel" htmlFor="objekt">Objekt</label>
+        <ObjektWahl kunden={kunden} objekte={objekte} wert={f.objekt} onWahl={v => setF({ ...f, objekt: v })} />
+        <div className="drei">
+          <div><label className="flabel" htmlFor="td">Erster Termin</label><input id="td" type="date" className="field" min={heuteISO()} value={f.datum} onChange={e => setF({ ...f, datum: e.target.value })} required /></div>
+          <div><label className="flabel" htmlFor="tz">Uhrzeit (optional)</label><input id="tz" type="time" className="field" value={f.zeit} onChange={e => setF({ ...f, zeit: e.target.value })} /></div>
+          <div><label className="flabel" htmlFor="tt">Wiederholung</label><select id="tt" className="field" value={f.takt} onChange={e => setF({ ...f, takt: e.target.value })}>
+            <option value="0">einmalig</option><option value="7">jede Woche</option><option value="14">alle 14 Tage</option><option value="m">jeden Monat</option></select></div>
         </div>
+        {f.takt !== '0' && <><label className="flabel" htmlFor="ta">Wie viele Termine</label><input id="ta" type="number" min="1" max="60" className="field" value={f.anzahl} onChange={e => setF({ ...f, anzahl: e.target.value })} /></>}
+        <label className="flabel" htmlFor="tl">Leistung (nur wenn abweichend)</label>
+        <input id="tl" className="field" placeholder="z. B. Fensterreinigung" value={f.leistung} onChange={e => setF({ ...f, leistung: e.target.value })} />
+        <button className="btn-c breit">Eintragen</button><Meldung {...m} />
+      </form>
+      <h2 className="zwischen">Kommende Termine ({termine.length})</h2>
+      {!termine.length ? <Leer>Keine Termine geplant.</Leer> : <div className="panel liste">{termine.map(t => {
+        const o = objekte.find(x => x.id === t.objekt_id)
+        return <div key={t.id} className="lzeile"><div><b>{wann(t.datum, t.zeit)}</b> {o?.name}{t.leistung ? `, ${t.leistung}` : ''}{t.status === 'entfallen' && <em className="gelb-text"> entfällt{t.hinweis ? `: ${t.hinweis}` : ''}</em>}{t.status === 'erledigt' && <em> erledigt</em>}</div>
+          <div className="aktionen">{t.status !== 'erledigt' && <button className="btn-klein" onClick={() => entfaellt(t)}>{t.status === 'entfallen' ? 'Findet statt' : 'Entfällt'}</button>}
+            <button className="btn-klein rot" onClick={() => weg(t)} aria-label="Termin löschen"><Trash2 /></button></div></div>
+      })}</div>}
+    </>
+  )
+}
 
-        {success && (
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 8, padding: '11px 15px', marginBottom: 18,
-            background: 'rgba(16,185,129,.1)', border: '1px solid rgba(16,185,129,.3)',
-            borderRadius: 10, color: 'var(--green)', fontSize: 13.5
-          }}>
-            <Check size={15} /> {success}
-          </div>
-        )}
+function KundenTeil({ kunden, objekte, neu }) {
+  const navigate = useNavigate()
+  const [kunde, setKunde] = useState(null)      // {} = neuer Kunde
+  const [objekt, setObjekt] = useState(null)
+  const [link, setLink] = useState(null)
+  const [m, setM] = useState({})
+  async function zugang(k) {
+    setM({}); setLink(null)
+    try {
+      const r = await funktion('kunde-zugang', { kunde_id: k.id })
+      setLink({ kunde: k, url: `${window.location.origin}/zugang#einladung=${r.schluessel}&art=${r.art}` }); neu()
+    } catch (e) { setM({ text: e.message, fehler: true }) }
+  }
+  async function loeschen(tabelle, z, was) {
+    const teil = tabelle === 'objekte' ? [z.id] : objekte.filter(o => o.hausverwaltung_id === z.id).map(o => o.id)
+    if (!window.confirm(`${was} „${z.name}“ mit allen Protokollen, Hinweisen, Terminen und Fotos endgültig löschen? Das lässt sich nicht rückgängig machen.`)) return
+    const [p, s] = teil.length ? await Promise.all([supabase.from('protokolle').select('foto_pfade, pdf_pfad').in('objekt_id', teil), supabase.from('schadensmeldungen').select('foto_pfade').in('objekt_id', teil)]) : [{}, {}]
+    try { if (z.user_id) await funktion('kunde-zugang', { kunde_id: z.id, entfernen: true }) } catch (e) { return setM({ text: 'Nicht gelöscht: ' + e.message, fehler: true }) }
+    const { error } = await supabase.from(tabelle).delete().eq('id', z.id)
+    if (error) return setM({ text: error.message, fehler: true })
+    await dateienLoeschen([...(p.data || []).flatMap(x => [...(x.foto_pfade || []), x.pdf_pfad]), ...(s.data || []).flatMap(x => x.foto_pfade || [])]); neu()
+  }
+  if (kunde) return <KundeForm start={kunde} fertig={() => { setKunde(null); neu() }} zurueck={() => setKunde(null)} />
+  if (objekt) return <ObjektForm start={objekt} kunden={kunden} fertig={() => { setObjekt(null); neu() }} zurueck={() => setObjekt(null)} />
+  return (
+    <>
+      <div className="aktionen links"><button className="btn-c" onClick={() => setKunde({})}><Plus />Neuer Kunde</button>
+        {kunden.length > 0 && <button className="btn-line" onClick={() => setObjekt({ hausverwaltung_id: kunden[0].id, art: 'buero' })}><Plus />Neues Objekt</button>}</div>
+      <Meldung {...m} />
+      {link && <div className="panel linkbox"><h2>Zugangslink für {link.kunde.name}</h2>
+        <p>Diesen Link schickst du dem Kunden per E-Mail oder WhatsApp. Er vergibt damit sein Passwort. Der Link gilt 24 Stunden und nur einmal.</p>
+        <code>{link.url}</code><div className="aktionen links"><button className="btn-c" onClick={async e => { const b = e.currentTarget; await navigator.clipboard.writeText(link.url); b.lastChild.textContent = 'Kopiert' }}><Copy />Kopieren</button><button className="btn-line" onClick={() => setLink(null)}>Schließen</button></div></div>}
+      {!kunden.length && <Leer>Noch kein Kunde angelegt.</Leer>}
+      {kunden.map(k => (
+        <article key={k.id} className="panel eintrag">
+          <header><div><h2>{k.name}</h2><p>{[k.ansprechpartner, k.email || 'keine E-Mail hinterlegt', k.user_id ? 'Zugang eingerichtet' : 'noch kein Zugang'].filter(Boolean).join(' · ')}</p></div>
+            <div className="aktionen">
+              <button className="btn-klein" onClick={() => { kundeMerken(k.id); navigate('/dashboard/uebersicht') }}><Eye />Ansicht</button>
+              {k.email && <button className="btn-klein" onClick={() => zugang(k)}><KeyRound />{k.user_id ? 'Neuer Link' : 'Zugang'}</button>}
+              <button className="btn-klein" onClick={() => setKunde(k)} aria-label={`${k.name} bearbeiten`}><Pencil /></button>
+              <button className="btn-klein rot" onClick={() => loeschen('hausverwaltungen', k, 'Kunde')} aria-label={`${k.name} löschen`}><Trash2 /></button>
+            </div></header>
+          {objekte.filter(o => o.hausverwaltung_id === k.id).map(o => (
+            <div key={o.id} className="lzeile"><div><b>{o.name}</b> {[(ARTEN[o.art] || ARTEN.sonstiges).label, o.groesse, o.turnus].filter(Boolean).join(' · ')}</div>
+              <div className="aktionen"><button className="btn-klein" onClick={() => setObjekt(o)} aria-label={`${o.name} bearbeiten`}><Pencil /></button>
+                <button className="btn-klein rot" onClick={() => loeschen('objekte', o, 'Objekt')} aria-label={`${o.name} löschen`}><Trash2 /></button></div></div>
+          ))}
+        </article>
+      ))}
+    </>
+  )
+}
 
-        {/* Section tabs */}
-        <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-          {sections.map(s => {
-            const active = activeSection === s.id
-            return (
-              <button key={s.id} onClick={() => setActiveSection(s.id)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 7, padding: '9px 15px', borderRadius: 10,
-                  cursor: 'pointer', fontFamily: 'inherit', fontSize: 13, fontWeight: 600,
-                  border: '1px solid', borderColor: active ? 'var(--c)' : 'var(--bd)',
-                  background: active ? 'var(--cs)' : 'transparent',
-                  color: active ? 'var(--c)' : 'var(--mt)', transition: 'all .15s'
-                }}>
-                {s.icon} {s.label}
-              </button>
-            )
-          })}
-        </div>
+function Feld({ l, k, f, setF, ...rest }) {
+  return <div><label className="flabel" htmlFor={`f-${k}`}>{l}</label><input id={`f-${k}`} className="field" value={f[k] || ''} onChange={e => setF({ ...f, [k]: e.target.value })} {...rest} /></div>
+}
 
-        <div className="panel" style={{ padding: 24 }}>
-          {activeSection === 'protokoll' && (
-            <div>
-              <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 16 }}>Reinigungsprotokoll erstellen</h2>
-              <ProtocolForm hausverwaltungen={kunden} onSuccess={() => showSuccess('Protokoll erstellt und PDF gespeichert.')} />
-            </div>
-          )}
+function KundeForm({ start, fertig, zurueck }) {
+  const [f, setF] = useState(start); const [m, setM] = useState({})
+  async function speichern(e) {
+    e.preventDefault()
+    const w = { name: f.name.trim(), email: f.email?.trim().toLowerCase() || null, ansprechpartner: f.ansprechpartner?.trim() || null, funktion: f.funktion?.trim() || null, benachrichtigung: !!f.benachrichtigung }
+    const { error } = start.id ? await supabase.from('hausverwaltungen').update(w).eq('id', start.id) : await supabase.from('hausverwaltungen').insert(w)
+    if (error) setM({ text: error.message, fehler: true }); else fertig()
+  }
+  return (
+    <form className="panel formular" onSubmit={speichern}>
+      <h2>{start.id ? 'Kunde bearbeiten' : 'Neuer Kunde'}</h2>
+      <Feld l="Firma" k="name" f={f} setF={setF} required />
+      <Feld l="E-Mail für den Zugang" k="email" f={f} setF={setF} type="email" />
+      {start.user_id && (f.email || '') !== (start.email || '') && <p className="gelb-text">Nach dem Speichern bitte auf „Neuer Link“ klicken. Erst dann verliert die alte Adresse den Zugriff.</p>}
+      <Feld l="Ansprechpartner" k="ansprechpartner" f={f} setF={setF} placeholder="Vor- und Nachname" />
+      <Feld l="Funktion" k="funktion" f={f} setF={setF} placeholder="z. B. Office Management" />
+      <label className="haken"><input type="checkbox" checked={!!f.benachrichtigung} onChange={e => setF({ ...f, benachrichtigung: e.target.checked })} />E-Mail bei neuen Protokollen und Hinweisen</label>
+      <div className="aktionen links"><button className="btn-c">Speichern</button><button type="button" className="btn-line" onClick={zurueck}>Abbrechen</button></div><Meldung {...m} />
+    </form>
+  )
+}
 
-          {activeSection === 'schaden' && (
-            <form onSubmit={handleSchadenseintrag} style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
-              <h2 style={{ fontSize: 18, fontWeight: 800 }}>Hinweis erfassen</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 15 }}>
-                <div>
-                  <label className="flabel">Kunde</label>
-                  <select value={selectedHV} onChange={e => setSelectedHV(e.target.value)} required className="field">
-                    <option value="">Wählen …</option>
-                    {kunden.map(h => <option key={h.id} value={h.id}>{h.name}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="flabel">Objekt</label>
-                  <select value={selectedObjekt} onChange={e => setSelectedObjekt(e.target.value)} required disabled={!selectedHV} className="field">
-                    <option value="">Wählen …</option>
-                    {objekte.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label className="flabel">Titel</label>
-                <input type="text" value={schadenTitel} onChange={e => setSchadenTitel(e.target.value)}
-                  placeholder="z.B. Glühbirne defekt, Flur 2.OG" required className="field" />
-              </div>
-              <div>
-                <label className="flabel">Beschreibung</label>
-                <textarea value={schadenBeschreibung} onChange={e => setSchadenBeschreibung(e.target.value)}
-                  rows={3} className="field" style={{ resize: 'none' }} />
-              </div>
-              <div>
-                <label className="flabel">Fotos</label>
-                <input type="file" accept="image/*" multiple onChange={e => setSchadenFotos(Array.from(e.target.files))}
-                  style={{ fontSize: 13, color: 'var(--tx)' }} />
-                {schadenFotos.length > 0 && <p style={{ fontSize: 12, color: 'var(--c)', marginTop: 4 }}>{schadenFotos.length} Foto{schadenFotos.length > 1 ? 's' : ''} ausgewählt</p>}
-              </div>
-              <button type="submit" disabled={loading} className="btn-c">{loading ? 'Speichern …' : 'Hinweis melden'}</button>
-            </form>
-          )}
-
-          {activeSection === 'objekt' && (
-            <form onSubmit={handleNeuesObjekt} style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
-              <h2 style={{ fontSize: 18, fontWeight: 800 }}>Neues Objekt anlegen</h2>
-              <div>
-                <label className="flabel">Kunde</label>
-                <select value={selectedHV} onChange={e => setSelectedHV(e.target.value)} required className="field">
-                  <option value="">Wählen …</option>
-                  {kunden.map(h => <option key={h.id} value={h.id}>{h.name}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="flabel">Objektname</label>
-                <input type="text" value={objektName} onChange={e => setObjektName(e.target.value)}
-                  placeholder="z.B. Agentur Mitte" required className="field" />
-              </div>
-              <div>
-                <label className="flabel">Adresse</label>
-                <input type="text" value={objektAdresse} onChange={e => setObjektAdresse(e.target.value)}
-                  placeholder="Straße, PLZ Berlin" required className="field" />
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 15 }}>
-                <div>
-                  <label className="flabel">Größe (optional)</label>
-                  <input type="text" value={objektGroesse} onChange={e => setObjektGroesse(e.target.value)}
-                    placeholder="z.B. 320 m²" className="field" />
-                </div>
-                <div>
-                  <label className="flabel">Turnus (optional)</label>
-                  <input type="text" value={objektTurnus} onChange={e => setObjektTurnus(e.target.value)}
-                    placeholder="z.B. Di + Fr" className="field" />
-                </div>
-              </div>
-              <button type="submit" disabled={loading} className="btn-c">{loading ? 'Speichern …' : 'Objekt anlegen'}</button>
-            </form>
-          )}
-
-          {activeSection === 'hv' && (
-            <form onSubmit={handleNeuerKunde} style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
-              <h2 style={{ fontSize: 18, fontWeight: 800 }}>Neuen Kunden anlegen</h2>
-              <p style={{ fontSize: 13, color: 'var(--tx)', background: 'rgba(255,255,255,.03)', borderRadius: 8, padding: '11px 14px', border: '1px solid var(--bd)' }}>
-                Firmenname und E-Mail eintragen. Der Kunde registriert sich dann selbst über den Registrierungslink.
-              </p>
-              <div>
-                <label className="flabel">Firmenname</label>
-                <input type="text" value={hvName} onChange={e => setHvName(e.target.value)}
-                  placeholder="Muster GmbH" required className="field" />
-              </div>
-              <div>
-                <label className="flabel">E-Mail des Kunden</label>
-                <input type="email" value={hvEmail} onChange={e => setHvEmail(e.target.value)}
-                  placeholder="kunde@firma.de" required className="field" />
-              </div>
-              <button type="submit" disabled={loading} className="btn-c">{loading ? 'Speichern …' : 'Kunde anlegen'}</button>
-              {hvRegistrierLink && (
-                <div style={{ padding: 14, background: 'rgba(16,185,129,.08)', border: '1px solid rgba(16,185,129,.3)', borderRadius: 10 }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--green)', marginBottom: 6, letterSpacing: '.08em', textTransform: 'uppercase' }}>Registrierungslink für den Kunden</p>
-                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                    <code style={{ fontSize: 12.5, background: 'rgba(0,0,0,.25)', padding: '7px 10px', borderRadius: 6, border: '1px solid var(--bd)', flex: 1, wordBreak: 'break-all', color: 'var(--tx)' }}>{hvRegistrierLink}</code>
-                    <button type="button" onClick={() => navigator.clipboard.writeText(hvRegistrierLink)} className="btn-c" style={{ padding: '7px 12px', fontSize: 12 }}>Kopieren</button>
-                  </div>
-                  <p style={{ fontSize: 11.5, color: 'var(--mt)', marginTop: 6 }}>
-                    Der Kunde registriert sich mit <strong style={{ color: 'var(--tx)' }}>{hvEmail}</strong>, das System verknüpft ihn automatisch.
-                  </p>
-                </div>
-              )}
-            </form>
-          )}
-        </div>
-      </main>
-    </div>
+function ObjektForm({ start, kunden, fertig, zurueck }) {
+  const [f, setF] = useState(start); const [m, setM] = useState({})
+  const [punkte, setPunkte] = useState((start.bereiche || []).join('\n'))
+  async function speichern(e) {
+    e.preventDefault()
+    const eigene = [...new Set(punkte.split('\n').map(x => x.trim()).filter(Boolean))]
+    const w = { hausverwaltung_id: f.hausverwaltung_id, name: f.name.trim(), adresse: f.adresse?.trim() || null, art: f.art || 'buero', gebiet: f.gebiet?.trim() || null, groesse: f.groesse?.trim() || null, turnus: f.turnus?.trim() || null, leistung: f.leistung?.trim() || null, bereiche: eigene.length ? eigene : null }
+    const { error } = start.id ? await supabase.from('objekte').update(w).eq('id', start.id) : await supabase.from('objekte').insert(w)
+    if (error) setM({ text: error.message, fehler: true }); else fertig()
+  }
+  return (
+    <form className="panel formular" onSubmit={speichern}>
+      <h2>{start.id ? 'Objekt bearbeiten' : 'Neues Objekt'}</h2>
+      <div><label className="flabel" htmlFor="f-k">Kunde</label><select id="f-k" className="field" value={f.hausverwaltung_id} onChange={e => setF({ ...f, hausverwaltung_id: e.target.value })}>{kunden.map(k => <option key={k.id} value={k.id}>{k.name}</option>)}</select></div>
+      <Feld l="Name des Objekts" k="name" f={f} setF={setF} required placeholder="z. B. Agenturbüro Prenzlauer Berg" />
+      <div><label className="flabel" htmlFor="f-a">Art</label><select id="f-a" className="field" value={f.art || 'buero'} onChange={e => setF({ ...f, art: e.target.value })}>{Object.entries(ARTEN).map(([k, a]) => <option key={k} value={k}>{a.label}</option>)}</select></div>
+      <Feld l="Adresse" k="adresse" f={f} setF={setF} placeholder="Straße, PLZ Berlin" required />
+      <div className="drei"><Feld l="Bezirk" k="gebiet" f={f} setF={setF} placeholder="z. B. Pankow" /><Feld l="Größe" k="groesse" f={f} setF={setF} placeholder="z. B. 320 m²" /><Feld l="Turnus" k="turnus" f={f} setF={setF} placeholder="z. B. Di + Fr" /></div>
+      <Feld l="Leistung (nur wenn abweichend)" k="leistung" f={f} setF={setF} placeholder={(ARTEN[f.art] || ARTEN.buero).leistung} />
+      <div><label className="flabel" htmlFor="f-b">Eigene Checkliste (optional, ein Punkt je Zeile)</label>
+        <textarea id="f-b" className="field" rows={6} value={punkte} onChange={e => setPunkte(e.target.value)} placeholder={bereicheVon({ art: f.art }).join('\n')} /></div>
+      <div className="aktionen links"><button className="btn-c">Speichern</button><button type="button" className="btn-line" onClick={zurueck}>Abbrechen</button></div><Meldung {...m} />
+    </form>
   )
 }

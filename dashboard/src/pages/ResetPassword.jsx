@@ -28,7 +28,7 @@ export default function ResetPassword() {
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
-    if (password.length < 8) { setError('Passwort muss mindestens 8 Zeichen haben.'); return }
+    if (password.length < 10) { setError('Passwort muss mindestens 10 Zeichen haben.'); return }
     if (password !== password2) { setError('Passwörter stimmen nicht überein.'); return }
     setLoading(true)
     const { error } = await supabase.auth.updateUser({ password })
@@ -55,7 +55,7 @@ export default function ResetPassword() {
             <p className="auth-sub" style={{ marginTop: 10, lineHeight: 1.6 }}>
               Ihr neues Passwort ist aktiv. Sie können sich jetzt anmelden.
             </p>
-            <button onClick={() => navigate('/dashboard')} className="auth-btn">Zum Portal</button>
+            <button onClick={() => navigate('/')} className="auth-btn">Zum Portal</button>
           </div>
         ) : (!ready && checked) ? (
           <div style={{ textAlign: 'center' }}>
@@ -77,7 +77,7 @@ export default function ResetPassword() {
                 <Lock size={17} className="ic" />
                 <input type="password" required value={password}
                   onChange={e => setPassword(e.target.value)}
-                  placeholder="Mindestens 8 Zeichen" className="auth-input" />
+                  placeholder="Mindestens 10 Zeichen" className="auth-input" />
               </div>
             </div>
             <div style={{ marginTop: 16 }}>

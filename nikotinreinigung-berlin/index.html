@@ -267,7 +267,7 @@ footer{background:#030810;border-top:1px solid var(--bd);padding:40px 48px}
 .bk-sub{font-size:11px;color:var(--tx)}
 .bk-body{padding:16px 20px;display:flex;flex-direction:column;gap:13px}
 .bk-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mt);margin-bottom:6px}
-.bk-services{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bk-services{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
 .bk-svc{border-radius:9px;padding:10px 12px;cursor:pointer;border:1px solid var(--bd);transition:all .2s;background:var(--ink3);user-select:none}
 .bk-svc.sel{border-color:var(--c);background:var(--cs)}
 .bk-svc-name{font-size:11px;font-weight:700;color:var(--white)}
@@ -498,7 +498,53 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 </style><style>/* vorschau-vnm */.vnm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;max-width:1080px;margin:18px auto 0}.vnm-item h3{font-size:16px;margin:0 0 10px}.ba-slider.vnm{position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:3/2;border-radius:18px;overflow:hidden;border:1px solid var(--bd);touch-action:pan-y;cursor:ew-resize}.vnm .ba-img{position:absolute;inset:0}.vnm .ba-img-el{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.vnm .ba-before{clip-path:inset(0 55% 0 0)}.vnm .ba-tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:99px}.vnm .ba-tag{bottom:auto}.vnm .ba-tag-b{left:auto;right:12px;top:12px;bottom:auto}.vnm input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;margin:0;-webkit-appearance:none;pointer-events:none}.vnm .ba-handle{position:absolute;top:0;bottom:0;left:45%;right:auto;height:auto;width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.35);z-index:2;pointer-events:none;transform:translateX(-50%)}.vnm .ba-handle::after{content:"\25C2\A0\25B8";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:99px;padding:7px 8px;font-size:11px;color:#333;white-space:nowrap}.vnm-item .ba-cap{font-size:12.5px;color:var(--mt);line-height:1.6;margin:10px auto 0}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://nautilus-facility.de/#website","url":"https://nautilus-facility.de/","name":"Nautilus Facility Cleaning","inLanguage":"de-DE","publisher":{"@id":"https://nautilus-facility.de/#organization"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://nautilus-facility.de/ueber-uns/#philipp-de-boer","name":"Philipp De Boer","alternateName":"Philipp Pascal De Boer","jobTitle":"Geschäftsführer","worksFor":{"@id":"https://nautilus-facility.de/#organization"},"url":"https://nautilus-facility.de/ueber-uns/"}</script>
-<!-- ai-seo:entity12 --><!-- nfc-mittig --><style>.section-tag{display:table;margin-left:auto;margin-right:auto;text-align:center}.section-tag+h2{text-align:center}.section-tag+h2+p{text-align:center}.local-obj-title,.srv-group-label{text-align:center}</style><!-- ai-seo:entity13 --><!-- ai-seo:entity14 --><!-- ai-seo:entity15 --><!-- ai-seo:entity16 --><!-- ai-seo:entity17 --></head>
+<!-- ai-seo:entity12 --><!-- nfc-mittig --><style>.section-tag{display:table;margin-left:auto;margin-right:auto;text-align:center}.section-tag+h2{text-align:center}.section-tag+h2+p{text-align:center}.local-obj-title,.srv-group-label{text-align:center}</style><!-- ai-seo:entity13 --><!-- ai-seo:entity14 --><!-- ai-seo:entity15 --><!-- ai-seo:entity16 --><!-- ai-seo:entity17 --><!-- nfc-optik --><script>document.documentElement.classList.add('js')</script><style>html:not(.js) .reveal{opacity:1;transform:none}
+h1,h2,.steps-title,.ba-sub{text-wrap:balance}
+section h2,.steps-title{line-height:1.15}
+.testi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.testi-logo svg{max-width:100%;height:auto}
+.bk-breakdown-line{gap:12px}
+.bk-breakdown-line>:first-child{min-width:0;overflow-wrap:break-word}
+.bk-breakdown-line>:last-child:not(:first-child){white-space:nowrap;flex-shrink:0;text-align:right}
+.bk-price-val{white-space:nowrap}
+.bk-btn-main{text-align:center}
+table.aip-table caption{padding:2px 10px 10px}
+.services-inner>.reveal:has(+ *)>h2:last-child,.services-inner>.srv-head:has(+ *)>h2:last-child,.services-inner>h2:has(+ .srv-grid){margin-bottom:44px}
+.services-inner>.reveal:has(+ *)>.section-sub:last-child{margin-bottom:44px!important}
+.seo-section>p+p{margin-top:16px}
+.ba-section{padding:24px 24px 60px}
+.ba-wrap{margin-left:auto;margin-right:auto}
+.abo-row{column-gap:12px}
+.problem-section .section-tag+h3{text-align:center}
+.form-row{align-items:end}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.pv-list li{text-align:left}
+.garantie-section .def-lead>strong:only-child,.abo-section .def-lead>strong:only-child,.steps-inner .def-lead>strong:only-child{font-weight:400;color:var(--tx)!important}
+@media(max-width:900px){.testi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.testi-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:701px){.pv-inner{row-gap:0}.pv-inner>.reveal{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}.pv-inner .pv-list{align-self:start}}
+@media(min-width:701px) and (max-width:900px){.db-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){.db-features{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:768px){.nav-toggle{flex:none}.faq-a-inner,.testi-text,.srv-card p,.srv-card ul li,.step-desc,.db-feat-desc{font-size:15px}}
+@media(min-width:361px) and (max-width:768px){.nav-logo img{height:100px;width:auto}}
+@media(min-width:361px) and (max-width:400px){.nav-logo{gap:2px}.nav-logo-text{font-size:16.5px}}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garantie-section,.abo-section,.bz-section,.ba-section{padding-left:18px;padding-right:18px}}
+@media(max-width:640px){table.aip-table caption{max-width:calc(100vw - 50px)}}
+@media(max-width:560px){.form-row{gap:0}}
+@media(max-width:480px){.abo-row th{font-size:10px;letter-spacing:.2px}.bk-btn-main{max-width:calc(100% - 28px)}.bk-header{gap:8px}.bk-header>:last-child{white-space:nowrap;flex-shrink:0}}
+@media(max-width:400px){.bk-incl{text-align:left}}
+@media(max-width:360px){.hero h1{font-size:26px;letter-spacing:-1px;overflow-wrap:break-word;hyphens:manual}.stat-item{padding:28px 10px}.stat-big{font-size:32px}.stat-lbl,.stat-desc{overflow-wrap:anywhere;hyphens:auto}.dash-inner{height:auto;min-height:330px}.bk-svc{padding:9px 8px}.bk-svc-hint{overflow-wrap:break-word;hyphens:auto}.bk-price-row{flex-wrap:wrap;gap:8px 10px}.bk-breakdown-line{gap:8px}}
+
+@media(max-width:900px){.hero{gap:0;grid-template-areas:none;grid-template-rows:none}.hero>*{grid-area:auto}.hero .hero-act{margin-bottom:22px}.hero>.hero-text,.hero>.hero-top.hero-text{display:contents}.hero-text>*{order:2}.hero-text>.hero-badge{order:0;justify-self:start}.hero-text>h1,.hero-text>.hero-sub:not(.hero-mehr){order:0}.hero-text>.hero-sub:not(.hero-mehr){margin-bottom:22px}.hero>.hero-right{order:1;margin-bottom:26px}.hero-text>.hero-mehr{margin-bottom:22px}.hero>.hero-rest{order:3}}
+@media(min-width:901px){.hero-text>.hero-sub:has(+ .hero-mehr){margin-bottom:12px}}
+
+.hero-badge{letter-spacing:.2px;font-size:10.5px}
+
+.abo-gew .abo-row.abo-group td:last-child{display:block;color:var(--c);font-weight:700;grid-column:1/-1}
+
+@media(min-width:701px) and (max-width:960px){.steps-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.steps-grid::before,.steps-grid::after{display:none}}</style><!-- /nfc-optik -->
+</head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
@@ -522,12 +568,13 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <!-- HERO -->
 <section>
   <div class="hero">
-    <div class="reveal">
+    <div class="reveal hero-text">
       <div class="hero-badge"><div class="badge-dot"></div>Nikotinreinigung Berlin · Festpreis nach Zimmerzahl</div>
       <h1>Nikotinreinigung in Berlin.<br>Raucherwohnung reinigen lassen,<br><span class="accent">abwaschen statt übermalen.</span></h1>
-      <p class="hero-sub">Nikotinfilm auf Wänden, Decken, Türen, Fensterrahmen und Heizkörpern waschen wir ab, mit Anlauger, in Bahnen, mit Nachwäsche. Festpreis nach Zimmerzahl ab 599 EUR, drei Fotos reichen für das Angebot. Wir sagen Ihnen vorher, was danach sauber ist und was erst der Sperrgrund abdeckt. Angebot in 30 Minuten.</p>
+      <p class="hero-sub">Nikotinfilm auf Wänden, Decken, Türen, Fensterrahmen und Heizkörpern waschen wir ab, mit Anlauger, in Bahnen, mit Nachwäsche.</p>
+<p class="hero-sub hero-mehr">Festpreis nach Zimmerzahl ab 599 EUR, drei Fotos reichen für das Angebot. Wir sagen Ihnen vorher, was danach sauber ist und was erst der Sperrgrund abdeckt. Angebot in 30 Minuten.</p>
       <div class="hero-btns">
-        <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Nikotinreinigung%20in%20Berlin%20anfragen.%20Es%20geht%20um%20%5BZimmerzahl%5D%20Zimmer%2C%20leerger%C3%A4umt%2C%20Belastung%20%5Bleicht%2Fmittel%2Fstark%5D.%20Fotos%20von%20Wand%2C%20Decke%20und%20Heizk%C3%B6rper%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener">Fotos senden, Festpreis in 30 Min →</a>
+        <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Nikotinreinigung%20in%20Berlin%20anfragen.%20Es%20geht%20um%20%5BZimmerzahl%5D%20Zimmer%2C%20leerger%C3%A4umt%2C%20Belastung%20%5Bleicht%2Fmittel%2Fstark%5D.%20Fotos%20von%20Wand%2C%20Decke%20und%20Heizk%C3%B6rper%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener">Fotos senden, Festpreis in 30 Min&nbsp;→</a>
         <a href="tel:+4917622844636" class="btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63 19.79 19.79 0 01.07 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.85a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15.5v1.42z"/></svg> 0176 2284 4636</a>
       </div>
       <div class="hero-proof"><span>Zimmerzahl und drei Fotos reichen</span><span class="proof-dot"></span><span>4,9 Sterne bei Google</span></div>
@@ -537,7 +584,7 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <!-- nfc-spezial2510 -->
       <div class="booking-card" id="rechner" style="scroll-margin-top:90px">
         <div class="bk-header">
-          <div><div class="bk-title">🧮 Preisrechner Nikotinreinigung</div></div>
+          <div><div class="bk-title">Preisrechner Nikotinreinigung</div></div>
           <div style="font-size:10px;color:var(--gr);font-weight:700;">✓ Unverbindlich</div>
         </div>
         <div class="bk-body">
@@ -746,7 +793,7 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <section class="reveal" style="padding:48px;text-align:center;background:var(--ink2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)">
   <div style="max-width:720px;margin:0 auto">
     <p style="font-size:17px;color:var(--tx);line-height:1.7;margin-bottom:20px">Zimmerzahl und drei Fotos reichen: Wand, Decke, Heizkörper. Festpreis in 30 Minuten, mit der Belastungsstufe und einer ehrlichen Ansage, was nach der Reinigung sauber ist und was der Sperrgrund übernimmt.</p>
-    <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Nikotinreinigung%20in%20Berlin%20anfragen.%20Es%20geht%20um%20%5BZimmerzahl%5D%20Zimmer%2C%20leerger%C3%A4umt%2C%20Belastung%20%5Bleicht%2Fmittel%2Fstark%5D.%20Fotos%20von%20Wand%2C%20Decke%20und%20Heizk%C3%B6rper%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener">Fotos senden, Festpreis in 30 Min →</a>
+    <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Nikotinreinigung%20in%20Berlin%20anfragen.%20Es%20geht%20um%20%5BZimmerzahl%5D%20Zimmer%2C%20leerger%C3%A4umt%2C%20Belastung%20%5Bleicht%2Fmittel%2Fstark%5D.%20Fotos%20von%20Wand%2C%20Decke%20und%20Heizk%C3%B6rper%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener">Fotos senden, Festpreis in 30 Min&nbsp;→</a>
   </div>
 </section>
 <!-- ABLAUF -->
@@ -838,10 +885,10 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
     </tbody></table>
     <p class="abo-note">Festpreise netto, inklusive Anfahrt in Berlin, Material, Abdeckung und Dokumentation im Kundendashboard. Belastung stark: Richtpreis 50 Prozent höher, Festpreis nach Fotos. Umland: plus 33 EUR Anfahrtpauschale netto (39,27 EUR brutto). Die Rechnung weist die Mehrwertsteuer gesondert aus. Sind Sie vorsteuerabzugsberechtigt, machen Sie sie in voller Höhe geltend. Arztpraxen, WEGs und Vermieter von Wohnraum sind das meist nicht, für sie ist der Bruttopreis maßgeblich.</p>
     <div class="garantie-grid g4" style="margin-top:28px">
-      <div class="garantie-card"><div class="g-ico">⌂</div><h3>Hausverwaltungen</h3><p>Leerwohnung nach Raucher vor der Neuvermietung, mit Fotos vor und nach im Dashboard, auf Wunsch mit Sperrgrund und Ozon als Folgetermine.</p><a class="card-link" href="/hausverwaltungen-berlin/">Reinigung für Hausverwaltungen →</a></div>
-      <div class="garantie-card"><div class="g-ico">✓</div><h3>Übergabereinigung</h3><p>Nach der Nikotinwäsche übernimmt die Übergabereinigung Bad, Küche, Böden und Fenster, damit die Wohnung komplett übergabefertig ist.</p><a class="card-link" href="/uebergabereinigung-berlin/">Übergabereinigung Berlin →</a></div>
-      <div class="garantie-card"><div class="g-ico">◌</div><h3>Ozonbehandlung</h3><p>Restgeruch aus Luft, Fugen und Holz nach der Reinigung, mit Messprotokoll, Leerwohnung netto ab 125 EUR.</p><a class="card-link" href="/ozonbehandlung-berlin/">Ozonbehandlung Berlin →</a></div>
-      <div class="garantie-card"><div class="g-ico">◆</div><h3>Gewerbe-Sonderreinigung</h3><p>Fett- und Nikotinfilm in Gastraum, Büro oder nach <a href="/praxisaufloesung-berlin/">Praxisauflösung</a>, Tiefenreinigung der Flächen nach Besichtigung.</p><a class="card-link" href="/gewerbe-sonderreinigung-berlin/">Gewerbe-Sonderreinigung →</a></div>
+      <div class="garantie-card"><div class="g-ico">⌂</div><h3>Hausverwaltungen</h3><p>Leerwohnung nach Raucher vor der Neuvermietung, mit Fotos vor und nach im Dashboard, auf Wunsch mit Sperrgrund und Ozon als Folgetermine.</p><a class="card-link" href="/hausverwaltungen-berlin/">Reinigung für Hausverwaltungen&nbsp;→</a></div>
+      <div class="garantie-card"><div class="g-ico">✓</div><h3>Übergabereinigung</h3><p>Nach der Nikotinwäsche übernimmt die Übergabereinigung Bad, Küche, Böden und Fenster, damit die Wohnung komplett übergabefertig ist.</p><a class="card-link" href="/uebergabereinigung-berlin/">Übergabereinigung Berlin&nbsp;→</a></div>
+      <div class="garantie-card"><div class="g-ico">◌</div><h3>Ozonbehandlung</h3><p>Restgeruch aus Luft, Fugen und Holz nach der Reinigung, mit Messprotokoll, Leerwohnung netto ab 125 EUR.</p><a class="card-link" href="/ozonbehandlung-berlin/">Ozonbehandlung Berlin&nbsp;→</a></div>
+      <div class="garantie-card"><div class="g-ico">◆</div><h3>Gewerbe-Sonderreinigung</h3><p>Fett- und Nikotinfilm in Gastraum, Büro oder nach <a href="/praxisaufloesung-berlin/">Praxisauflösung</a>, Tiefenreinigung der Flächen nach Besichtigung.</p><a class="card-link" href="/gewerbe-sonderreinigung-berlin/">Gewerbe-Sonderreinigung&nbsp;→</a></div>
     </div>
   </div>
 </section>
@@ -1159,7 +1206,7 @@ var NFC_NIKOTIN = (function () {
   'use strict';
   var MWST = 0.19;
   function r2(n) { return Math.round(n * 100) / 100; }
-  function fmt(n) { return n.toFixed(2).replace('.', ','); }
+  function fmt(n) { var p = n.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1]; }
   function mwstAnteil(brutto) { return r2(brutto / (1 + MWST) * MWST); }
   /* Rundung fuer den Stark-Richtpreis: auf volle Zehner, dann minus 1 (799 x 1,5 = 1.198,50 -> 1.199) */
   function rund9(n) { return Math.round(n / 10) * 10 - 1; }
@@ -1355,9 +1402,9 @@ var NFC_NIKOTIN = (function () {
   choice('bk-kunde', 'data-kunde', function(v){
     kunde = v;
     var uh = document.querySelector('#bk-lage [data-umland="1"] .bk-svc-hint'); if (uh) uh.textContent = v === 'gewerbe' ? 'plus 33 EUR netto Anfahrtpauschale' : 'plus 40 EUR Anfahrtpauschale';
-    document.querySelectorAll('.bk-gew-only').forEach(function(el){ el.style.display = v === 'gewerbe' ? (el.id === 'bk-flaeche-wrap' ? 'none' : '') : 'none'; });
+    document.querySelectorAll('.bk-gew-only').forEach(function(el){ el.style.display = v === 'gewerbe' ? (el.id === 'bk-flaeche-wrap' ? 'none' : 'inline-block') : 'none'; });
     if (v === 'privat' && (st.objekt === 'buero' || st.objekt === 'gastro')) { st.objekt = 'z1'; var w = $('bk-objekt'); pick(w, w.querySelector('[data-objekt="z1"]')); }
-    var pw = $('bk-flaeche-wrap'); if (pw) pw.style.display = (v === 'gewerbe' && (st.objekt === 'buero' || st.objekt === 'gastro')) ? '' : 'none';
+    var pw = $('bk-flaeche-wrap'); if (pw) pw.style.display = (v === 'gewerbe' && (st.objekt === 'buero' || st.objekt === 'gastro')) ? 'block' : 'none';
     deckeUI(); flaechenUI();
   });
   function deckeUI(){
@@ -1383,7 +1430,7 @@ var NFC_NIKOTIN = (function () {
       var hk = $('bk-hk-val'); if (hk) hk.textContent = '0';
     }
   }
-  choice('bk-objekt', 'data-objekt', function(v){ st.objekt = v; var pw = $('bk-flaeche-wrap'); if (pw) pw.style.display = (v === 'buero' || v === 'gastro') ? '' : 'none'; deckeUI(); flaechenUI(); });
+  choice('bk-objekt', 'data-objekt', function(v){ st.objekt = v; var pw = $('bk-flaeche-wrap'); if (pw) pw.style.display = (v === 'buero' || v === 'gastro') ? 'block' : 'none'; deckeUI(); flaechenUI(); });
   choice('bk-decke', 'data-decke', function(v){ st.decke = v === '1'; });
   choice('bk-lage', 'data-umland', function(v){ st.umland = v === '1'; });
   toggle('bk-kueche', function(on){ st.kueche = on; });

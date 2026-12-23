@@ -267,7 +267,7 @@ footer{background:#030810;border-top:1px solid var(--bd);padding:40px 48px}
 .bk-sub{font-size:11px;color:var(--tx)}
 .bk-body{padding:16px 20px;display:flex;flex-direction:column;gap:13px}
 .bk-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mt);margin-bottom:6px}
-.bk-services{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bk-services{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
 .bk-svc{border-radius:9px;padding:10px 12px;cursor:pointer;border:1px solid var(--bd);transition:all .2s;background:var(--ink3);user-select:none}
 .bk-svc.sel{border-color:var(--c);background:var(--cs)}
 .bk-svc-name{font-size:11px;font-weight:700;color:var(--white)}
@@ -464,7 +464,55 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <!-- ai-seo:review --><!-- ai-seo:offers3 -->
 <!-- ai-seo:entity7 --><!-- ai-seo:fanout --><!-- ai-seo:fanout2 --><!-- ai-seo:entity8 --><!-- ai-seo:entity9 --><!-- ai-seo:entity10 --><!-- ai-seo:entity11 --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://nautilus-facility.de/#website","url":"https://nautilus-facility.de/","name":"Nautilus Facility Cleaning","inLanguage":"de-DE","publisher":{"@id":"https://nautilus-facility.de/#organization"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://nautilus-facility.de/ueber-uns/#philipp-de-boer","name":"Philipp De Boer","alternateName":"Philipp Pascal De Boer","jobTitle":"Geschäftsführer","worksFor":{"@id":"https://nautilus-facility.de/#organization"},"url":"https://nautilus-facility.de/ueber-uns/"}</script>
-<!-- ai-seo:entity12 --><!-- nfc-mittig --><style>.section-tag{display:table;margin-left:auto;margin-right:auto;text-align:center}.section-tag+h2{text-align:center}.section-tag+h2+p{text-align:center}.local-obj-title,.srv-group-label{text-align:center}</style><!-- ai-seo:entity13 --><!-- ai-seo:entity14 --><!-- ai-seo:entity15 --><!-- ai-seo:entity16 --><!-- ai-seo:entity17 --></head>
+<!-- ai-seo:entity12 --><!-- nfc-mittig --><style>.section-tag{display:table;margin-left:auto;margin-right:auto;text-align:center}.section-tag+h2{text-align:center}.section-tag+h2+p{text-align:center}.local-obj-title,.srv-group-label{text-align:center}</style><!-- ai-seo:entity13 --><!-- ai-seo:entity14 --><!-- ai-seo:entity15 --><!-- ai-seo:entity16 --><!-- ai-seo:entity17 --><!-- nfc-optik --><script>document.documentElement.classList.add('js')</script><style>html:not(.js) .reveal{opacity:1;transform:none}
+h1,h2,.steps-title,.ba-sub{text-wrap:balance}
+section h2,.steps-title{line-height:1.15}
+.testi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.testi-logo svg{max-width:100%;height:auto}
+.bk-breakdown-line{gap:12px}
+.bk-breakdown-line>:first-child{min-width:0;overflow-wrap:break-word}
+.bk-breakdown-line>:last-child:not(:first-child){white-space:nowrap;flex-shrink:0;text-align:right}
+.bk-price-val{white-space:nowrap}
+.bk-btn-main{text-align:center}
+table.aip-table caption{padding:2px 10px 10px}
+.services-inner>.reveal:has(+ *)>h2:last-child,.services-inner>.srv-head:has(+ *)>h2:last-child,.services-inner>h2:has(+ .srv-grid){margin-bottom:44px}
+.services-inner>.reveal:has(+ *)>.section-sub:last-child{margin-bottom:44px!important}
+.seo-section>p+p{margin-top:16px}
+.ba-section{padding:24px 24px 60px}
+.ba-wrap{margin-left:auto;margin-right:auto}
+.abo-row{column-gap:12px}
+.problem-section .section-tag+h3{text-align:center}
+.form-row{align-items:end}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.pv-list li{text-align:left}
+.garantie-section .def-lead>strong:only-child,.abo-section .def-lead>strong:only-child,.steps-inner .def-lead>strong:only-child{font-weight:400;color:var(--tx)!important}
+@media(max-width:900px){.testi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.testi-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:701px){.pv-inner{row-gap:0}.pv-inner>.reveal{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}.pv-inner .pv-list{align-self:start}}
+@media(min-width:701px) and (max-width:900px){.db-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){.db-features{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:768px){.nav-toggle{flex:none}.faq-a-inner,.testi-text,.srv-card p,.srv-card ul li,.step-desc,.db-feat-desc{font-size:15px}}
+@media(min-width:361px) and (max-width:768px){.nav-logo img{height:100px;width:auto}}
+@media(min-width:361px) and (max-width:400px){.nav-logo{gap:2px}.nav-logo-text{font-size:16.5px}}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garantie-section,.abo-section,.bz-section,.ba-section{padding-left:18px;padding-right:18px}}
+@media(max-width:640px){table.aip-table caption{max-width:calc(100vw - 50px)}}
+@media(max-width:560px){.form-row{gap:0}}
+@media(max-width:480px){.abo-row th{font-size:10px;letter-spacing:.2px}.bk-btn-main{max-width:calc(100% - 28px)}.bk-header{gap:8px}.bk-header>:last-child{white-space:nowrap;flex-shrink:0}}
+@media(max-width:400px){.bk-incl{text-align:left}}
+@media(max-width:360px){.hero h1{font-size:26px;letter-spacing:-1px;overflow-wrap:break-word;hyphens:manual}.stat-item{padding:28px 10px}.stat-big{font-size:32px}.stat-lbl,.stat-desc{overflow-wrap:anywhere;hyphens:auto}.dash-inner{height:auto;min-height:330px}.bk-svc{padding:9px 8px}.bk-svc-hint{overflow-wrap:break-word;hyphens:auto}.bk-price-row{flex-wrap:wrap;gap:8px 10px}.bk-breakdown-line{gap:8px}}
+
+@media(max-width:900px){.hero{gap:0;grid-template-areas:none;grid-template-rows:none}.hero>*{grid-area:auto}.hero .hero-act{margin-bottom:22px}.hero>.hero-text,.hero>.hero-top.hero-text{display:contents}.hero-text>*{order:2}.hero-text>.hero-badge{order:0;justify-self:start}.hero-text>h1,.hero-text>.hero-sub:not(.hero-mehr){order:0}.hero-text>.hero-sub:not(.hero-mehr){margin-bottom:22px}.hero>.hero-right{order:1;margin-bottom:26px}.hero-text>.hero-mehr{margin-bottom:22px}.hero>.hero-rest{order:3}}
+@media(min-width:901px){.hero-text>.hero-sub:has(+ .hero-mehr){margin-bottom:12px}}
+
+@media(min-width:901px){.hero h1{font-size:min(49px,calc((100vw - 176px)/21))}}
+
+.hero-badge{letter-spacing:.2px;font-size:10.5px}
+
+.abo-gew .abo-row.abo-group td:last-child{display:block;color:var(--c);font-weight:700;grid-column:1/-1}
+
+@media(min-width:701px) and (max-width:960px){.steps-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.steps-grid::before,.steps-grid::after{display:none}}</style><!-- /nfc-optik -->
+</head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
@@ -488,12 +536,13 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <!-- HERO -->
 <section>
   <div class="hero">
-    <div class="reveal">
+    <div class="reveal hero-text">
       <div class="hero-badge"><div class="badge-dot"></div>Ozonbehandlung Berlin · Messprotokoll &amp; Festpreis</div>
       <h1>Ozonbehandlung in Berlin.<br>Geruchsneutralisation mit Messprotokoll,<br><span class="accent">zum Festpreis.</span></h1>
-      <p class="hero-sub">Rauch, Nikotin, Tier, Leerstand oder Küche: Wir neutralisieren den Geruch in der Raumluft und an erreichbaren Oberflächen mit einem Ozongenerator (30.000 mg/h). Die Reinigung der Geruchsquelle ist ein eigener Auftrag und nicht im Ozonpreis enthalten. Freigabe erst nach Messung unter 0,05 ppm, mit Protokoll. Festpreis ab 149 EUR je Raum, Wohnung ab 249 EUR, Pkw 69 EUR. Angebot in 30 Minuten.</p>
+      <p class="hero-sub">Rauch, Nikotin, Tier, Leerstand oder Küche: Wir neutralisieren den Geruch in der Raumluft und an erreichbaren Oberflächen mit einem Ozongenerator (30.000 mg/h).</p>
+<p class="hero-sub hero-mehr">Die Reinigung der Geruchsquelle ist ein eigener Auftrag und nicht im Ozonpreis enthalten. Freigabe erst nach Messung unter 0,05 ppm, mit Protokoll. Festpreis ab 149 EUR je Raum, Wohnung ab 249 EUR, Pkw 69 EUR. Angebot in 30 Minuten.</p>
       <div class="hero-btns">
-        <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Ozonbehandlung%20in%20Berlin%20anfragen.%20Es%20geht%20um%20%5BWohnung%2FRaum%2FFahrzeug%5D%2C%20ca.%20%5Bm%C2%B2%5D%20m%C2%B2%2C%20Geruchsart%3A%20%5BRauch%2FTier%2FLeerstand%2FK%C3%BCche%5D.%20Fotos%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener">Fotos senden, Festpreis in 30 Min →</a>
+        <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Ozonbehandlung%20in%20Berlin%20anfragen.%20Es%20geht%20um%20%5BWohnung%2FRaum%2FFahrzeug%5D%2C%20ca.%20%5Bm%C2%B2%5D%20m%C2%B2%2C%20Geruchsart%3A%20%5BRauch%2FTier%2FLeerstand%2FK%C3%BCche%5D.%20Fotos%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener">Fotos senden, Festpreis in 30 Min&nbsp;→</a>
         <a href="tel:+4917622844636" class="btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63 19.79 19.79 0 01.07 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.85a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15.5v1.42z"/></svg> 0176 2284 4636</a>
       </div>
       <div class="hero-proof"><span>Zwei Fotos, Raumgröße und Geruchsart reichen für den Festpreis</span><span class="proof-dot"></span><span>4,9 Sterne bei Google</span></div>
@@ -503,7 +552,7 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <!-- nfc-spezial2510 -->
       <div class="booking-card" id="rechner" style="scroll-margin-top:90px">
         <div class="bk-header">
-          <div><div class="bk-title">🧮 Preisrechner Ozonbehandlung</div></div>
+          <div><div class="bk-title">Preisrechner Ozonbehandlung</div></div>
           <div style="font-size:10px;color:var(--gr);font-weight:700;">✓ Unverbindlich</div>
         </div>
         <div class="bk-body">
@@ -726,7 +775,7 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <section class="reveal" style="padding:48px;text-align:center;background:var(--ink2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)">
   <div style="max-width:720px;margin:0 auto">
     <p style="font-size:17px;color:var(--tx);line-height:1.7;margin-bottom:20px">Zwei Fotos, Raumgröße und Geruchsart reichen. Festpreis in 30 Minuten, mit klarer Einschätzung, ob Ozon bei Ihnen überhaupt das richtige Mittel ist.</p>
-    <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Ozonbehandlung%20in%20Berlin%20anfragen.%20Es%20geht%20um%20%5BWohnung%2FRaum%2FFahrzeug%5D%2C%20ca.%20%5Bm%C2%B2%5D%20m%C2%B2%2C%20Geruchsart%3A%20%5BRauch%2FTier%2FLeerstand%2FK%C3%BCche%5D.%20Fotos%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener">Fotos senden, Festpreis in 30 Min →</a>
+    <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Ozonbehandlung%20in%20Berlin%20anfragen.%20Es%20geht%20um%20%5BWohnung%2FRaum%2FFahrzeug%5D%2C%20ca.%20%5Bm%C2%B2%5D%20m%C2%B2%2C%20Geruchsart%3A%20%5BRauch%2FTier%2FLeerstand%2FK%C3%BCche%5D.%20Fotos%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener">Fotos senden, Festpreis in 30 Min&nbsp;→</a>
   </div>
 </section>
 <!-- ABLAUF -->
@@ -782,9 +831,9 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
     <h2>Erst die Quelle, dann die Luft: Reinigung plus Ozon</h2>
     <p class="sec-lead def-lead" style="margin-bottom:34px">Ozon ersetzt keine Reinigung. Nikotinfilm auf Decken, Wänden und Heizkörpern muss chemisch abgewaschen werden, bevor Ozon läuft, sonst entstehen Formaldehyd und Feinstaub und alte Rückstände bleiben. Beispiel Raucherwohnung 2 Zimmer in Berlin: zuerst die <a href="https://nautilus-facility.de/nikotinreinigung-berlin/">Nikotinreinigung</a> für 1.090 EUR, danach die Ozonbehandlung für 249 EUR. Bei Tiergeruch: Enzymreiniger, Sprühextraktion, dann Ozon.</p>
     <div class="garantie-grid">
-      <div class="garantie-card" style="background:var(--ink)"><div class="g-ico">1</div><h3>Nikotin: chemisch reinigen, dann Ozon</h3><p>Der Nikotinfilm auf Decken, Wänden, Fensterrahmen und Heizkörpern wird abgewaschen, bei uns als <a href="/nikotinreinigung-berlin/">Nikotinreinigung</a> mit Festpreis nach Zimmerzahl ab 599 EUR. Grund: Ozon auf unbehandeltem Nikotinfilm bildet Formaldehyd und Feinstaub und baut alte Rückstände kaum ab. Erst danach neutralisiert Ozon die Restmoleküle in Luft und Textilien.</p><a class="card-link" href="/nikotinreinigung-berlin/">Nikotinreinigung Berlin →</a></div>
+      <div class="garantie-card" style="background:var(--ink)"><div class="g-ico">1</div><h3>Nikotin: chemisch reinigen, dann Ozon</h3><p>Der Nikotinfilm auf Decken, Wänden, Fensterrahmen und Heizkörpern wird abgewaschen, bei uns als <a href="/nikotinreinigung-berlin/">Nikotinreinigung</a> mit Festpreis nach Zimmerzahl ab 599 EUR. Grund: Ozon auf unbehandeltem Nikotinfilm bildet Formaldehyd und Feinstaub und baut alte Rückstände kaum ab. Erst danach neutralisiert Ozon die Restmoleküle in Luft und Textilien.</p><a class="card-link" href="/nikotinreinigung-berlin/">Nikotinreinigung Berlin&nbsp;→</a></div>
       <div class="garantie-card" style="background:var(--ink)"><div class="g-ico">2</div><h3>Tiergeruch: Stellen behandeln, Teppich extrahieren</h3><p>Urinstellen behandeln wir mit Enzymreiniger, fest verlegten Teppichboden reinigen wir per Sprühextraktion, danach läuft das Ozon. Ehrlich dazu: Urin, der über Jahre in Estrich und Unterboden gezogen ist, erreicht weder Reinigung noch Ozon. Das sagen wir Ihnen bei der Begehung, bevor Sie Geld ausgeben.</p></div>
-      <div class="garantie-card" style="background:var(--ink)"><div class="g-ico">3</div><h3>Küche und Leerstand: entfetten, spülen, lüften</h3><p>Fett an Dunstabzug und Fronten, Abflüsse, Kühlschrank und Mülleimer sind die typischen Quellen. Die gehören in die <a href="/grundreinigung-berlin/">Grundreinigung</a> oder die <a href="/reinigung-nach-auszug-berlin/">Auszugsreinigung</a>, das Ozon nimmt danach den Restgeruch aus Luft und Schränken. Bei einer <a href="/uebergabereinigung-berlin/">Übergabe</a> riecht die Wohnung dann in der Regel neutral.</p><a class="card-link" href="/reinigung-nach-auszug-berlin/">Auszugsreinigung Berlin →</a></div>
+      <div class="garantie-card" style="background:var(--ink)"><div class="g-ico">3</div><h3>Küche und Leerstand: entfetten, spülen, lüften</h3><p>Fett an Dunstabzug und Fronten, Abflüsse, Kühlschrank und Mülleimer sind die typischen Quellen. Die gehören in die <a href="/grundreinigung-berlin/">Grundreinigung</a> oder die <a href="/reinigung-nach-auszug-berlin/">Auszugsreinigung</a>, das Ozon nimmt danach den Restgeruch aus Luft und Schränken. Bei einer <a href="/uebergabereinigung-berlin/">Übergabe</a> riecht die Wohnung dann in der Regel neutral.</p><a class="card-link" href="/reinigung-nach-auszug-berlin/">Auszugsreinigung Berlin&nbsp;→</a></div>
     </div>
     <div class="nfc-box warn">
       <div class="nfc-box-tag">Was wir zusagen und was nicht</div>
@@ -806,10 +855,10 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
     <p class="abo-sub">Eine Leerwohnung, die bei der Besichtigung neutral riecht, spart Leerstandstage und Nachlassdiskussionen. Büro und Praxis behandeln wir am Freitagabend oder am Wochenende, am Montag ist die Luft frisch, dokumentiert im Kundendashboard mit Messwert und Foto. Fahrzeugflotten behandeln wir auf Ihrem Hof, kein Fahrzeug verlässt das Gelände, Protokoll je Fahrzeug. Ferienwohnung und Gastronomie nach Anlass. Grenzen: Serverräume, Kopierräume und Trainingsflächen mit Gummiboden schließen wir aus, Brandmeldeanlagen stimmen wir vorher mit Ihnen ab.</p>
     <p class="abo-sub" style="margin-top:6px">Alle Nettopreise stehen oben im <a href="#gewerbepreise">Preisblock unter „Gewerbekunden“</a>, dort auch die Fahrzeugstaffeln, Ferienwohnungen und Sonderräume.</p>
     <div class="garantie-grid g4" style="margin-top:28px">
-      <div class="garantie-card"><div class="g-ico">⌂</div><h3>Hausverwaltungen</h3><p>Leerwohnung vor der Neuvermietung geruchsneutral, Müllraum im Sommer, dokumentiert je Objekt.</p><a class="card-link" href="/hausverwaltungen-berlin/">Reinigung für Hausverwaltungen →</a></div>
-      <div class="garantie-card"><div class="g-ico">▤</div><h3>Büroreinigung</h3><p>Behandlung am Freitagabend oder am Wochenende, Montag frisch. Kunden mit laufender Unterhaltsreinigung bei uns bekommen den Termin bevorzugt.</p><a class="card-link" href="/bueroreinigung-berlin/">Büroreinigung Berlin →</a></div>
-      <div class="garantie-card"><div class="g-ico">✚</div><h3>Praxis und Praxisauflösung</h3><p>Geruchsneutralisation vor der Übergabe oder nach dem Umbau, abgestimmt auf Ihre Öffnungszeiten.</p><a class="card-link" href="/praxisreinigung-berlin/">Praxisreinigung Berlin →</a><a class="card-link" href="/praxisaufloesung-berlin/" style="margin-left:12px">Praxisauflösung →</a></div>
-      <div class="garantie-card"><div class="g-ico">◆</div><h3>Gewerbe-Sonderreinigung</h3><p>Fett- oder Nikotinfilm entfernen wir durch Tiefenreinigung der Flächen, Restgeruch danach mit Ozon, netto ab 125 EUR.</p><a class="card-link" href="/gewerbe-sonderreinigung-berlin/">Gewerbe-Sonderreinigung →</a></div>
+      <div class="garantie-card"><div class="g-ico">⌂</div><h3>Hausverwaltungen</h3><p>Leerwohnung vor der Neuvermietung geruchsneutral, Müllraum im Sommer, dokumentiert je Objekt.</p><a class="card-link" href="/hausverwaltungen-berlin/">Reinigung für Hausverwaltungen&nbsp;→</a></div>
+      <div class="garantie-card"><div class="g-ico">▤</div><h3>Büroreinigung</h3><p>Behandlung am Freitagabend oder am Wochenende, Montag frisch. Kunden mit laufender Unterhaltsreinigung bei uns bekommen den Termin bevorzugt.</p><a class="card-link" href="/bueroreinigung-berlin/">Büroreinigung Berlin&nbsp;→</a></div>
+      <div class="garantie-card"><div class="g-ico">✚</div><h3>Praxis und Praxisauflösung</h3><p>Geruchsneutralisation vor der Übergabe oder nach dem Umbau, abgestimmt auf Ihre Öffnungszeiten.</p><a class="card-link" href="/praxisreinigung-berlin/">Praxisreinigung Berlin&nbsp;→</a><a class="card-link" href="/praxisaufloesung-berlin/" style="margin-left:12px">Praxisauflösung&nbsp;→</a></div>
+      <div class="garantie-card"><div class="g-ico">◆</div><h3>Gewerbe-Sonderreinigung</h3><p>Fett- oder Nikotinfilm entfernen wir durch Tiefenreinigung der Flächen, Restgeruch danach mit Ozon, netto ab 125 EUR.</p><a class="card-link" href="/gewerbe-sonderreinigung-berlin/">Gewerbe-Sonderreinigung&nbsp;→</a></div>
     </div>
   </div>
 </section>
@@ -1122,7 +1171,7 @@ var NFC_OZON = (function () {
   var MWST = 0.19;
   function rund(n) { return Math.round(n); }
   function r2(n) { return Math.round(n * 100) / 100; }
-  function fmt(n) { return n.toFixed(2).replace('.', ','); }
+  function fmt(n) { var p = n.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1]; }
   function mwstAnteil(brutto) { return r2(brutto / (1 + MWST) * MWST); }
 
   /* ---------- PRIVAT (brutto) ---------- */

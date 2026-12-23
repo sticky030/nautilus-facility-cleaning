@@ -268,7 +268,7 @@ footer{background:#030810;border-top:1px solid var(--bd);padding:40px 48px}
 .bk-sub{font-size:11px;color:var(--tx)}
 .bk-body{padding:16px 20px;display:flex;flex-direction:column;gap:13px}
 .bk-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mt);margin-bottom:6px}
-.bk-services{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bk-services{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
 .bk-svc{border-radius:9px;padding:10px 12px;cursor:pointer;border:1px solid var(--bd);transition:all .2s;background:var(--ink3);user-select:none}
 .bk-svc.sel{border-color:var(--c);background:var(--cs)}
 .bk-svc-name{font-size:11px;font-weight:700;color:var(--white)}
@@ -572,7 +572,46 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <!-- ai-seo:entity9 --><!-- ai-seo:entity10 --><!-- ai-seo:entity11 --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://nautilus-facility.de/#website","url":"https://nautilus-facility.de/","name":"Nautilus Facility Cleaning","inLanguage":"de-DE","publisher":{"@id":"https://nautilus-facility.de/#organization"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://nautilus-facility.de/ueber-uns/#philipp-de-boer","name":"Philipp De Boer","alternateName":"Philipp Pascal De Boer","jobTitle":"Geschäftsführer","worksFor":{"@id":"https://nautilus-facility.de/#organization"},"url":"https://nautilus-facility.de/ueber-uns/"}</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<!-- ai-seo:entity12 --><!-- nfc-mittig --><style>.section-tag{display:table;margin-left:auto;margin-right:auto;text-align:center}.section-tag+h2{text-align:center}.section-tag+h2+p{text-align:center}.local-obj-title,.srv-group-label{text-align:center}</style><!-- ai-seo:entity13 --><!-- ai-seo:entity14 --><!-- ai-seo:entity15 --><!-- ai-seo:entity16 --><!-- ai-seo:entity17 --></head>
+<!-- ai-seo:entity12 --><!-- nfc-mittig --><style>.section-tag{display:table;margin-left:auto;margin-right:auto;text-align:center}.section-tag+h2{text-align:center}.section-tag+h2+p{text-align:center}.local-obj-title,.srv-group-label{text-align:center}</style><!-- ai-seo:entity13 --><!-- ai-seo:entity14 --><!-- ai-seo:entity15 --><!-- ai-seo:entity16 --><!-- ai-seo:entity17 --><!-- nfc-optik --><script>document.documentElement.classList.add('js')</script><style>html:not(.js) .reveal{opacity:1;transform:none}
+h1,h2,.steps-title,.ba-sub{text-wrap:balance}
+section h2,.steps-title{line-height:1.15}
+.testi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.testi-logo svg{max-width:100%;height:auto}
+.bk-breakdown-line{gap:12px}
+.bk-breakdown-line>:first-child{min-width:0;overflow-wrap:break-word}
+.bk-breakdown-line>:last-child:not(:first-child){white-space:nowrap;flex-shrink:0;text-align:right}
+.bk-price-val{white-space:nowrap}
+.bk-btn-main{text-align:center}
+table.aip-table caption{padding:2px 10px 10px}
+.services-inner>.reveal:has(+ *)>h2:last-child,.services-inner>.srv-head:has(+ *)>h2:last-child,.services-inner>h2:has(+ .srv-grid){margin-bottom:44px}
+.services-inner>.reveal:has(+ *)>.section-sub:last-child{margin-bottom:44px!important}
+.seo-section>p+p{margin-top:16px}
+.ba-section{padding:24px 24px 60px}
+.ba-wrap{margin-left:auto;margin-right:auto}
+.abo-row{column-gap:12px}
+.problem-section .section-tag+h3{text-align:center}
+.form-row{align-items:end}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.pv-list li{text-align:left}
+.garantie-section .def-lead>strong:only-child,.abo-section .def-lead>strong:only-child,.steps-inner .def-lead>strong:only-child{font-weight:400;color:var(--tx)!important}
+@media(max-width:900px){.testi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.testi-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:701px){.pv-inner{row-gap:0}.pv-inner>.reveal{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}.pv-inner .pv-list{align-self:start}}
+@media(min-width:701px) and (max-width:900px){.db-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){.db-features{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:768px){.nav-toggle{flex:none}.faq-a-inner,.testi-text,.srv-card p,.srv-card ul li,.step-desc,.db-feat-desc{font-size:15px}}
+@media(min-width:361px) and (max-width:768px){.nav-logo img{height:100px;width:auto}}
+@media(min-width:361px) and (max-width:400px){.nav-logo{gap:2px}.nav-logo-text{font-size:16.5px}}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garantie-section,.abo-section,.bz-section,.ba-section{padding-left:18px;padding-right:18px}}
+@media(max-width:640px){table.aip-table caption{max-width:calc(100vw - 50px)}}
+@media(max-width:560px){.form-row{gap:0}}
+@media(max-width:480px){.abo-row th{font-size:10px;letter-spacing:.2px}.bk-btn-main{max-width:calc(100% - 28px)}.bk-header{gap:8px}.bk-header>:last-child{white-space:nowrap;flex-shrink:0}}
+@media(max-width:400px){.bk-incl{text-align:left}}
+@media(max-width:360px){.hero h1{font-size:26px;letter-spacing:-1px;overflow-wrap:break-word;hyphens:manual}.stat-item{padding:28px 10px}.stat-big{font-size:32px}.stat-lbl,.stat-desc{overflow-wrap:anywhere;hyphens:auto}.dash-inner{height:auto;min-height:330px}.bk-svc{padding:9px 8px}.bk-svc-hint{overflow-wrap:break-word;hyphens:auto}.bk-price-row{flex-wrap:wrap;gap:8px 10px}.bk-breakdown-line{gap:8px}}
+
+.hero-badge{letter-spacing:.2px;font-size:10.5px}</style><!-- /nfc-optik -->
+</head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
@@ -605,7 +644,7 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
     </div>
     <div class="reveal hero-rest">
       <div class="hero-btns">
-        <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20Winterdienst%20f%C3%BCr%20die%20Saison%202026%2F27%20anfragen.%20Gehweg%20vor%20dem%20Grundst%C3%BCck%3A%20%5BMeter%5D%20m%2C%20privat%20oder%20Gewerbe%3A%20%5B%20%5D%2C%20Adresse%3A%20%5BStra%C3%9Fe%2C%20PLZ%5D.%20Zwei%20Fotos%20vom%20Gehweg%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener noreferrer">Saisonpreis per WhatsApp anfragen →</a>
+        <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20Winterdienst%20f%C3%BCr%20die%20Saison%202026%2F27%20anfragen.%20Gehweg%20vor%20dem%20Grundst%C3%BCck%3A%20%5BMeter%5D%20m%2C%20privat%20oder%20Gewerbe%3A%20%5B%20%5D%2C%20Adresse%3A%20%5BStra%C3%9Fe%2C%20PLZ%5D.%20Zwei%20Fotos%20vom%20Gehweg%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener noreferrer">Saisonpreis per WhatsApp anfragen&nbsp;→</a>
         <a href="tel:+4917622844636" class="btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63 19.79 19.79 0 01.07 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.85a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15.5v1.42z"/></svg> 0176 2284 4636</a>
       </div>
       <ul class="hero-points">
@@ -621,7 +660,7 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <!-- nfc-spezial2510 -->
       <div class="booking-card" id="rechner" style="scroll-margin-top:90px">
         <div class="bk-header">
-          <div><div class="bk-title">🧮 Preisrechner Winterdienst</div></div>
+          <div><div class="bk-title">Preisrechner Winterdienst</div></div>
           <div style="font-size:10px;color:var(--gr);font-weight:700;">✓ Unverbindlich</div>
         </div>
         <div class="bk-body">
@@ -661,8 +700,9 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
             <div class="bk-label">③ Lage</div>
             <div class="bk-services" id="bk-lage">
               <div class="bk-svc sel" data-umland="0"><div class="bk-svc-name">Berlin</div><div class="bk-svc-hint">Anfahrt inklusive</div></div>
-              <div class="bk-svc" data-umland="1"><div class="bk-svc-name">Umland Brandenburg</div><div class="bk-svc-hint" id="bk-umland-hint">Ahrensfelde, Eiche, Blumberg, Mehrow, Lindenberg, Hoppegarten, Neuenhagen: plus 99 EUR je Saison, alle Einsätze inklusive. Neuenhagen nur mit Zustimmung der Gemeinde, das klären wir vor Vertragsschluss.</div></div>
+              <div class="bk-svc" data-umland="1"><div class="bk-svc-name">Umland Brandenburg</div><div class="bk-svc-hint" id="bk-umland-hint">plus 99 EUR je Saison</div></div>
             </div>
+            <div class="bk-counthelp" id="bk-umland-orte">Umland: Ahrensfelde, Eiche, Blumberg, Mehrow, Lindenberg, Hoppegarten, Neuenhagen, alle Einsätze inklusive. Neuenhagen nur mit Zustimmung der Gemeinde, das klären wir vor Vertragsschluss.</div>
           </div>
 
           <div class="bk-price-box">
@@ -811,7 +851,7 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
 <section class="reveal" style="padding:48px;text-align:center;background:var(--ink2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)">
   <div style="max-width:720px;margin:0 auto">
     <p style="font-size:17px;color:var(--tx);line-height:1.7;margin-bottom:20px">Gehweglänge und Adresse reichen. Annahmeschluss für die Saison 2026/27 ist der 30.11.</p>
-    <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20Winterdienst%20f%C3%BCr%20die%20Saison%202026%2F27%20anfragen.%20Gehweg%20vor%20dem%20Grundst%C3%BCck%3A%20%5BMeter%5D%20m%2C%20privat%20oder%20Gewerbe%3A%20%5B%20%5D%2C%20Adresse%3A%20%5BStra%C3%9Fe%2C%20PLZ%5D.%20Zwei%20Fotos%20vom%20Gehweg%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener noreferrer">Saisonpreis per WhatsApp anfragen →</a>
+    <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20Winterdienst%20f%C3%BCr%20die%20Saison%202026%2F27%20anfragen.%20Gehweg%20vor%20dem%20Grundst%C3%BCck%3A%20%5BMeter%5D%20m%2C%20privat%20oder%20Gewerbe%3A%20%5B%20%5D%2C%20Adresse%3A%20%5BStra%C3%9Fe%2C%20PLZ%5D.%20Zwei%20Fotos%20vom%20Gehweg%20sende%20ich%20gleich%20mit." class="btn-primary" target="_blank" rel="noopener noreferrer">Saisonpreis per WhatsApp anfragen&nbsp;→</a>
   </div>
 </section>
 <!-- TESTIMONIALS -->
@@ -947,7 +987,7 @@ table.abo-table th,table.abo-table td{padding:0;border:0;font-weight:inherit;tex
                 <option>Privat</option><option>Gewerbe</option>
               </select>
             </div>
-            <div class="form-group"><label for="cf-meter"><span class="form-label-row">Gehweg vor dem Grundstück in m *</span></label><input type="number" id="cf-meter" name="Gehweg_Meter" placeholder="z. B. 20" min="1" max="500" step="any" required inputmode="decimal"></div>
+            <div class="form-group"><label for="cf-meter"><span class="form-label-row">Gehweg in Metern *</span></label><input type="number" id="cf-meter" name="Gehweg_Meter" placeholder="z. B. 20" min="1" max="500" step="any" required inputmode="decimal"></div>
           </div>
           <div class="form-row">
             <div class="form-group"><label for="cf-leistung"><span class="form-label-row">Leistung</span></label>
@@ -1214,7 +1254,7 @@ var NFC_WINTER = (function () {
   var HINWEIS_HOF_GROSS = 'Höfe und Parkplätze über 150 m² nur nach Besichtigung, sie sind nicht im Saisonpreis enthalten.';
 
   function r2(n) { return Math.round(n * 100) / 100; }
-  function fmt(n) { return n.toFixed(2).replace('.', ','); }
+  function fmt(n) { var p = n.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1]; }
   function fmtT(n) { var s = fmt(n); var p = s.split(','); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1]; }
   function mwstAnteil(brutto) { return r2(brutto / (1 + MWST) * MWST); }
   function kundeVon(st) { return st && st.kunde === 'gewerbe' ? 'gewerbe' : 'privat'; }
@@ -1359,7 +1399,7 @@ var NFC_WINTER = (function () {
     document.querySelectorAll('#rechner .bk-gew-only').forEach(function(el){ el.style.display = gew ? (el.classList.contains('bk-room') ? 'inline-block' : 'flex') : 'none'; });
     if (!gew && st.hof) { st.hof = false; var h = $('bk-hof'); if (h) setCheck(h, false); var hi = $('bk-hof-in'); if (hi) hi.style.display = 'none'; }
     document.querySelectorAll('#rechner [data-p]').forEach(function(el){ el.textContent = gew ? el.getAttribute('data-g') : el.getAttribute('data-p'); });
-    var uh = $('bk-umland-hint'); if (uh) uh.textContent = 'Ahrensfelde, Eiche, Blumberg, Mehrow, Lindenberg, Hoppegarten, Neuenhagen: plus ' + (gew ? '83 EUR netto' : '99 EUR') + ' je Saison, alle Einsätze inklusive. Neuenhagen nur mit Zustimmung der Gemeinde, das klären wir vor Vertragsschluss.';
+    var uh = $('bk-umland-hint'); if (uh) uh.textContent = 'plus ' + (gew ? '83 EUR netto' : '99 EUR') + ' je Saison';
     var mh = $('bk-meter-help'); if (mh) mh.textContent = 'Länge entlang der Grundstücksgrenze an der Straße. Eckgrundstück: beide Seiten zusammenzählen. ' + (gew ? 'Gewerbe bis 100 m, darüber nach Besichtigung.' : 'Privat bis 60 m, darüber nach Besichtigung.') + ' Angefangene Meter werden aufgerundet.';
   }
   function render(){

@@ -845,6 +845,10 @@ updateBreakdown(); updateWA();
     if(h==='#anfrage'){var m=document.getElementById('cf-msg');P.nfcAnfrage&&P.nfcAnfrage(F,m?m.value:'')}
     else if(h.length>1)P.location.href='/bauendreinigung-berlin/'+h;
   });
+  document.addEventListener('click',function(e){          // WhatsApp-Text: Ort der Seite statt "in Berlin"
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a||!P.nfcOrt)return;var t=a.href.split('text=');
+    if(t.length===2)a.href=t[0]+'text='+encodeURIComponent(P.nfcOrt(decodeURIComponent(t[1])));
+  },true);
   function hoch(){F.style.height=Math.ceil(K.getBoundingClientRect().height)+'px'}
   new ResizeObserver(hoch).observe(K);hoch();
   F.setAttribute('data-fertig','1');P.nfcRechnerFertig&&P.nfcRechnerFertig(F);

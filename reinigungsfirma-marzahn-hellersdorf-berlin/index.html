@@ -396,6 +396,15 @@ table.aip-table{min-width:540px}}
 .or .bk-price-val.wort{white-space:normal;line-height:1.15}
 @media(max-width:480px){.or .bk-svc{padding:9px}.or .bk-svc-name{font-size:12px;hyphens:manual}}
 @media(max-width:359px){.or .bk-price-val.wort{font-size:19px}}
+#or-je{border-bottom:1px solid var(--bd);margin-bottom:10px;padding-bottom:8px;font-size:13px;color:var(--tx)}
+#or-je div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+#or-je span{white-space:nowrap}
+@media(max-width:359px){#or-je{font-size:12px}#or-je div{gap:6px}}
+#or-je span:last-child{text-align:right;font-weight:700}
+#or-voll iframe{display:block;width:100%;height:0;border:0;background:transparent}
+#or-saison{margin:0 0 12px;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;color:var(--tx);font-size:13px;line-height:1.45}
+.or-laden{display:none;min-height:420px;padding-top:40px;text-align:center;color:var(--mt);font-size:13px}
+#or-voll.laedt .or-laden{display:block}
 </style><!-- nfc-optik --><script>document.documentElement.classList.add('js')</script><script id="nfc-kacheln">document.addEventListener('DOMContentLoaded',function(){
 if(!window.ResizeObserver)return;var x=document.createElement('canvas').getContext('2d');
 function setz(w){var W=w.clientWidth;if(!W)return;var k=[].filter.call(w.children,function(e){return /(^| )bk-(room|chip|lage-btn)( |$)/.test(e.className)&&e.offsetParent}),n=k.length;if(!n)return;
@@ -511,7 +520,48 @@ table.aip-table caption{padding:2px 10px 10px}
     </div>
     <div class="hero-right reveal">
       <div class="dash-glow"></div>
-      <!-- nfc-ortsrechner --><div class="booking-card or" id="rechner"><div class="bk-header"><div class="bk-title">Preisrechner</div><div style="font-size:11px;color:var(--green);font-weight:700">✓ Unverbindlich</div></div><div class="bk-body"><div class="or-tabs" role="group" aria-label="Kundengruppe"><button type="button" class="or-tab" data-art="privat" aria-pressed="true">Privat</button><button type="button" class="or-tab" data-art="gewerbe" aria-pressed="false">Gewerbe</button></div><div><div class="bk-label">Leistung</div><div class="or-gruppe" data-art="privat"><div class="bk-services"><button type="button" class="bk-svc sel" data-key="auszug" aria-pressed="true"><span class="bk-svc-name" style="display:block">Auszugs&shy;reinigung</span><span class="bk-svc-hint" style="display:block">nach dem Umzug</span></button><button type="button" class="bk-svc" data-key="grund" aria-pressed="false"><span class="bk-svc-name" style="display:block">Grund&shy;reinigung</span><span class="bk-svc-hint" style="display:block">einmal gründlich</span></button><button type="button" class="bk-svc" data-key="haushalt" aria-pressed="false"><span class="bk-svc-name" style="display:block">Haushalts&shy;reinigung</span><span class="bk-svc-hint" style="display:block">regelmäßig</span></button><button type="button" class="bk-svc" data-key="fenster" aria-pressed="false"><span class="bk-svc-name" style="display:block">Fenster&shy;reinigung</span><span class="bk-svc-hint" style="display:block">innen und außen</span></button><button type="button" class="bk-svc" data-key="raeum" aria-pressed="false"><span class="bk-svc-name" style="display:block">Entrümpelung</span><span class="bk-svc-hint" style="display:block">Wohnung, Keller, Haus</span></button><button type="button" class="bk-svc" data-key="rohr" aria-pressed="false"><span class="bk-svc-name" style="display:block">Rohrreinigung</span><span class="bk-svc-hint" style="display:block">Abfluss verstopft</span></button></div><button type="button" class="or-mehr" aria-expanded="false" data-t="+ 8 weitere Leistungen">+ 8 weitere Leistungen</button><div class="bk-services or-weitere" hidden><button type="button" class="bk-svc" data-key="sonder" aria-pressed="false"><span class="bk-svc-name" style="display:block">Sonder&shy;reinigung</span><span class="bk-svc-hint" style="display:block">starke Verschmutzung</span></button><button type="button" class="bk-svc" data-key="winter" aria-pressed="false"><span class="bk-svc-name" style="display:block">Wintergarten</span><span class="bk-svc-hint" style="display:block">Glas, Rahmen, Dach</span></button><button type="button" class="bk-svc" data-key="glasdach" aria-pressed="false"><span class="bk-svc-name" style="display:block">Glasdach</span><span class="bk-svc-hint" style="display:block">Terrassendach</span></button><button type="button" class="bk-svc" data-key="pv" aria-pressed="false"><span class="bk-svc-name" style="display:block">Photovoltaik</span><span class="bk-svc-hint" style="display:block">Solarmodule</span></button><button type="button" class="bk-svc" data-key="parkett" aria-pressed="false"><span class="bk-svc-name" style="display:block">Parkett</span><span class="bk-svc-hint" style="display:block">reinigen und ölen</span></button><button type="button" class="bk-svc" data-key="ozon" aria-pressed="false"><span class="bk-svc-name" style="display:block">Ozon</span><span class="bk-svc-hint" style="display:block">gegen Gerüche</span></button><button type="button" class="bk-svc" data-key="nikotin" aria-pressed="false"><span class="bk-svc-name" style="display:block">Nikotin</span><span class="bk-svc-hint" style="display:block">Raucherwohnung</span></button><button type="button" class="bk-svc" data-key="schnee" aria-pressed="false"><span class="bk-svc-name" style="display:block">Winterdienst</span><span class="bk-svc-hint" style="display:block">nächste Saison</span></button></div></div><div class="or-gruppe" data-art="gewerbe" hidden><div class="bk-services"><button type="button" class="bk-svc sel" data-key="buero" aria-pressed="true"><span class="bk-svc-name" style="display:block">Büro</span><span class="bk-svc-hint" style="display:block">im festen Rhythmus</span></button><button type="button" class="bk-svc" data-key="praxis" aria-pressed="false"><span class="bk-svc-name" style="display:block">Praxis</span><span class="bk-svc-hint" style="display:block">nach Praxisschluss</span></button><button type="button" class="bk-svc" data-key="kanzlei" aria-pressed="false"><span class="bk-svc-name" style="display:block">Kanzlei</span><span class="bk-svc-hint" style="display:block">diskret, fester Termin</span></button><button type="button" class="bk-svc" data-key="treppe" aria-pressed="false"><span class="bk-svc-name" style="display:block">Treppenhaus</span><span class="bk-svc-hint" style="display:block">Hausverwaltung, WEG</span></button><button type="button" class="bk-svc" data-key="glas" aria-pressed="false"><span class="bk-svc-name" style="display:block">Glasfassade</span><span class="bk-svc-hint" style="display:block">Schaufenster, Glasfront</span></button><button type="button" class="bk-svc" data-key="bauend" aria-pressed="false"><span class="bk-svc-name" style="display:block">Bauend&shy;reinigung</span><span class="bk-svc-hint" style="display:block">bezugsfertig</span></button></div><button type="button" class="or-mehr" aria-expanded="false" data-t="+ 7 weitere Leistungen">+ 7 weitere Leistungen</button><div class="bk-services or-weitere" hidden><button type="button" class="bk-svc" data-key="gebaeude" aria-pressed="false"><span class="bk-svc-name" style="display:block">Gebäude&shy;reinigung</span><span class="bk-svc-hint" style="display:block">ganze Objekte</span></button><button type="button" class="bk-svc" data-key="gsonder" aria-pressed="false"><span class="bk-svc-name" style="display:block">Sonder&shy;reinigung</span><span class="bk-svc-hint" style="display:block">starke Verschmutzung</span></button><button type="button" class="bk-svc" data-key="aufloesung" aria-pressed="false"><span class="bk-svc-name" style="display:block">Praxisauflösung</span><span class="bk-svc-hint" style="display:block">Endreinigung</span></button><button type="button" class="bk-svc" data-key="graeum" aria-pressed="false"><span class="bk-svc-name" style="display:block">Entrümpelung</span><span class="bk-svc-hint" style="display:block">Büro, Lager, Keller</span></button><button type="button" class="bk-svc" data-key="grohr" aria-pressed="false"><span class="bk-svc-name" style="display:block">Rohrreinigung</span><span class="bk-svc-hint" style="display:block">Abfluss verstopft</span></button><button type="button" class="bk-svc" data-key="gparkett" aria-pressed="false"><span class="bk-svc-name" style="display:block">Parkett</span><span class="bk-svc-hint" style="display:block">reinigen und ölen</span></button><button type="button" class="bk-svc" data-key="gschnee" aria-pressed="false"><span class="bk-svc-name" style="display:block">Winterdienst</span><span class="bk-svc-hint" style="display:block">nächste Saison</span></button></div></div></div><div><div class="bk-label" id="bk-size-label">Zimmerzahl</div><div class="bk-rooms" id="bk-size"></div></div><div class="bk-price-box" aria-live="polite"><div class="bk-price-lbl">Ihr Richtpreis</div><div class="bk-price-val" id="bk-price-val">155,00</div><div class="bk-price-unit" id="bk-price-unit">EUR inkl. MwSt.</div><div class="bk-breakdown" id="bk-incl"></div></div><div><a class="bk-btn" id="bk-wa-btn" href="https://wa.me/4917622844636" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg><span class="bk-btn-main" id="bk-wa-main">Per WhatsApp anfragen</span><span class="bk-btn-sub" id="bk-wa-sub">Privat-Angebot in 30 Minuten</span></a><a class="bk-btn bk-btn-alt" id="bk-calc-btn" href="https://nautilus-facility.de/reinigung-nach-auszug-berlin/"><span class="bk-btn-main" id="bk-calc-label">Genauer berechnen</span><span class="bk-btn-sub" id="bk-calc-sub">Auszugsreinigung mit allen Optionen</span></a></div></div></div><!-- /nfc-ortsrechner -->
+      <!-- nfc-ortsrechner --><div class="booking-card or" id="rechner"><div class="bk-header"><div class="bk-title">Preisrechner</div><div style="font-size:11px;color:var(--green);font-weight:700">✓ Unverbindlich</div></div><div class="bk-body"><div class="or-tabs" role="group" aria-label="Kundengruppe"><button type="button" class="or-tab" data-art="privat" aria-pressed="true">Privat</button><button type="button" class="or-tab" data-art="gewerbe" aria-pressed="false">Gewerbe</button></div><div><div class="bk-label">Leistung</div><div class="or-gruppe" data-art="privat"><div class="bk-services"><button type="button" class="bk-svc sel" data-key="auszug" aria-pressed="true"><span class="bk-svc-name" style="display:block">Auszugs&shy;reinigung</span><span class="bk-svc-hint" style="display:block">nach dem Umzug</span></button><button type="button" class="bk-svc" data-key="grund" aria-pressed="false"><span class="bk-svc-name" style="display:block">Grund&shy;reinigung</span><span class="bk-svc-hint" style="display:block">einmal gründlich</span></button><button type="button" class="bk-svc" data-key="haushalt" aria-pressed="false"><span class="bk-svc-name" style="display:block">Haushalts&shy;reinigung</span><span class="bk-svc-hint" style="display:block">regelmäßig</span></button><button type="button" class="bk-svc" data-key="fenster" aria-pressed="false"><span class="bk-svc-name" style="display:block">Fenster&shy;reinigung</span><span class="bk-svc-hint" style="display:block">innen und außen</span></button><button type="button" class="bk-svc" data-key="raeum" aria-pressed="false"><span class="bk-svc-name" style="display:block">Entrümpelung</span><span class="bk-svc-hint" style="display:block">Wohnung, Keller, Haus</span></button><button type="button" class="bk-svc" data-key="rohr" aria-pressed="false"><span class="bk-svc-name" style="display:block">Rohrreinigung</span><span class="bk-svc-hint" style="display:block">Abfluss verstopft</span></button></div><button type="button" class="or-mehr" aria-expanded="false" data-t="+ 8 weitere Leistungen">+ 8 weitere Leistungen</button><div class="bk-services or-weitere" hidden><button type="button" class="bk-svc" data-key="sonder" aria-pressed="false"><span class="bk-svc-name" style="display:block">Sonder&shy;reinigung</span><span class="bk-svc-hint" style="display:block">starke Verschmutzung</span></button><button type="button" class="bk-svc" data-key="winter" aria-pressed="false"><span class="bk-svc-name" style="display:block">Wintergarten</span><span class="bk-svc-hint" style="display:block">Glas, Rahmen, Dach</span></button><button type="button" class="bk-svc" data-key="glasdach" aria-pressed="false"><span class="bk-svc-name" style="display:block">Glasdach</span><span class="bk-svc-hint" style="display:block">Terrassendach</span></button><button type="button" class="bk-svc" data-key="pv" aria-pressed="false"><span class="bk-svc-name" style="display:block">Photovoltaik</span><span class="bk-svc-hint" style="display:block">Solarmodule</span></button><button type="button" class="bk-svc" data-key="parkett" aria-pressed="false"><span class="bk-svc-name" style="display:block">Parkett</span><span class="bk-svc-hint" style="display:block">reinigen und ölen</span></button><button type="button" class="bk-svc" data-key="ozon" aria-pressed="false"><span class="bk-svc-name" style="display:block">Ozon</span><span class="bk-svc-hint" style="display:block">gegen Gerüche</span></button><button type="button" class="bk-svc" data-key="nikotin" aria-pressed="false"><span class="bk-svc-name" style="display:block">Nikotin</span><span class="bk-svc-hint" style="display:block">Raucherwohnung</span></button><button type="button" class="bk-svc" data-key="schnee" aria-pressed="false"><span class="bk-svc-name" style="display:block">Winterdienst</span><span class="bk-svc-hint" style="display:block">nächste Saison</span></button></div></div><div class="or-gruppe" data-art="gewerbe" hidden><div class="bk-services"><button type="button" class="bk-svc sel" data-key="buero" aria-pressed="true"><span class="bk-svc-name" style="display:block">Büro</span><span class="bk-svc-hint" style="display:block">im festen Rhythmus</span></button><button type="button" class="bk-svc" data-key="praxis" aria-pressed="false"><span class="bk-svc-name" style="display:block">Praxis</span><span class="bk-svc-hint" style="display:block">nach Praxisschluss</span></button><button type="button" class="bk-svc" data-key="kanzlei" aria-pressed="false"><span class="bk-svc-name" style="display:block">Kanzlei</span><span class="bk-svc-hint" style="display:block">diskret, fester Termin</span></button><button type="button" class="bk-svc" data-key="treppe" aria-pressed="false"><span class="bk-svc-name" style="display:block">Treppenhaus</span><span class="bk-svc-hint" style="display:block">Hausverwaltung, WEG</span></button><button type="button" class="bk-svc" data-key="glas" aria-pressed="false"><span class="bk-svc-name" style="display:block">Glasfassade</span><span class="bk-svc-hint" style="display:block">Schaufenster, Glasfront</span></button><button type="button" class="bk-svc" data-key="bauend" aria-pressed="false"><span class="bk-svc-name" style="display:block">Bauend&shy;reinigung</span><span class="bk-svc-hint" style="display:block">bezugsfertig</span></button></div><button type="button" class="or-mehr" aria-expanded="false" data-t="+ 7 weitere Leistungen">+ 7 weitere Leistungen</button><div class="bk-services or-weitere" hidden><button type="button" class="bk-svc" data-key="gebaeude" aria-pressed="false"><span class="bk-svc-name" style="display:block">Gebäude&shy;reinigung</span><span class="bk-svc-hint" style="display:block">ganze Objekte</span></button><button type="button" class="bk-svc" data-key="gsonder" aria-pressed="false"><span class="bk-svc-name" style="display:block">Sonder&shy;reinigung</span><span class="bk-svc-hint" style="display:block">starke Verschmutzung</span></button><button type="button" class="bk-svc" data-key="aufloesung" aria-pressed="false"><span class="bk-svc-name" style="display:block">Praxisauflösung</span><span class="bk-svc-hint" style="display:block">Endreinigung</span></button><button type="button" class="bk-svc" data-key="graeum" aria-pressed="false"><span class="bk-svc-name" style="display:block">Entrümpelung</span><span class="bk-svc-hint" style="display:block">Büro, Lager, Keller</span></button><button type="button" class="bk-svc" data-key="grohr" aria-pressed="false"><span class="bk-svc-name" style="display:block">Rohrreinigung</span><span class="bk-svc-hint" style="display:block">Abfluss verstopft</span></button><button type="button" class="bk-svc" data-key="gparkett" aria-pressed="false"><span class="bk-svc-name" style="display:block">Parkett</span><span class="bk-svc-hint" style="display:block">reinigen und ölen</span></button><button type="button" class="bk-svc" data-key="gschnee" aria-pressed="false"><span class="bk-svc-name" style="display:block">Winterdienst</span><span class="bk-svc-hint" style="display:block">nächste Saison</span></button></div></div></div><div id="or-schnell" hidden><div><div class="bk-label" id="bk-size-label">Zimmerzahl</div><div class="bk-rooms" id="bk-size"></div></div><div id="or-rhythmus" hidden><div class="bk-label">Wie oft pro Woche?</div><div class="bk-rooms" id="bk-rhythmus"><button type="button" class="bk-room sel" aria-pressed="true">1x</button><button type="button" class="bk-room" aria-pressed="false">2x</button><button type="button" class="bk-room" aria-pressed="false">3x</button><button type="button" class="bk-room" aria-pressed="false">5x</button></div></div><div class="bk-price-box" aria-live="polite"><div id="or-je" hidden></div><div class="bk-price-lbl" id="bk-price-lbl">Ihr Richtpreis</div><div class="bk-price-val" id="bk-price-val">155,00</div><div class="bk-price-unit" id="bk-price-unit">EUR inkl. MwSt.</div><div class="bk-breakdown" id="bk-incl"></div></div><div><a class="bk-btn" id="bk-wa-btn" href="https://wa.me/4917622844636" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg><span class="bk-btn-main" id="bk-wa-main">Per WhatsApp anfragen</span><span class="bk-btn-sub" id="bk-wa-sub">Privat-Angebot in 30 Minuten</span></a><a class="bk-btn bk-btn-alt" id="bk-calc-btn" href="https://nautilus-facility.de/reinigung-nach-auszug-berlin/"><span class="bk-btn-main" id="bk-calc-label">Genauer berechnen</span><span class="bk-btn-sub" id="bk-calc-sub">Auszugsreinigung mit allen Optionen</span></a></div></div><div id="or-genau"><div hidden>
+            <div class="bk-label">Leistung wählen</div>
+            <div class="bk-services" id="mc-leistung"></div>
+          </div>
+          <div>
+            <div class="bk-label" id="mc-size-label">Wohnungsgröße</div>
+            <div class="bk-rooms" id="mc-size"></div>
+          </div>
+          <div>
+            <div class="bk-label" id="mc-art-label">Leistungsart</div>
+            <div class="bk-services" id="mc-art"></div>
+          </div>
+          <div>
+            <div class="bk-label">Extras (optional)</div>
+            <div class="bk-extras" id="mc-extras"></div>
+          </div>
+          <div id="mc-fen-wrap">
+            <div class="bk-label">Fensterreinigung dazubuchen</div>
+            <div class="bk-fenster" id="mc-fen"></div>
+          </div>
+          <div class="bk-price-box">
+            <div class="bk-price-row">
+              <div>
+                <div class="bk-price-lbl">Ihr Richtpreis</div>
+                <div class="bk-price-val" id="mc-price">155,00</div>
+                <div class="bk-price-unit" id="mc-unit">EUR inkl. MwSt.</div>
+              </div>
+              <div style="text-align:right" id="mc-badges"></div>
+            </div>
+            <div class="bk-breakdown" id="mc-break"></div>
+            <div style="margin-top:8px;font-size:9px;color:var(--mt);line-height:1.4">Unverbindliche Sofort-Schätzung. Ihren verbindlichen Festpreis erhalten Sie nach kurzer Anfrage.</div><div id="mc-note" style="margin-top:4px;font-size:9px;color:var(--mt);line-height:1.4"></div>
+          </div>
+          <a class="bk-btn" id="mc-wa" href="#" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>
+            <span class="bk-btn-main">Angebot per WhatsApp senden</span>
+            <span class="bk-btn-sub">Privat-Angebot in 30 Minuten</span>
+          </a>
+          <a class="bk-btn bk-btn-alt" id="mc-email" href="#anfrage">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span class="bk-btn-main">Per E-Mail anfragen</span>
+            <span class="bk-btn-sub">Richtpreis wird ins Formular übernommen</span>
+          </a></div><div id="or-voll" hidden><p id="or-saison" hidden>Annahmeschluss für 2026/27 war der 30.11. Rechnen Sie Ihren Saisonpreis aus, wir merken Sie gern für die nächste Saison vor.</p><div class="or-laden" role="status">Rechner wird geladen …</div></div></div></div><!-- /nfc-ortsrechner -->
     </div>
   </div>
 </section>
@@ -915,6 +965,138 @@ setTimeout(()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classLi
   });
 })();
 /*nfc-ortsrechner*/(function(){
+  var CFG={
+    'Auszugsreinigung':{hint:'nach dem Umzug',sizeLabel:'Wohnungsgröße',artLabel:'Leistungsart',min:0,unit:'EUR inkl. MwSt.',perClean:false,
+      badges:['✓ Übergabeprotokoll','✓ Nachbesserung inklusive'],
+      sizes:[['1 Zi.',130],['2 Zi.',190],['3 Zi.',260],['4 Zi.',340],['5+ Zi.',420]],
+      arten:[['Besenrein',1.0,'geleert, gesaugt und gewischt, ohne Kalk, Fett und Fugen'],['Übergabefertig',1.4,'mit Kalk im Bad, Fett in der Küche, Fugen und Heizkörpern']],
+      extras:[['Backofen und Kühlschrank (innen)',49],['Einbauküche (Schränke innen, ohne Backofen)',95],['Kellerabteil/Dachboden besenrein',35],['Balkon/Terrasse (offen, bis ca. 10 m²)',25],['Zweites Bad oder Gäste-WC',29,'bad'],['Umland Brandenburg (Anfahrt)',40]],
+      fenster:true},
+    'Grundreinigung':{hint:'intensiv, tief',sizeLabel:'Wohnungsgröße',artLabel:'Leistungsart',min:0,unit:'EUR inkl. MwSt.',perClean:false,
+      badges:['✓ Alle Räume gründlich','✓ Küche und Bad inklusive'],
+      sizes:[['1 Zi.',150],['2 Zi.',220],['3 Zi.',300],['4 Zi.',390],['5+ Zi.',480]],
+      arten:[['Standard',1.0,'Gründliche Grundreinigung'],['Intensiv',1.4,'festgesetzter Kalk, verharztes Fett, stark verschmutzte Fugen']],
+      extras:[['Backofen und Kühlschrank (innen)',49],['Einbauküche (Schränke innen, ohne Backofen)',95],['Kellerabteil/Dachboden besenrein (geräumt)',35],['Balkon/Terrasse (offen, bis ca. 10 m²)',25],['Zweites Bad oder Gäste-WC',29,'bad'],['Umland Brandenburg (Anfahrt)',40]],
+      fenster:true},
+    'Sonderreinigung':{hint:'Kleber, Renovierung, stark verschmutzt',sizeLabel:'Wohnungsgröße',artLabel:'Leistungsart',min:0,unit:'EUR inkl. MwSt.',perClean:false,
+      badges:['✓ Für harte Fälle','✓ Festpreis nach Fotos'],
+      sizes:[['1 Zi.',190],['2 Zi.',280],['3 Zi.',370],['4 Zi.',460],['5+ Zi.',560]],
+      arten:[['Intensivreinigung',1.0,'Starke Verschmutzung'],['Extremreinigung',1.5,'Sehr starke Verschmutzung']],
+      extras:[['Backofen und Dunstabzug innen entfetten',69],['Nikotin an einzelnen Flächen',0],['Kleber- und Renovierungsrückstände punktuell',59],['Festgesetzter Urinstein in WC und Urinal',49],['Einbauküche und Kühlschrank (innen)',95],['Zweites Bad oder Gäste-WC',39,'bad'],['Umland Brandenburg (Anfahrt)',40]],
+      fenster:true},
+    'Haushaltsreinigung':{hint:'regelmäßig',sizeLabel:'Wohnfläche',artLabel:'Turnus',min:0,unit:'EUR je Reinigung inkl. MwSt.',perClean:true,def:1,
+      badges:['✓ Feste Kraft, fester Termin','✓ Monatlich kündbar'],
+      sizes:[['bis 50 m²',65],['50 bis 80 m²',85],['80 bis 110 m²',110],['110 bis 150 m²',140],['über 150 m²',175]],
+      arten:[['wöchentlich',0.85,'Bester Preis je Reinigung'],['14-tägig',1.0,'Der beliebte Standard'],['monatlich',1.2,'Für kleine Haushalte']],
+      extras:[['Fenster innen und Rahmen (bis 6 Fenster)',35],['Backofen oder Kühlschrank innen (im Wechsel)',39],['Balkon / Terrasse',19],['Wäsche zusammenlegen (bis 30 Minuten)',25],['Umland Brandenburg (Anfahrt je Termin)',40]],
+      fenster:false},
+    'Fensterreinigung':{hint:'innen und außen',sizeLabel:'Gezählte Fenster',artLabel:'Rhythmus',min:0,unit:'EUR inkl. MwSt.',perClean:false,
+      badges:['✓ Streifenfrei innen und außen','✓ Rahmen, Falze und Fensterbänke innen'],
+      sizes:[['1 bis 5',75],['6 bis 10',115],['11 bis 15',155],['16 bis 20',215],['21 bis 25',270]],
+      arten:[['Einmalig',1.0,'ein Termin, ein Festpreis'],['Alle 6 Monate',0.9,'minus 10 %, ohne Vertrag']],
+      extras:[['Bau- und Farbreste am Glas ablösen',40],['Umland Brandenburg (Anfahrt je Termin)',40]],
+      fenster:false}
+  };
+  var FEN=[['Ohne Fensterreinigung',0,''],['Paket S',69,'bis 8 Fenster'],['Paket M',109,'9 bis 14 Fenster'],['Paket L',149,'15 bis 20 Fenster']];
+  var lWrap=document.getElementById('mc-leistung'),sWrap=document.getElementById('mc-size'),aWrap=document.getElementById('mc-art'),
+      eWrap=document.getElementById('mc-extras'),fWrap=document.getElementById('mc-fen'),fenWrap=document.getElementById('mc-fen-wrap');
+  if(!lWrap||!sWrap)return;
+  var st={l:'Auszugsreinigung',size:0,art:0,extras:[],fen:0};
+  function fmt(n){return n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function exP(c,i){var x=c.extras[i];return x[2]==='bad'?(c.arten[st.art][1]>1?39:x[1]):x[1];}
+  function ab(){return st.size===4&&st.l!=='Fensterreinigung'?'ab ':'';}
+  function cfg(){return CFG[st.l];}
+  function baseBrutto(){var c=cfg();return Math.round(c.sizes[st.size][1]*c.arten[st.art][1]*1.19);}
+  function extrasSum(){var c=cfg(),s=0;st.extras.forEach(function(i){s+=exP(c,i);});if(c.fenster)s+=FEN[st.fen][1];return s;}
+  function brutto(){return baseBrutto()+extrasSum();}
+  function pick(wrap,sel){wrap.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel');});sel.classList.add('sel');}
+  function renderL(){
+    lWrap.innerHTML='';
+    Object.keys(CFG).forEach(function(k){
+      var el=document.createElement('div');el.className='bk-svc'+(k===st.l?' sel':'');
+      el.innerHTML='<div class="bk-svc-name">'+k+'</div><div class="bk-svc-hint">'+CFG[k].hint+'</div>';
+      el.addEventListener('click',function(){st.l=k;st.size=0;st.art=CFG[k].def||0;st.extras=[];st.fen=0;pick(lWrap,el);renderAll();});
+      lWrap.appendChild(el);
+    });
+  }
+  function renderS(){
+    var c=cfg();document.getElementById('mc-size-label').textContent=c.sizeLabel;sWrap.innerHTML='';
+    c.sizes.forEach(function(s,i){
+      var el=document.createElement('div');el.className='bk-room'+(i===st.size?' sel':'');el.textContent=s[0];
+      el.addEventListener('click',function(){st.size=i;pick(sWrap,el);update();});
+      sWrap.appendChild(el);
+    });
+  }
+  function renderA(){
+    var c=cfg();var albl=document.getElementById('mc-art-label');
+    if(c.arten.length<2){st.art=0;albl.style.display='none';aWrap.style.display='none';aWrap.innerHTML='';return;}
+    albl.style.display='';aWrap.style.display='';albl.textContent=c.artLabel;aWrap.innerHTML='';
+    c.arten.forEach(function(a,i){
+      var el=document.createElement('div');el.className='bk-svc'+(i===st.art?' sel':'');
+      el.innerHTML='<div class="bk-svc-name">'+a[0]+'</div><div class="bk-svc-hint">'+a[2]+'</div>';
+      el.addEventListener('click',function(){st.art=i;pick(aWrap,el);update();});
+      aWrap.appendChild(el);
+    });
+  }
+  function renderE(){
+    var c=cfg();eWrap.innerHTML='';
+    c.extras.forEach(function(x,i){
+      var el=document.createElement('div');el.className='bk-extra'+(st.extras.indexOf(i)>=0?' sel':'');
+      el.innerHTML='<div class="bk-extra-check"></div><div class="bk-extra-txt"><div class="bk-extra-name">'+x[0]+'</div><div class="bk-extra-price">'+(x[1]?'+'+exP(c,i)+' EUR':'nach Fotos')+'</div></div>';
+      el.addEventListener('click',function(){
+        var p=st.extras.indexOf(i);
+        if(p>=0){st.extras.splice(p,1);el.classList.remove('sel');}else{st.extras.push(i);el.classList.add('sel');}
+        update();
+      });
+      eWrap.appendChild(el);
+    });
+  }
+  function renderF(){
+    var c=cfg();
+    fenWrap.style.display=c.fenster?'':'none';
+    fWrap.innerHTML='';
+    if(!c.fenster)return;
+    FEN.forEach(function(f,i){
+      var el=document.createElement('div');el.className='bk-fenster-opt'+(i===st.fen?' sel':'');
+      el.innerHTML='<div class="bk-fenster-radio"></div><div style="flex:1"><div class="bk-fenster-label">'+f[0]+'</div>'+(f[2]?'<div style="font-size:10px;color:var(--mt);margin-top:1px">'+f[2]+'</div>':'')+'</div><div class="bk-fenster-price">'+(f[1]>0?'+'+f[1]+' EUR':'0 EUR')+'</div>';
+      el.addEventListener('click',function(){st.fen=i;pick(fWrap,el);update();});
+      fWrap.appendChild(el);
+    });
+  }
+  function update(){
+    var c=cfg(),bd=document.getElementById('mc-break'),lines='';
+    lines+='<div class="bk-breakdown-line"><span>Basis ('+c.sizes[st.size][0]+(c.arten.length>1?' × '+c.arten[st.art][0]:'')+')</span><span>'+fmt(baseBrutto())+' EUR</span></div>';
+    st.extras.forEach(function(i){lines+='<div class="bk-breakdown-line"><span>'+c.extras[i][0]+'</span><span>'+(c.extras[i][1]?'+'+fmt(exP(c,i))+' EUR':'nach Fotos')+'</span></div>';});
+    eWrap.querySelectorAll('.bk-extra').forEach(function(x,i){var pe=x.querySelector('.bk-extra-price');if(pe&&c.extras[i]&&c.extras[i][2]==='bad')pe.textContent='+'+exP(c,i)+' EUR';});
+    if(c.fenster&&FEN[st.fen][1]>0)lines+='<div class="bk-breakdown-line"><span>Fenster '+FEN[st.fen][0]+'</span><span>+'+fmt(FEN[st.fen][1])+' EUR</span></div>';
+    lines+='<div class="bk-breakdown-line total"><span>'+(c.perClean?'Je Reinigung inkl. MwSt.':'Gesamt inkl. MwSt.')+'</span><span>'+ab()+fmt(brutto())+' EUR</span></div>';
+    if(ab())lines+='<div class="bk-breakdown-line"><span>'+(c.perClean?'Über 150 m² oder mehr als zwei Bäder':'Ab 6 Zimmern, Haus oder über ca. 130 m²')+'</span><span>Festpreis nach Fotos</span></div>';
+    bd.innerHTML=lines;
+    document.getElementById('mc-price').textContent=ab()+fmt(brutto());
+    document.getElementById('mc-unit').textContent=c.unit;
+    var nt=document.getElementById('mc-note');if(nt)nt.innerHTML=(st.l==='Fensterreinigung')?'Richtpreis für normale Dreh-Kipp-Fenster, den verbindlichen Festpreis nennen wir nach Fotos. Kasten-, Sprossen- und bodentiefe Fenster zählen 1,5, kleine Kellerfenster 0,5. Mehr als 25 Fenster oder genau zählen: <a href="/fensterreinigung-marzahn-hellersdorf/#rechner">Fensterrechner</a>.':(c.fenster?'Fensterpakete: Kasten-, Sprossen- und bodentiefe Fenster zählen 1,5. Mehr als 20 Fenster: <a href="/fensterreinigung-marzahn-hellersdorf/#rechner">Fensterrechner</a>.':'');
+    document.getElementById('mc-badges').innerHTML=c.badges.map(function(b){return '<div style="font-size:10px;color:var(--green);font-weight:600;margin-top:2px">'+b+'</div>';}).join('');
+    document.getElementById('mc-wa').href='https://wa.me/4917622844636?text='+encodeURIComponent(waMsg());
+  }
+  function confTxt(){
+    var c=cfg();
+    var ex=st.extras.length?st.extras.map(function(i){return c.extras[i][0];}).join(', '):'Keine';
+    var t='Leistung: '+st.l+'\nGröße: '+c.sizes[st.size][0]+(c.arten.length>1?'\n'+c.artLabel.replace(/^③ /,'')+': '+c.arten[st.art][0]:'')+'\nExtras: '+ex;
+    if(c.fenster)t+='\nFensterreinigung: '+FEN[st.fen][0];
+    t+='\nRichtpreis: '+ab()+fmt(brutto())+' '+c.unit;
+    return t;
+  }
+  function waMsg(){return 'Hallo, ich möchte ein Angebot in Marzahn-Hellersdorf anfragen.\n'+confTxt()+'\nFotos schicke ich mit. Welchen Termin können Sie mir anbieten?';}
+  document.getElementById('mc-email').addEventListener('click',function(){
+    var msg=document.getElementById('cf-msg');
+    if(msg){var alt=msg.value.replace(/Angebot aus dem Preisrechner:[\s\S]*?Richtpreis[^\n]*(\n|$)/,'').trim();msg.value='Angebot aus dem Preisrechner:\n'+confTxt()+(alt?'\n\n'+alt:'');}
+    var art=document.getElementById('cf-art'),ziel=st.l==='Haushaltsreinigung'?'Haushaltsreinigung (privat)':st.l;
+    if(art){for(var i=0;i<art.options.length;i++){if(art.options[i].text===ziel){art.selectedIndex=i;break;}}}
+  });
+  function renderAll(){renderS();renderA();renderE();renderF();update();}
+  renderL();renderAll();
+})();
+(function(){
   var W=document.querySelector('.or');if(!W)return;
   var D={"auszug":{"n":"Auszugsreinigung","url":"reinigung-nach-auszug-berlin/","ort":0,"r":1,"frage":"Zimmerzahl","z":[["1 Zi.",155,217],["2 Zi.",226,317],["3 Zi.",309,433],["4 Zi.",405,566],["5+ Zi.",500,700]],"x":{"ab":[4],"stufe":"besenrein","alt":"Übergabefertig","incl":["Küche, Bad, Böden und Oberflächen","Übergabeprotokoll inklusive"]}},"grund":{"n":"Grundreinigung","url":"grundreinigung-berlin/","ort":0,"r":1,"frage":"Zimmerzahl","z":[["1 Zi.",179,250],["2 Zi.",262,367],["3 Zi.",357,500],["4 Zi.",464,650],["5+ Zi.",571,800]],"x":{"ab":[4],"stufe":"Standard","alt":"Bei starker Verschmutzung","incl":["Alle Räume, Küche und Bad inklusive"]}},"haushalt":{"n":"Haushaltsreinigung","url":"haushaltsreinigung-berlin/","ort":0,"r":1,"frage":"Wohnfläche","z":[["bis 50 m²",77,66],["bis 80 m²",101,86],["bis 110 m²",131,111],["bis 150 m²",167,142],["über 150 m²",208,177]],"x":{"ab":[4],"einheit":"je Reinigung","stufe":"alle 14 Tage","alt":"Wöchentlich","incl":["Fester Termin, monatlich kündbar"]}},"fenster":{"n":"Fensterreinigung","url":"fensterreinigung-marzahn-hellersdorf/","ort":1,"r":1,"frage":"Anzahl Fenster","z":[["1 bis 5",89,80],["6 bis 10",137,123],["11 bis 15",184,166],["16 bis 20",256,230],["21 bis 25",321,289],["ab 26",333,null]],"x":{"ab":[5],"stufe":"einmalig","alt":"Im Halbjahres-Rhythmus","incl":["Mit Rahmen, Falzen und Fensterbänken innen"],"note":"Für normale Dreh-Kipp-Fenster. Festpreis nach Fotos.","notes":{"5":"12 EUR je weiterem Fenster. Festpreis nach Fotos."}}},"raeum":{"n":"Entrümpelung","url":"entruempelung-marzahn-hellersdorf/","ort":1,"r":1,"frage":"Was muss weg?","z":[["Sperrmüll, Möbel",286],["Keller",463],["1 Zi.",803],["2 Zi.",1219],["3 Zi.",1614],["4 Zi.",1974],["5 Zi.",2334],["6+ Zi.",null]],"x":{"incl":["Abbau, Tragen und Entsorgung inklusive","Besenreine Übergabe"],"note":"Bei normaler Einrichtung. Festpreis nach Fotos."}},"rohr":{"n":"Rohrreinigung","url":"rohrreinigung-marzahn-hellersdorf/","ort":1,"r":1,"frage":"Welcher Ablauf?","z":[["Waschbecken",139],["Spüle",139],["Dusche",149],["Badewanne",149],["WC",169]],"x":{"incl":["Anfahrt in Berlin und bis zu 60 Minuten Arbeit"],"note":"Werktags tagsüber. Abends, nachts und am Wochenende mit festem Zuschlag, Einsätze nach Verfügbarkeit."}},"sonder":{"n":"Sonderreinigung","url":"sonderreinigung-berlin/","ort":0,"r":1,"frage":"Zimmerzahl","z":[["1 Zi.",226,339],["2 Zi.",333,500],["3 Zi.",440,660],["4 Zi.",547,821],["5+ Zi.",666,1000]],"x":{"ab":[4],"stufe":"Intensiv","alt":"Extrem verschmutzt","incl":["Starke, festgesetzte Verschmutzung"],"note":"Festpreis nach Fotos."}},"winter":{"n":"Wintergarten","url":"wintergartenreinigung-berlin/","ort":0,"r":1,"frage":"Grundfläche","z":[["bis 12 m²",299,399],["bis 20 m²",399,549],["bis 30 m²",549,749],["über 30 m²",null,null]],"x":{"stufe":"Seiten innen und außen","alt":"Mit Dach außen","lang":"Wintergartenreinigung","incl":["Glas, Rahmen und Falze"]}},"glasdach":{"n":"Glasdach","url":"glasdachreinigung-berlin/","ort":0,"r":1,"frage":"Dachfläche","z":[["bis 15 m²",149,199],["bis 25 m²",199,269],["bis 40 m²",279,369],["über 40 m²",null,null]],"x":{"stufe":"außen","alt":"Beidseitig","lang":"Glasdachreinigung","incl":["Freistehendes Glas- oder Terrassendach"]}},"pv":{"n":"Photovoltaik","url":"solarreinigung-berlin/","ort":0,"r":1,"frage":"Anzahl Module","z":[["bis 15",149],["16 bis 25",199],["26 bis 35",249],["36 bis 50",329],["über 50",null]],"x":{"lang":"Photovoltaik-Reinigung","incl":["Reinwasser und weiche Bürste"]}},"parkett":{"n":"Parkett","url":"parkettreinigung-berlin/","ort":0,"r":1,"frage":"Parkettfläche","z":[["bis 40 m²",599,299],["60 m²",749,399],["80 m²",899,499],["100 m²",1049,599],["120 m²",1199,699],["über 120 m²",null,null]],"x":{"leer":"nach Aufmaß","note":"Ab 20 m². Zwischengrößen im genauen Rechner.","stufe":"geölt, mit Nachölen","alt":"Lackiert, ohne Öl","lang":"Parkettreinigung","incl":["Maschinelle Reinigung und Nachölen, ohne Schleifen"]}},"ozon":{"n":"Ozon","url":"ozonbehandlung-berlin/","ort":0,"r":1,"frage":"Größe","z":[["Raum bis 25 m²",149],["Wohnung bis 60 m²",249],["Wohnung bis 100 m²",349],["Haus bis 150 m²",449],["über 150 m²",null],["Pkw",69],["Transporter",119],["Wohnmobil",179]],"x":{"lang":"Ozonbehandlung","incl":["Gegen Geruch, mit Freigabemessung am Ende"],"note":"Die Reinigung der Geruchsquelle ist ein eigener Auftrag."}},"nikotin":{"n":"Nikotin","url":"nikotinreinigung-berlin/","ort":0,"r":1,"frage":"Größe, leergeräumt","z":[["Raum bis 20 m²",599],["1 Zi. bis 35 m²",799],["2 Zi. bis 55 m²",1090],["3 Zi. bis 75 m²",1490],["4 Zi. bis 95 m²",1790],["ab 5 Zi.",null]],"x":{"lang":"Nikotinreinigung","leer":"nach Besichtigung","incl":["Wände, Decken, Türen und Fensterrahmen innen"],"note":"Leichte bis mittlere Belastung. Festpreis nach Fotos."}},"schnee":{"n":"Winterdienst","url":"winterdienst-berlin/","ort":0,"r":1,"frage":"Gehweg vor dem Grundstück","z":[["bis 15 m",349],["bis 25 m",449],["bis 40 m",599],["bis 60 m",799],["über 60 m",null]],"x":{"einheit":"je Saison","leer":"nach Besichtigung","saison":1}},"buero":{"n":"Büro","url":"bueroreinigung-marzahn-hellersdorf/","ort":1,"r":0,"frage":"Bürofläche","z":[["bis 100 m²",108],["bis 200 m²",142],["bis 300 m²",184],["bis 500 m²",243],["ab 500 m²",null]],"x":{"einheit":"je Einsatz","leer":"nach Besichtigung","brutto":[129,169,219,289,null],"incl":["Jeder Einsatz digital dokumentiert"],"note":"Bei regelmäßiger Reinigung mit festem Monatspreis.","lang":"Büroreinigung"}},"praxis":{"n":"Praxis","url":"praxisreinigung-marzahn-hellersdorf/","ort":1,"r":0,"frage":"Praxisfläche","z":[["bis 100 m²",108],["bis 200 m²",142],["bis 300 m²",184],["bis 500 m²",243],["ab 500 m²",null]],"x":{"einheit":"je Einsatz","leer":"nach Besichtigung","brutto":[129,169,219,289,null],"incl":["Jeder Einsatz digital dokumentiert"],"note":"Bei regelmäßiger Reinigung mit festem Monatspreis.","lang":"Praxisreinigung"}},"kanzlei":{"n":"Kanzlei","url":"kanzleireinigung-marzahn-hellersdorf/","ort":1,"r":0,"frage":"Kanzleifläche","z":[["bis 100 m²",108],["bis 200 m²",142],["bis 300 m²",184],["bis 500 m²",243],["ab 500 m²",null]],"x":{"einheit":"je Einsatz","leer":"nach Besichtigung","brutto":[129,169,219,289,null],"incl":["Jeder Einsatz digital dokumentiert"],"note":"Bei regelmäßiger Reinigung mit festem Monatspreis.","lang":"Kanzleireinigung"}},"treppe":{"n":"Treppenhaus","url":"hausverwaltungen-marzahn-hellersdorf/","ort":1,"r":0,"frage":"Größe des Hauses","z":[["bis 3 Etagen",80],["4 bis 6 Etagen","101 bis 151"],["mit Aufzug oder Keller",160],["mehrere Häuser",null]],"x":{"lang":"Treppenhausreinigung","ziel":"Reinigung für Hausverwaltungen","einheit":"je Einsatz","leer":"nach Besichtigung","ab":[0,2],"brutto":["95","120 bis 180","190",null],"incl":["Jeder Einsatz digital dokumentiert"],"note":"Im festen Turnus."}},"glas":{"n":"Glasfassade","url":"glasreinigung-berlin/","ort":0,"r":1,"frage":"Höhe der Glasfläche","z":[["Erdgeschoss",3.5],["bis 2 Etagen",4],["ab 3 Etagen",4.5],["über 500 m² Glas",null]],"x":{"lang":"Glas- und Fassadenreinigung","einheit":"je m² Glasfläche","leer":"nach Besichtigung","incl":["Außen mit Rahmen, bis ca. 15 m Höhe"],"note":"Mindestens 115,13 EUR netto je Einsatz."}},"bauend":{"n":"Bauendreinigung","url":"bauendreinigung-berlin/","ort":0,"r":1,"frage":"Fläche","z":[["bis 50 m²",302.52,453.78],["bis 80 m²",478.99,722.69],["bis 100 m²",596.64,899.16],["bis 150 m²",899.16,1352.94],["bis 200 m²",1201.68,1798.32],["bis 400 m²",2403.36,3596.64],["über 400 m²",null,null]],"x":{"brutto":[360,570,710,1070,1430,2860,null],"leer":"nach Aufmaß","stufe":"Baufeinreinigung","alt":"Mit Baugrobreinigung","incl":["Feinreinigung nach Neubau oder Umbau"]}},"gebaeude":{"n":"Gebäudereinigung","url":"gebaeudereinigung-marzahn-hellersdorf/","ort":1,"r":0,"frage":"Fläche","z":[["bis 100 m²",108],["bis 200 m²",142],["bis 300 m²",184],["bis 500 m²",243],["ab 500 m²",null]],"x":{"einheit":"je Einsatz","leer":"nach Besichtigung","brutto":[129,169,219,289,null],"incl":["Jeder Einsatz digital dokumentiert"],"note":"Bei regelmäßiger Reinigung mit festem Monatspreis."}},"gsonder":{"n":"Sonderreinigung","url":"gewerbe-sonderreinigung-berlin/","ort":0,"r":1,"frage":"Fläche","z":[["bis 100 m²",453.78,680.67],["bis 200 m²",747.9,1121.85],["bis 350 m²",1201.68,1802.52],["bis 500 m²",1747.9,2621.85],["bis 750 m²",2504.2,3756.3],["über 750 m²",null,null]],"x":{"lang":"Gewerbe-Sonderreinigung","brutto":[540,890,1430,2080,2980,null],"leer":"nach Besichtigung","stufe":"Intensiv","alt":"Extrem verschmutzt","incl":["Starke, festgesetzte Verschmutzung"]}},"aufloesung":{"n":"Praxisauflösung","url":"praxisaufloesung-berlin/","ort":0,"r":1,"frage":"Fläche","z":[["bis 100 m²",403.36,524.37],["bis 200 m²",655.46,852.1],["bis 350 m²",1008.4,1310.92],["bis 500 m²",1428.57,1857.14],["bis 750 m²",2016.81,2621.85],["über 750 m²",null,null]],"x":{"brutto":[480,780,1200,1700,2400,null],"leer":"nach Besichtigung","stufe":"normal verschmutzt","alt":"Stark verschmutzt","incl":["Endreinigung der leeren Praxis"]}},"graeum":{"n":"Entrümpelung","url":"gewerbe-entruempelung-berlin/","ort":0,"r":1,"frage":"Was muss weg?","z":[["bis 3 m³",238],["Lager 10 m³",581],["Büro 80 m²",1411],["Büro 120 m²",2003],["Büro 200 m²",3187],["ab 300 m²",null]],"x":{"lang":"Gewerbe-Entrümpelung","leer":"nach Besichtigung","incl":["Abbau, Tragen und Entsorgung inklusive"],"note":"Bei normaler Einrichtung. Festpreis nach Fotos."}},"grohr":{"n":"Rohrreinigung","url":"gewerbe-rohrreinigung-berlin/","ort":0,"r":1,"frage":"Welcher Ablauf?","z":[["Waschbecken",116],["Spüle",116],["Dusche",125],["WC",142]],"x":{"lang":"Gewerbe-Rohrreinigung","schnell":1,"incl":["Anfahrt in Berlin und bis zu 60 Minuten Arbeit"],"note":"Werktags tagsüber. Abends, nachts und am Wochenende mit festem Zuschlag, Einsätze nach Verfügbarkeit."}},"gparkett":{"n":"Parkett","url":"parkettreinigung-berlin/","ort":0,"r":1,"frage":"Parkettfläche","z":[["bis 40 m²",499,251],["60 m²",625,335],["80 m²",751,419],["100 m²",877,503],["120 m²",1003,587],["über 120 m²",null,null]],"x":{"note":"Ab 20 m². Zwischengrößen im genauen Rechner.","lang":"Parkettpflege","leer":"nach Aufmaß","stufe":"geölt, mit Nachölen","alt":"Lackiert, ohne Öl","incl":["Maschinelle Reinigung und Nachölen, ohne Schleifen"]}},"gschnee":{"n":"Winterdienst","url":"winterdienst-berlin/","ort":0,"r":1,"frage":"Gehweg vor dem Grundstück","z":[["bis 15 m",293],["bis 25 m",375],["bis 40 m",499],["bis 60 m",669],["bis 100 m",1090],["über 100 m",null]],"x":{"einheit":"je Saison","leer":"nach Besichtigung","saison":1}}},ORT="in Marzahn-Hellersdorf",B='https://nautilus-facility.de/';
   var $=function(i){return document.getElementById(i)};
@@ -926,11 +1108,52 @@ setTimeout(()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classLi
     d.z.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.className='bk-room';b.textContent=r[0];
       b.addEventListener('click',function(){st.i[st.key[st.art]]=i;zeigen()});w.appendChild(b)});
   }
-  var GENAU={auszug:'Auszugsreinigung',grund:'Grundreinigung',haushalt:'Haushaltsreinigung',fenster:'Fensterreinigung',sonder:'Sonderreinigung'},G=$('or-genau'),gz='';
+  var GENAU={auszug:'Auszugsreinigung',grund:'Grundreinigung',haushalt:'Haushaltsreinigung',sonder:'Sonderreinigung'},G=$('or-genau'),gz='',E={"fenster":["fensterreinigung-berlin","Fensterreinigung"],"raeum":["entruempelung-berlin","Entrümpelung"],"rohr":["rohrreinigung-berlin","Rohrreinigung"],"winter":["wintergartenreinigung-berlin","Wintergartenreinigung"],"glasdach":["glasdachreinigung-berlin","Glasdachreinigung"],"pv":["solarreinigung-berlin","Photovoltaik-Reinigung"],"parkett":["parkettreinigung-berlin","Parkettreinigung"],"ozon":["ozonbehandlung-berlin","Ozonbehandlung"],"nikotin":["nikotinreinigung-berlin","Nikotinreinigung"],"schnee":["winterdienst-berlin","Winterdienst"],"glas":["glasreinigung-berlin","Glasfassade / Schaufenster"],"bauend":["bauendreinigung-berlin","Bauendreinigung"],"gsonder":["gewerbe-sonderreinigung-berlin","Gewerbe-Sonderreinigung"],"aufloesung":["praxisaufloesung-berlin","Praxisauflösung"],"graeum":["gewerbe-entruempelung-berlin","Entrümpelung"],"grohr":["gewerbe-rohrreinigung-berlin","Rohrreinigung"],"gparkett":["parkettreinigung-berlin","Parkettreinigung"],"gschnee":["winterdienst-berlin","Winterdienst"]},V=$('or-voll'),RF={};
   function genau(){
-    if(!G)return;var k=st.key[st.art],n=st.art==='privat'?GENAU[k]:'';G.hidden=!n;$('or-schnell').hidden=!!n;
+    if(!G)return;var k=st.key[st.art],n=st.art==='privat'?GENAU[k]:'';G.hidden=!n;$('or-schnell').hidden=!!n;voll(n?'':k);
     if(n&&n!==gz){gz=n;document.querySelectorAll('#mc-leistung .bk-svc-name').forEach(function(e){if(e.textContent===n)e.parentNode.click()})}
   }
+  var RH=[[1, 100], [2, 80], [3, 65], [5, null]],RK=["buero", "praxis", "kanzlei", "gebaeude"],rh=0;
+  Array.prototype.forEach.call($('bk-rhythmus').children,function(b,n){b.addEventListener('click',function(){rh=n;zeigen()})});
+  function rhythmus(k,i,p,x,t){
+    var an=RK.indexOf(k)>-1&&p!==null,je=$('or-je'),q=RH[rh][1],w=RH[rh][0]+'x pro Woche',v=$('bk-price-val');
+    $('or-rhythmus').hidden=!an;je.hidden=!an||q===null;$('bk-price-lbl').textContent=an&&q!==null?'Ihr Richtpreis im Monat':'Ihr Richtpreis';
+    if(!an)return t;
+    Array.prototype.forEach.call($('bk-rhythmus').children,function(b,n){b.classList.toggle('sel',n===rh);b.setAttribute('aria-pressed',String(n===rh))});
+    var kopf=t.split('\nRichtpreis: ')[0]+'\nRhythmus: '+w,ok=(x.incl||[]).map(function(a){return zeile(a)}).join('');
+    if(q===null){
+      v.textContent='Festpreis nach Besichtigung';v.classList.add('wort');$('bk-price-unit').textContent='schriftlich vor Auftragsbeginn';
+      $('bk-incl').innerHTML=ok+zeile('Bei täglicher Reinigung richtet sich der Preis nach dem Umfang je Termin. Den legen wir bei der Besichtigung fest.',' total');
+      return kopf+'\nRichtpreis: Festpreis nach Besichtigung\nBitte senden Sie mir ein Angebot.';
+    }
+    var pr=k==='praxis',ein=p*q/100,mo=Math.round(p*q*RH[rh][0]*52/1200),br=Math.round(mo*119)/100,te=(Math.round(RH[rh][0]*520/12)/10+'').replace('.',','),
+      je1=(pr?Math.round(ein*1.19):Math.round(ein))+'\u00a0EUR '+(pr?'brutto':'netto'),haupt=eur(pr?br:mo),einh=pr?'EUR inkl. MwSt. im Monat':'EUR netto im Monat',zwei=pr?eur(mo)+'\u00a0EUR netto':eur(br)+'\u00a0EUR inkl. MwSt.';
+    je1=(ein===Math.round(ein)&&!pr?'':'rund ')+je1;
+    je.innerHTML='<div><span>Je Reinigung</span><span>'+je1+'</span></div><div><span>Termine im Monat</span><span>im Schnitt '+te+'</span></div>';
+    v.textContent=haupt;v.classList.remove('wort');$('bk-price-unit').textContent=einh;
+    $('bk-incl').innerHTML=zeile('entspricht '+zwei,' ')+ok+zeile('Fester Monatspreis, verbindlich nach der Besichtigung.',' total');
+    return kopf+'\nRichtpreis: '+haupt+' '+einh+' ('+je1+' je Reinigung)\nBitte senden Sie mir ein Angebot.';
+  }
+  function voll(k){
+    var e=E[k],f=e&&RF[k],aus;
+    if(e&&!f){
+      f=RF[k]=document.createElement('iframe');f.title='Preisrechner '+(D[k].x.lang||D[k].n);f.setAttribute('scrolling','no');f.setAttribute('data-k',k);
+      f.src='/rechner-einbau/'+e[0]+'.html'+(st.art==='gewerbe'?'#gewerbe':'');V.appendChild(f);
+      setTimeout(function(){if(!f.getAttribute('data-fertig')){f.setAttribute('data-aus','1');zeigen()}},8000);
+    }
+    aus=f&&f.getAttribute('data-aus');V.hidden=!e||!!aus;if(e&&!aus)$('or-schnell').hidden=true;
+    V.classList.toggle('laedt',!!f&&!f.getAttribute('data-fertig'));
+    V.querySelectorAll('iframe').forEach(function(x){x.hidden=x!==f});
+    $('or-saison').hidden=!(e&&D[k].x.saison);
+  }
+  window.nfcRechnerFertig=function(f){f.removeAttribute('data-aus');if(RF[st.key[st.art]]===f)zeigen()};
+  window.nfcOrt=function(t){return ORT==='in Berlin'||t.indexOf(ORT)>-1?t:t.indexOf('in Berlin anfragen')>-1?t.replace('in Berlin anfragen',ORT+' anfragen'):t+'\nOrt: '+ORT.slice(3)};
+  window.nfcAnfrage=function(f,t){
+    var e=E[f.getAttribute('data-k')],m=$('cf-msg'),a=$('cf-art'),z=$('anfrage');
+    if(m)m.value=window.nfcOrt(t);
+    if(a)for(var i=0;i<a.options.length;i++)if(a.options[i].text===e[1])a.selectedIndex=i;
+    if(z)z.scrollIntoView({behavior:'smooth',block:'start'});
+  };
   function zeigen(){
     genau();
     var g=st.art==='gewerbe',k=st.key[st.art],d=D[k],i=st.i[k]||0,r=d.z[i],p=r[1],x=d.x,leer=p===null;
@@ -956,6 +1179,7 @@ setTimeout(()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classLi
     var t='Hallo Nautilus Facility Cleaning, ich interessiere mich für '+(x.lang||d.n)+(g?' (Gewerbe)':'')+' '+ORT+'.\n'+d.frage.replace('?','')+': '+r[0];
     if(x.stufe&&!leer)t+='\nStufe: '+x.stufe;
     t+='\nRichtpreis: '+(leer?preis:preis+' '+st1+einh)+(x.saison?'\nBitte merken Sie mich für die nächste Saison vor.':'\nBitte senden Sie mir ein Angebot.');
+    t=rhythmus(k,i,p,x,t);
     $('bk-wa-btn').href='https://wa.me/4917622844636?text='+encodeURIComponent(t);
   }
   W.querySelectorAll('.or-tab').forEach(function(b){b.addEventListener('click',function(){st.art=b.dataset.art;groessen();zeigen()})});

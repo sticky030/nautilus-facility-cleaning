@@ -1,0 +1,970 @@
+<!doctype html><html lang="de" class="js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Preisrechner</title><base target="_parent"><script>try{window.dataLayer=parent.dataLayer=parent.dataLayer||[]}catch(e){window.dataLayer=[]}</script><style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#06101f;--ink2:#0a1628;--ink3:#0f1e34;
+  --c:#06b6d4;--cs:rgba(6,182,212,.15);
+  --white:#f0f9ff;--tx:#cbd5e1;--mt:#94a3b8;
+  --bd:rgba(255,255,255,.07);
+  --green:#10b981;--yellow:#f59e0b;--red:#ef4444;
+  --sh:0 40px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04);--r:14px
+}
+body{background:var(--ink);color:var(--white);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;backdrop-filter:blur(24px);border-bottom:1px solid transparent;padding:0 48px;transition:all .3s}
+nav.stuck{background:rgba(4,12,24,.97);border-bottom-color:var(--bd)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:110px}
+.nav-logo{display:flex;align-items:center;gap:11px}
+.nav-logo img{height:100px;width:auto;display:block}
+.nav-logo-text{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:var(--tx);font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{padding:9px 20px!important;background:var(--c)!important;color:#000!important;border-radius:8px!important;font-weight:700!important}
+.nav-cta:hover{background:#22d3ee!important}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;background:none;border:0;cursor:pointer;padding:10px;z-index:60}.nav-toggle span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:.25s}.nav-toggle.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}.nav-toggle.active span:nth-child(2){opacity:0}.nav-toggle.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}@media(max-width:768px){nav{padding:0 18px}.nav-inner{height:84px}.nav-logo-text{font-size:16px;white-space:nowrap}.nav-toggle{display:flex}.nav-links{position:fixed;top:0;right:0;height:100dvh;width:min(82vw,330px);background:rgba(4,12,24,.98);border-left:1px solid var(--bd);flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:96px 26px 32px;transform:translateX(100%);transition:transform .3s ease;z-index:55;overflow-y:auto}.nav-links.open{transform:translateX(0)}.nav-links li{width:100%}.nav-links a{display:block;width:100%;padding:13px 0;font-size:16px}.nav-cta{width:100%;justify-content:center;margin-top:10px;padding:13px 20px!important}}
+/* BUTTONS */
+.btn-primary{padding:13px 26px;background:var(--c);color:#000;font-weight:700;font-size:14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-primary:hover{background:#22d3ee;transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.3)}
+.btn-ghost{padding:13px 26px;background:transparent;color:var(--white);font-weight:600;font-size:14px;border:1px solid var(--bd);border-radius:10px;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+/* HERO */
+.hero{padding:130px 48px 70px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:48px;padding:100px 24px 50px}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);border-radius:100px;font-size:11px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:1px;margin-bottom:26px}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--c);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:900;line-height:1.07;letter-spacing:-2.5px;margin-bottom:20px}
+.hero h1 .accent{color:var(--c)}
+.hero-sub{font-size:16px;color:var(--tx);line-height:1.75;margin-bottom:36px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+/* HERO MINI DASHBOARD */
+.hero-right{position:relative}
+.dash-float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.dash-glow{position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(6,182,212,.22),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none}
+.dashboard-mockup{position:relative;z-index:1;background:var(--ink2);border-radius:13px;border:1px solid rgba(255,255,255,.18);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 32px 80px rgba(0,0,0,.85),0 0 55px rgba(6,182,212,.22),0 0 110px rgba(6,182,212,.1)}
+.dash-bar{background:#0a1525;padding:9px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd)}
+.dash-dots{display:flex;gap:5px}
+.dash-dots span{width:9px;height:9px;border-radius:50%}
+.dash-dots span:nth-child(1){background:#ef4444}
+.dash-dots span:nth-child(2){background:#f59e0b}
+.dash-dots span:nth-child(3){background:#10b981}
+.dash-url{flex:1;background:rgba(255,255,255,.05);border-radius:5px;padding:3px 10px;font-size:10px;color:var(--mt);font-family:monospace}
+.dash-inner{display:flex;height:330px}
+.dash-sidebar{width:46px;background:#070e1c;border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:14px}
+.dash-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.dash-icon.active{background:rgba(6,182,212,.15)}
+.dash-icon:not(.active){opacity:.4}
+.dash-main{flex:1;padding:13px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.dash-heading{font-size:11px;font-weight:700}
+.dash-live{font-size:10px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:4px}
+.dash-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse-dot 2s infinite}
+.proto-row{background:var(--ink3);border:1px solid var(--bd);border-radius:8px;padding:9px 10px;display:flex;align-items:flex-start;gap:9px}
+.proto-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.proto-dot.ok{background:var(--green)}
+.proto-dot.warn{background:var(--yellow);animation:pulse-dot 2s infinite}
+.proto-name{font-size:10px;font-weight:600;flex:1}
+.proto-meta{font-size:9px;color:var(--mt);margin-top:1px}
+.proto-time{font-size:9px;color:var(--c);font-weight:600;flex-shrink:0}
+.damage-row{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.22);border-radius:8px;padding:9px 10px;display:flex;align-items:center;gap:9px}
+.damage-label{font-size:9px;font-weight:700;color:var(--yellow)}
+.damage-desc{font-size:8px;color:var(--mt);margin-top:1px}
+.damage-photo{width:32px;height:32px;border-radius:6px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-left:auto}
+.dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.dash-stat{background:var(--ink3);border:1px solid var(--bd);border-radius:7px;padding:7px;text-align:center}
+.dash-stat-val{font-size:16px;font-weight:900}
+.dash-stat-lbl{font-size:7px;color:var(--mt);text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+/* TRUST BAR */
+/* SEO INTRO */
+.section-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--c);margin-bottom:12px}
+.seo-section{padding:80px 48px;text-align:center}
+.seo-section h2{font-size:clamp(28px,3.5vw,42px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px}
+.seo-section p{font-size:16px;color:var(--tx);line-height:1.75;max-width:560px;margin:0 auto}
+/* STATS */
+.stats-section{padding:80px 48px;text-align:center}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:900px;margin:48px auto 0;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-item{padding:40px 28px;background:var(--ink2)}
+.stat-item:not(:last-child){border-right:1px solid var(--bd)}
+@media(max-width:700px){.stat-item:nth-child(2){border-right:none}.stat-item:nth-child(1),.stat-item:nth-child(2){border-bottom:1px solid var(--bd)}}
+.stat-big{font-size:clamp(36px,5vw,54px);font-weight:900;letter-spacing:-2px;display:block;line-height:1}
+.stat-big .a{color:var(--c)}
+.stat-lbl{font-size:13px;color:var(--mt);margin-top:8px}
+.stat-desc{font-size:11px;color:var(--tx);margin-top:4px}
+/* PAIN SOLUTION */
+.problem-section{padding:80px 48px;background:var(--ink2)}
+.pv-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media(max-width:700px){.pv-inner{grid-template-columns:1fr;gap:40px}}
+.pv-list{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.pv-list li{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:10px;font-size:14px;color:var(--tx)}
+.pv-list li.bad{background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.14)}
+.pv-list li.good{background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.14)}
+.pv-icon{font-size:13px;flex-shrink:0;margin-top:2px;font-weight:700}
+.icon-bad{color:var(--red)}
+.icon-good{color:var(--green)}
+/* BIG DASHBOARD */
+.dashboard-section{padding:100px 48px;background:#030810;position:relative;overflow:hidden}
+.dashboard-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 1000px 500px at 50% 40%,rgba(6,182,212,.06),transparent 70%);pointer-events:none}
+.dashboard-section-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.db-large{background:var(--ink2);border-radius:16px;border:1px solid var(--bd);overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04);margin-top:52px}
+.db-large-bar{background:#0a1525;padding:12px 18px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--bd)}
+.db-large-inner{display:grid;grid-template-columns:220px 1fr;min-height:460px}
+@media(max-width:800px){.db-large-inner{grid-template-columns:1fr}}
+.db-nav{background:#070e1c;border-right:1px solid var(--bd);padding:20px 0}
+@media(max-width:800px){.db-nav{display:none}}
+.db-nav-brand{padding:0 18px 18px;border-bottom:1px solid var(--bd);margin-bottom:10px}
+.db-nav-brand-name{font-size:13px;font-weight:700}
+.db-nav-brand-user{font-size:11px;color:var(--c);margin-top:3px}
+.db-nav-brand-role{font-size:10px;color:var(--mt);margin-top:1px}
+.db-nav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:13px;font-weight:500;color:var(--mt);cursor:pointer;transition:all .15s;border-left:2px solid transparent}
+.db-nav-item.active{color:var(--white);background:rgba(6,182,212,.08);border-left-color:var(--c)}
+.db-nav-item:hover:not(.active){background:rgba(255,255,255,.03);color:var(--white)}
+.db-nav-sep{height:1px;background:var(--bd);margin:8px 0}
+.db-badge{margin-left:auto;background:rgba(245,158,11,.2);color:var(--yellow);border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700}
+.db-content{padding:22px;display:flex;flex-direction:column;gap:14px}
+.db-content-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.db-content-title{font-size:14px;font-weight:700}
+.db-content-meta{font-size:11px;color:var(--mt)}
+.db-obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+@media(max-width:600px){.db-obj-grid{grid-template-columns:1fr}}
+.db-obj-card{background:var(--ink3);border:1px solid var(--bd);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s;text-align:center}
+.db-obj-card:hover{border-color:rgba(6,182,212,.3)}
+.db-obj-card.dmg{border-color:rgba(245,158,11,.25)}
+.db-obj-name{font-size:12px;font-weight:700;margin-bottom:2px}
+.db-obj-addr{font-size:10px;color:var(--mt);margin-bottom:9px}
+.db-obj-status{display:flex;align-items:center;gap:6px;justify-content:center}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-g{background:var(--green)}
+.dot-y{background:var(--yellow);animation:pulse-dot 2s infinite}
+.db-obj-status-txt{font-size:10px;color:var(--tx)}
+.db-obj-proto{font-size:10px;color:var(--mt);margin-top:5px}
+.db-table{background:var(--ink3);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.db-table-hdr{display:grid;grid-template-columns:1.8fr 1.2fr 1.3fr 1fr;padding:10px 15px;border-bottom:1px solid var(--bd);font-size:10px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.5px}
+.db-table-row{display:grid;grid-template-columns:1.8fr 1.2fr 1.3fr 1fr;padding:10px 15px;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px;color:var(--tx);align-items:center;transition:background .15s}
+.db-table-row:last-child{border-bottom:none}
+.db-table-row:hover{background:rgba(255,255,255,.02)}
+.proto-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;background:rgba(16,185,129,.12);color:var(--green)}
+.proto-badge.plan{background:rgba(6,182,212,.1);color:var(--c)}
+.proto-badge.warn{background:rgba(245,158,11,.12);color:var(--yellow)}
+/* DASHBOARD FEATURES */
+.db-features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+@media(max-width:700px){.db-features{grid-template-columns:1fr}}
+.db-feat{padding:18px;background:var(--ink2);border:1px solid var(--bd);border-radius:11px;text-align:left}
+.db-feat-icon{width:40px;height:40px;border-radius:10px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.15);display:flex;align-items:center;justify-content:center;margin-bottom:12px;flex-shrink:0}
+.db-feat-title{font-size:13px;font-weight:700;margin-bottom:6px}
+.db-feat-desc{font-size:12px;color:var(--mt);line-height:1.6}
+/* SERVICES */
+.services-section{padding:80px 48px}
+.services-inner{max-width:1100px;margin:0 auto}
+.srv-head{text-align:center}
+.services-inner h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:10px;text-align:center}
+.services-inner .section-sub{font-size:16px;color:var(--tx);text-align:center;margin-bottom:44px}
+.srv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:700px){.srv-grid{grid-template-columns:1fr}}
+.srv-card{background:var(--ink2);border:1px solid var(--bd);border-radius:13px;padding:26px;transition:all .25s}
+.srv-card:hover{border-color:rgba(6,182,212,.35);transform:translateY(-3px)}
+.srv-icon{width:52px;height:52px;border-radius:14px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.18);display:flex;align-items:center;justify-content:center;color:var(--c);margin-bottom:18px;flex-shrink:0}
+.srv-card h3{font-size:14px;font-weight:700;margin-bottom:9px}
+.srv-card p{font-size:13px;color:var(--mt);line-height:1.65}
+/* EINSATZGEBIETE */
+.areas-section{padding:80px 48px;border-top:1px solid var(--bd)}
+.areas-inner{max-width:1100px;margin:0 auto;text-align:center}
+.areas-inner h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px}
+.areas-sub{font-size:14px;color:var(--mt);line-height:1.7;max-width:640px;margin:0 auto 36px}
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+@media(max-width:700px){.areas-grid{grid-template-columns:1fr}.areas-section{padding:60px 24px}}
+.area-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;background:var(--ink2);border:1px solid var(--bd);border-radius:12px;font-size:14px;font-weight:600;color:var(--white);transition:all .2s}
+.area-link span{color:var(--c);font-size:18px;transition:transform .2s}
+.area-link:hover{border-color:rgba(6,182,212,.3);background:var(--ink3);transform:translateY(-2px)}
+.area-link:hover span{transform:translateX(3px)}
+.areas-note{font-size:13px;color:var(--mt);margin-top:28px}
+.areas-note a{color:var(--c);font-weight:600}
+/* STEPS / ABLAUF */
+.steps{background:var(--ink2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:80px 48px}
+.steps-inner{max-width:1100px;margin:0 auto}
+.steps-title{font-size:clamp(22px,3vw,36px);font-weight:800;text-align:center;margin-bottom:56px;letter-spacing:-.5px}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;--line-w:0%;--line-tr:width 0.7s ease}
+.steps-grid::before{content:'';position:absolute;top:26px;left:12%;right:12%;height:2px;background:rgba(6,182,212,.15);border-radius:2px}
+.steps-grid::after{content:'';position:absolute;top:26px;left:12%;height:2px;width:var(--line-w);max-width:76%;background:var(--c);border-radius:2px;box-shadow:0 0 8px var(--c),0 0 18px rgba(6,182,212,.5);transition:var(--line-tr);z-index:1}
+.step{text-align:center;padding:0 16px;position:relative;z-index:2}
+.step-num{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,rgba(6,182,212,.4),rgba(8,145,178,.3));border:2px solid rgba(6,182,212,.3);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--c);margin:0 auto 18px;transition:all 0.5s cubic-bezier(.34,1.56,.64,1)}
+.step-title{font-size:14px;font-weight:700;margin-bottom:7px;transition:color 0.4s}
+.step-desc{font-size:13px;color:var(--mt);line-height:1.65;transition:color 0.4s}
+.step.s-active .step-num{background:linear-gradient(135deg,var(--c),#0891b2);color:#000;box-shadow:0 0 0 5px rgba(6,182,212,.2),0 0 28px rgba(6,182,212,.6);transform:scale(1.12)}
+.step.s-active .step-title{color:var(--c)}
+.step.s-active .step-desc{color:var(--tx)}
+.step.s-done .step-num{background:linear-gradient(135deg,var(--c),#0891b2);color:#000;box-shadow:0 8px 20px rgba(6,182,212,.3)}
+.step.s-done .step-title{color:var(--white)}
+@media(max-width:700px){
+  .steps{padding:60px 24px}
+  .steps-grid{grid-template-columns:1fr;gap:0;padding-left:0}
+  .steps-grid::before{top:26px;left:25px;right:auto;width:2px;height:100%;background:rgba(6,182,212,.15)}
+  .steps-grid::after{top:26px;left:25px;right:auto;width:2px;height:var(--line-w);max-width:none;transition:height 0.7s ease}
+  .step{text-align:left;display:flex;gap:18px;align-items:flex-start;padding:0 0 32px;position:relative}
+  .step-num{margin:0;flex-shrink:0}
+  .step-content{flex:1}
+  .step-title{margin-bottom:4px}
+}
+/* GUARANTEE */
+.guarantee-section{padding:80px 48px;text-align:center}
+.guarantee-box{max-width:780px;margin:0 auto;background:var(--ink2);border-radius:16px;padding:40px;border:1px solid rgba(6,182,212,.2);position:relative;overflow:hidden}
+.guarantee-box::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(6,182,212,.06),transparent 70%)}
+.guarantee-icon{font-size:2.2rem;margin-bottom:16px}
+.guarantee-box h2{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+.guarantee-quote{color:var(--tx);font-size:15px;line-height:1.8;font-style:italic;margin-bottom:10px;position:relative;z-index:1}
+.guarantee-attr{color:var(--mt);font-size:12px;margin-bottom:24px}
+/* TESTIMONIALS */
+.testi-section{padding:80px 48px;background:var(--ink2)}
+.testi-inner{max-width:1100px;margin:0 auto}
+.testi-inner h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;text-align:center;margin-bottom:44px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.testi-grid{grid-template-columns:1fr}}
+.testi-card{background:var(--ink);border:1px solid var(--bd);border-radius:13px;padding:26px;display:flex;flex-direction:column}
+.testi-text{color:var(--tx);font-size:13px;line-height:1.75;margin-bottom:16px;flex:1}
+.testi-stars{color:var(--yellow);font-size:13px;margin-bottom:12px}
+.testi-author{font-size:13px;font-weight:700}
+.testi-role{font-size:11px;color:var(--mt);margin-top:2px}
+.testi-meta{display:flex;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.testi-meta-item{font-size:10px;color:var(--mt);letter-spacing:.01em}
+.testi-meta-item+.testi-meta-item::before{content:"·";margin:0 7px;opacity:.4}
+/* FAQ */
+.faq-section{padding:80px 48px}
+.faq-inner{max-width:780px;margin:0 auto}
+.faq-inner h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;text-align:center;margin-bottom:40px}
+.faq-item{border-bottom:1px solid var(--bd);padding:18px 0}
+.faq-q{font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--white);background:none;border:none;font-family:inherit;width:100%;text-align:left;padding:0}
+.faq-q::after{content:'+';font-size:1.4rem;color:var(--c);flex-shrink:0;transition:transform .25s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1)}
+.faq-a-inner{overflow:hidden;color:var(--tx);font-size:13px;line-height:1.8;padding-top:0;transition:padding-top .4s cubic-bezier(.4,0,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-item.open .faq-a-inner{padding-top:10px}
+/* CTA */
+.cta-section{padding:100px 48px;text-align:center;background:linear-gradient(135deg,#060d1e 0%,#0a1f3a 50%,#060d1e 100%);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,.1),transparent 70%);transform:translate(-50%,-50%);pointer-events:none}
+.cta-inner{position:relative;z-index:1}
+.cta-inner h2{font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-2px;margin-bottom:16px}
+.cta-inner p{font-size:16px;color:var(--tx);max-width:500px;margin:0 auto 30px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-checks{display:flex;gap:24px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.cta-check{font-size:13px;color:var(--mt);display:flex;align-items:center;gap:7px}
+.cta-check-icon{color:var(--green);font-weight:700}
+/* FOOTER */
+footer{background:#030810;border-top:1px solid var(--bd);padding:40px 48px}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+.footer-col h4{font-size:13px;font-weight:700;margin-bottom:13px}
+.footer-col p,.footer-col a{font-size:12px;color:var(--mt);display:block;margin-bottom:6px;transition:color .2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{max-width:1100px;margin:0 auto;border-top:1px solid var(--bd);padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:12px;color:var(--mt)}
+/* FAQ INSURANCE CALLOUT */
+.faq-ins-callout{margin-top:28px;padding:18px 20px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.22);border-radius:12px;display:flex;align-items:flex-start;gap:14px}
+.faq-ins-icon{flex-shrink:0;line-height:0;display:flex;align-items:center;align-self:flex-start;height:21px}
+.faq-ins-title{font-size:13px;font-weight:700;color:var(--green);margin-bottom:5px}
+.faq-ins-text{font-size:12px;color:var(--mt);line-height:1.7}
+.faq-ins-tags{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.faq-ins-tag{font-size:11px;color:var(--tx);display:flex;align-items:center;gap:5px}
+.faq-ins-tag::before{content:'✓';color:var(--green);font-weight:700;font-size:12px}
+/* TESTIMONIAL LOGOS */
+.testi-logo{margin-bottom:14px}
+.testi-logo svg{display:block}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+/* CONTACT SECTION */
+.contact-section{background:var(--ink2);padding:96px 24px;border-top:1px solid var(--bd)}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact-left .section-tag{margin-bottom:18px}
+.contact-left h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;margin-bottom:20px;color:#f1f5f9}
+.contact-left p{color:var(--mt);line-height:1.7;margin-bottom:32px;font-size:.97rem}
+.contact-trust{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.contact-trust-item{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--tx)}
+.contact-trust-icon{width:32px;height:32px;border-radius:8px;background:rgba(6,182,212,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c)}
+.contact-wa{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:10px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);color:#25d366;font-size:.88rem;font-weight:600;text-decoration:none;transition:background .2s}
+.contact-wa:hover{background:rgba(37,211,102,.18)}
+.contact-form-box{background:rgba(255,255,255,.04);border:1px solid rgba(6,182,212,.22);border-radius:20px;padding:40px 36px;backdrop-filter:blur(12px);box-shadow:0 0 48px rgba(6,182,212,.06),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.contact-form-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);pointer-events:none}
+.form-label-row{display:inline-flex;align-items:center;gap:6px}
+.form-label-row svg{color:var(--mt);flex-shrink:0}
+.contact-form-box h3{font-size:1.1rem;font-weight:700;color:#f1f5f9;margin-bottom:6px}
+.contact-form-box .form-sub{font-size:.83rem;color:var(--mt);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.form-group{min-width:0}
+.form-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.form-group label{font-size:.8rem;font-weight:600;color:var(--mt);text-transform:uppercase;letter-spacing:.04em}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;color:#f1f5f9;font-family:inherit;font-size:.9rem;outline:none;transition:border-color .2s,background .2s;appearance:none;-webkit-appearance:none}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.form-group select option{background:#0f1e34;color:#f1f5f9}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--c);background:rgba(6,182,212,.06)}
+.form-group textarea{resize:vertical;min-height:90px;line-height:1.5}
+.form-gdpr{display:flex;align-items:flex-start;gap:10px;margin:18px 0;cursor:pointer}
+.form-gdpr input[type=checkbox]{width:18px;height:18px;accent-color:var(--c);flex-shrink:0;margin-top:2px;cursor:pointer}
+.form-gdpr span{font-size:.78rem;color:var(--mt);line-height:1.5}
+.form-gdpr a{color:var(--c);text-decoration:none}
+.form-submit{width:100%;padding:15px 20px;background:linear-gradient(135deg,var(--c),#0891b2);color:#000;border:none;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;transition:opacity .2s,transform .1s,box-shadow .2s;letter-spacing:.02em;box-shadow:0 4px 16px rgba(6,182,212,.3)}
+.form-submit:hover{opacity:.9;box-shadow:0 8px 24px rgba(6,182,212,.3)}
+.form-submit:active{transform:scale(.98)}
+.form-submit:disabled{opacity:.5;cursor:not-allowed}
+.form-feedback{display:none;border-radius:10px;padding:14px 18px;font-size:.88rem;margin-top:16px;font-weight:500}
+.form-success{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.form-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5}
+@media(max-width:900px){
+  .contact-inner{grid-template-columns:1fr;gap:40px}
+  .contact-form-box{padding:28px 22px}
+}
+@media(max-width:560px){
+  .form-row{grid-template-columns:1fr}
+}
+
+:root{--cb:#22d3ee;--gr:#10b981;--ink4:#0e2038;--am:#f59e0b;--rd:#f43f5e}.stat-big{white-space:nowrap}.stat-big .unit{font-size:.42em;font-weight:800;letter-spacing:0;margin-left:5px}.bk-btn.bk-btn-alt{background:transparent;color:var(--white);border:1px solid rgba(6,182,212,.4);margin-top:9px}.bk-btn.bk-btn-alt:hover{background:rgba(6,182,212,.1);border-color:var(--c);box-shadow:0 8px 24px rgba(6,182,212,.3);transform:translateY(-1px)}.stagger>*{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.stagger.visible>*{opacity:1;transform:none}.stagger.visible>*:nth-child(1){transition-delay:.04s}.stagger.visible>*:nth-child(2){transition-delay:.11s}.stagger.visible>*:nth-child(3){transition-delay:.18s}.stagger.visible>*:nth-child(4){transition-delay:.25s}.stagger.visible>*:nth-child(5){transition-delay:.32s}.stagger.visible>*:nth-child(6){transition-delay:.39s}@media(prefers-reduced-motion:reduce){.reveal,.stagger>*{transition:none;opacity:1;transform:none}}
+.btn-main{padding:14px 28px;background:var(--c);color:#000;font-weight:700;font-size:14px;border:none;border-radius:10px;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-main:hover{background:var(--cb);transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.3)}
+.hero-proof{margin-top:36px;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mt)}
+.proof-icos{display:flex}
+.proof-icos span{width:28px;height:28px;border-radius:50%;background:var(--ink4);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;margin-left:-7px}
+.proof-icos span:first-child{margin-left:0}
+.proof-dot{width:3px;height:3px;border-radius:50%;background:var(--mt)}
+/* BOOKING CARD */
+.booking-card{background:var(--ink2);border-radius:var(--r);border:1px solid var(--bd);box-shadow:var(--sh);overflow:hidden}
+.bk-header{background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(8,145,178,.08));border-bottom:1px solid var(--bd);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.bk-title{font-size:13px;font-weight:800;color:var(--white);display:flex;align-items:center;gap:8px}
+.bk-sub{font-size:11px;color:var(--tx)}
+.bk-body{padding:16px 20px;display:flex;flex-direction:column;gap:13px}
+.bk-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mt);margin-bottom:6px}
+.bk-services{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+.bk-svc{border-radius:9px;padding:10px 12px;cursor:pointer;border:1px solid var(--bd);transition:all .2s;background:var(--ink3);user-select:none}
+.bk-svc.sel{border-color:var(--c);background:var(--cs)}
+.bk-svc-name{font-size:11px;font-weight:700;color:var(--white)}
+.bk-svc.sel .bk-svc-name{color:var(--c)}
+.bk-svc-hint{font-size:9px;color:var(--mt);margin-top:2px}
+.bk-rooms{display:flex;gap:5px;flex-wrap:wrap}
+.bk-room{padding:6px 12px;border-radius:100px;border:1px solid var(--bd);font-size:11px;font-weight:600;color:var(--tx);cursor:pointer;background:var(--ink3);transition:all .2s;user-select:none}
+.bk-room.sel{border-color:var(--c);color:var(--c);background:var(--cs)}
+.bk-extras{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.bk-extra{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:7px;border:1px solid var(--bd);cursor:pointer;background:var(--ink3);transition:all .2s;user-select:none}
+.bk-extra.sel{border-color:rgba(6,182,212,.4);background:var(--cs)}
+.bk-extra-check{width:13px;height:13px;border-radius:3px;border:1.5px solid var(--mt);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:8px}
+.bk-extra.sel .bk-extra-check{background:var(--c);border-color:var(--c);color:#000;font-weight:900}
+.bk-extra-name{font-size:10px;font-weight:600;color:var(--white)}
+.bk-extra.sel .bk-extra-name{color:var(--c)}
+.bk-extra-price{font-size:9px;color:var(--mt)}
+.bk-fenster{display:flex;flex-direction:column;gap:5px}
+.bk-fenster-opt{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:7px;border:1px solid var(--bd);cursor:pointer;background:var(--ink3);transition:all .2s;user-select:none}
+.bk-fenster-opt.sel{border-color:var(--c);background:var(--cs)}
+.bk-fenster-radio{width:13px;height:13px;border-radius:50%;border:2px solid var(--mt);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;position:relative}
+.bk-fenster-opt.sel .bk-fenster-radio{border-color:var(--c)}
+.bk-fenster-radio::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--c);opacity:0;transition:opacity .15s;position:absolute}
+.bk-fenster-opt.sel .bk-fenster-radio::after{opacity:1}
+.bk-fenster-label{flex:1;font-size:10px;font-weight:600;color:var(--white)}
+.bk-fenster-opt.sel .bk-fenster-label{color:var(--c)}
+.bk-fenster-price{font-size:10px;font-weight:700;color:var(--tx);flex-shrink:0}
+.bk-fenster-opt.sel .bk-fenster-price{color:var(--c)}
+.bk-price-box{background:var(--ink3);border:1px solid rgba(6,182,212,.2);border-radius:10px;padding:12px 15px}
+.bk-price-row{display:flex;align-items:flex-end;justify-content:space-between}
+.bk-price-lbl{font-size:9px;color:var(--mt);margin-bottom:2px}
+.bk-price-val{font-size:26px;font-weight:900;color:var(--white);letter-spacing:-1px;line-height:1}
+.bk-price-unit{font-size:9px;color:var(--mt);margin-top:3px}
+.bk-breakdown{margin-top:7px;padding-top:7px;border-top:1px solid var(--bd);font-size:9px;color:var(--mt);display:flex;flex-direction:column;gap:2px}
+.bk-breakdown-line{display:flex;justify-content:space-between}
+.bk-breakdown-line.total{color:var(--tx);font-weight:700;margin-top:3px;padding-top:3px;border-top:1px solid var(--bd)}
+.bk-kaution{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--gr);font-weight:600}
+.bk-btn{background:#25d366;color:#06101f;border:none;border-radius:9px;padding:12px 16px;font-size:13px;font-weight:800;cursor:pointer;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:7px;row-gap:1px;transition:all .2s;text-decoration:none}
+.bk-btn:hover{background:#22c55e;transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.bk-btn svg{flex-shrink:0}
+.bk-btn-main{line-height:1.1}
+.bk-btn-sub{flex-basis:100%;text-align:center;font-size:9px;font-weight:500;opacity:.85}
+@media(max-width:600px){
+.bk-label{font-size:11px}
+.bk-svc-hint{font-size:12px}
+.bk-extra-name{font-size:12px}
+.bk-extra-price{font-size:12px}
+.bk-room{font-size:12px}
+.bk-price-lbl{font-size:11px}
+.bk-price-unit{font-size:11px}
+.bk-btn-sub{font-size:11px}
+.bk-breakdown{font-size:12px}
+.bk-kaution{font-size:11px}
+}
+
+/* == auditfix formular 25.10.2026 == */
+@media(max-width:900px){.contact-inner{grid-template-columns:minmax(0,1fr)}.contact-left,.contact-right{min-width:0}.contact-trust-item{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:768px){.form-group input,.form-group select,.form-group textarea{font-size:16px}}
+#contactForm input,#contactForm select,#contactForm textarea{scroll-margin-top:110px}
+
+/* == auditfix technik 25.10.2026 == */
+.nav-logo{flex-shrink:0}.nav-logo-text{white-space:nowrap}
+@media(min-width:769px) and (max-width:1280px){.nav-links{gap:14px}.nav-links a{font-size:13px}.nav-logo-text{font-size:18px}.nav-logo img{height:64px;width:auto}.nav-links a.nav-cta{font-size:0!important;gap:0!important;padding:10px!important}.nav-links a.nav-cta svg{width:18px;height:18px}}
+@media(min-width:769px) and (max-width:1000px){nav{padding-left:20px!important;padding-right:20px!important}.nav-logo img{height:52px;width:auto}.nav-logo-text{font-size:16px}.nav-links{gap:10px}.nav-links a{font-size:12.5px}.nav-links li:nth-last-child(2){display:none}}
+@media(max-width:360px){.nav-logo{min-width:0;overflow:hidden}.nav-logo-text{font-size:15px}.nav-logo img{height:34px;width:auto}.nav-inner{padding:0 12px;gap:8px}.nav-toggle{flex:none}.hero,.hero-top,.hero-rest{padding-left:16px;padding-right:16px}.hero h1{font-size:clamp(28px,9vw,40px);overflow-wrap:anywhere;hyphens:auto}.hero-badge{white-space:normal}.hero>*{min-width:0}}
+footer .footer-col a{padding-top:5px;padding-bottom:5px}
+.faq-q{min-height:48px}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:#fff;color:#06101f;padding:10px 16px;border-radius:8px;font-weight:700}.skip-link:focus{left:8px}
+.aip-scroll:focus{outline:2px solid var(--c);outline-offset:2px}
+/* nfc-rechner2510 */
+.bk-lage{display:flex;gap:6px;flex-wrap:wrap}
+.bk-lage-btn{min-height:44px;padding:8px 14px;border-radius:100px;border:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--tx);cursor:pointer;background:var(--ink3);font-family:inherit}
+.bk-lage-btn[aria-pressed="true"]{border-color:var(--c);color:var(--c);background:var(--cs)}
+.bk-lage-btn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.bk-hinweis{font-size:10px;color:var(--mt);line-height:1.45;margin-top:6px}
+.bk-hinweis a{color:var(--c)}
+</style><style>html{overflow-x:clip}@media(max-width:600px){nav,.stats-section,.dashboard-section,.services-section,.areas-section,.testi-section,.faq-section,.problem-section,.seo-section,.cta-section,.contact-section,footer{padding-left:18px!important;padding-right:18px!important}}</style><style>@media(max-width:600px){.dashboard-section-inner{overflow:hidden}.db-large{width:860px;transform:scale(0.35);transform-origin:top left}.db-large-inner{grid-template-columns:220px 1fr}.db-nav{display:block}.db-obj-grid{grid-template-columns:repeat(3,1fr)}.db-table{overflow:hidden}.db-table-hdr,.db-table-row{min-width:0}}</style><style>@media(max-width:600px){.steps-grid::before,.steps-grid::after{display:none}.steps-grid .step-num{position:relative;z-index:2}.steps-grid .step:not(:last-child)::before{content:'';position:absolute;left:25px;top:26px;height:100%;width:2px;background:rgba(6,182,212,.2);z-index:1}}</style><style>@media(max-width:600px){.hero-badge{align-items:center;letter-spacing:.4px;font-size:10px}.badge-dot{flex-shrink:0}}/* == Leistungsseiten-Ausbau 22.08.2026 == */
+.ls-section{padding:10px 24px 50px}
+.ls-wrap{max-width:820px;margin:0 auto;text-align:left}
+.ls-wrap h2{font-size:clamp(22px,2.8vw,32px);font-weight:800;letter-spacing:-0.8px;margin:0 0 14px}
+.ls-wrap h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--white)}
+.ls-wrap p{font-size:15px;color:var(--tx);line-height:1.8;margin:0 0 14px}
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px}
+.ls-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+.ls-table th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);color:var(--mt);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+.ls-table td{padding:10px 12px;border-bottom:1px solid var(--bd);color:var(--tx)}
+.ls-table tr:last-child td{border-bottom:none}
+/* == ai-seo preise 22.08.2026 == */
+.aip-section{padding:60px 24px}
+.aip-wrap{max-width:820px;margin:0 auto}
+.aip-wrap .section-tag{text-align:center}
+.aip-wrap h2{font-size:clamp(23px,3vw,32px);font-weight:800;letter-spacing:-1px;text-align:center;margin:0 0 14px}
+.aip-answer{font-size:15px;line-height:1.8;color:var(--tx,#cbd5e1);margin:0 auto 24px;max-width:700px;text-align:center}
+table.aip-table{width:100%;border-collapse:collapse;border:1px solid var(--bd,rgba(255,255,255,.07));border-radius:16px;overflow:hidden;font-size:13.5px}
+table.aip-table caption{caption-side:top;text-align:left;font-size:12px;color:var(--mt,#94a3b8);padding:0 0 10px}
+table.aip-table th,table.aip-table td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--bd,rgba(255,255,255,.07))}
+table.aip-table thead th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mt,#94a3b8);font-weight:700}
+table.aip-table tbody tr:last-child th,table.aip-table tbody tr:last-child td{border-bottom:none}
+table.aip-table tbody th{font-weight:600;color:var(--tx,#cbd5e1)}
+table.aip-table tbody td{color:var(--w,#f0f9ff);font-weight:700}
+.aip-note{font-size:12.5px;line-height:1.75;color:var(--mt,#94a3b8);margin:16px 0 0}
+.aip-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+@media(max-width:640px){table.aip-table th,table.aip-table td{padding:9px 9px;font-size:12px}
+table.aip-table{min-width:540px}}
+/* == ai-seo meta 22.08.2026 == */
+.ai-meta{max-width:1100px;margin:0 auto;padding:26px 24px 34px;border-top:1px solid var(--bd,rgba(255,255,255,.07))}
+.ai-meta p{margin:0;font-size:12.5px;line-height:1.75;color:var(--mt,#94a3b8)}
+.ai-meta strong{color:var(--tx,#cbd5e1);font-weight:600}
+.ai-meta a{color:inherit;text-decoration:underline}
+/* mobile-compact */
+@media(max-width:600px){
+.seo-section,.services-section,.testi-section,.faq-section,.areas-section,.stats-section,.problem-section,.guarantee-section,.garantie-section,.turnus-section,.technik-section,.price-section,.lt-section,.bezirk-glas-section{padding-top:48px;padding-bottom:48px}
+.cta-section,.dashboard-section,.included-section,.local-section{padding-top:56px;padding-bottom:56px}
+.aip-section,.abo-section{padding-top:40px;padding-bottom:40px}
+.hero{padding-bottom:32px}
+.stats-grid{margin-top:24px}
+}
+@media(max-width:420px){.hero h1{font-size:32px;letter-spacing:-1.8px}}
+@media(max-width:480px){.bk-extras{grid-template-columns:1fr}}
+</style><style>/* vorschau-vnm */.vnm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;max-width:1080px;margin:18px auto 0}.vnm-item h3{font-size:16px;margin:0 0 10px}.ba-slider.vnm{position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:3/2;border-radius:18px;overflow:hidden;border:1px solid var(--bd);touch-action:pan-y;cursor:ew-resize}.vnm .ba-img{position:absolute;inset:0}.vnm .ba-img-el{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.vnm .ba-before{clip-path:inset(0 55% 0 0)}.vnm .ba-tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:99px}.vnm .ba-tag{bottom:auto}.vnm .ba-tag-b{left:auto;right:12px;top:12px;bottom:auto}.vnm input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;margin:0;-webkit-appearance:none;pointer-events:none}.vnm .ba-handle{position:absolute;top:0;bottom:0;left:45%;right:auto;height:auto;width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.35);z-index:2;pointer-events:none;transform:translateX(-50%)}.vnm .ba-handle::after{content:"\25C2\A0\25B8";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:99px;padding:7px 8px;font-size:11px;color:#333;white-space:nowrap}.vnm-item .ba-cap{font-size:12.5px;color:var(--mt);line-height:1.6;margin:10px auto 0}</style><style>/* nfc-einsaetze */.einsatz-section{padding:8px 24px 56px}.einsatz-wrap{max-width:760px;margin:0 auto;text-align:center}.einsatz-wrap h2{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-1px;margin:0 0 8px}.einsatz-sub{font-size:13.5px;color:var(--mt);margin:0 0 18px}.nfc-carousel{position:relative;max-width:430px;margin:0 auto;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--bd);background:#0b1220}.nfc-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease}.nfc-carousel img.on{opacity:1}.nfc-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;z-index:2}.nfc-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);border:0;padding:0;cursor:pointer}.nfc-dot.on{background:#fff}@media(prefers-reduced-motion:reduce){.nfc-carousel img{transition:none}}</style><style>/* ls-klapp */.ls-wrap>.section-tag{display:block;margin:0 0 10px;max-width:none;text-align:center}.ls-wrap>h2,.ls-wrap>h3{text-align:center}.ls-wrap>h3{margin-top:34px}.ls-more{margin:0 0 6px}.ls-more>summary{cursor:pointer;color:var(--c);font-size:14px;font-weight:700;list-style:none;display:inline-block;padding:4px 0 10px}.ls-more>summary::-webkit-details-marker{display:none}.ls-more>summary::after{content:" +"}.ls-more[open]>summary::after{content:" \2212"}.ls-more[open]>summary{margin-bottom:6px}</style><style>.section-tag{display:table;margin-left:auto;margin-right:auto;text-align:center}.section-tag+h2{text-align:center}.section-tag+h2+p{text-align:center}.local-obj-title,.srv-group-label{text-align:center}</style><style>html:not(.js) .reveal{opacity:1;transform:none}
+h1,h2,.steps-title,.ba-sub{text-wrap:balance}
+section h2,.steps-title{line-height:1.15}
+.testi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.testi-logo svg{max-width:100%;height:auto}
+.bk-breakdown-line{gap:12px}
+.bk-breakdown-line>:first-child{min-width:0;overflow-wrap:break-word}
+.bk-breakdown-line>:last-child:not(:first-child){white-space:nowrap;flex-shrink:0;text-align:right}
+.bk-price-val{white-space:nowrap}
+.bk-btn-main{text-align:center}
+table.aip-table caption{padding:2px 10px 10px}
+.services-inner>.reveal:has(+ *)>h2:last-child,.services-inner>.srv-head:has(+ *)>h2:last-child,.services-inner>h2:has(+ .srv-grid){margin-bottom:44px}
+.services-inner>.reveal:has(+ *)>.section-sub:last-child{margin-bottom:44px!important}
+.seo-section>p+p{margin-top:16px}
+.ba-section{padding:24px 24px 60px}
+.ba-wrap{margin-left:auto;margin-right:auto}
+.abo-row{column-gap:12px}
+.problem-section .section-tag+h3{text-align:center}
+.form-row{align-items:end}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.pv-list li{text-align:left}
+.garantie-section .def-lead>strong:only-child,.abo-section .def-lead>strong:only-child,.steps-inner .def-lead>strong:only-child{font-weight:400;color:var(--tx)!important}
+@media(max-width:900px){.testi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.testi-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:701px){.pv-inner{row-gap:0}.pv-inner>.reveal{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}.pv-inner .pv-list{align-self:start}}
+@media(min-width:701px) and (max-width:900px){.db-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){.db-features{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:768px){.nav-toggle{flex:none}.faq-a-inner,.testi-text,.srv-card p,.srv-card ul li,.step-desc,.db-feat-desc{font-size:15px}}
+@media(min-width:361px) and (max-width:768px){.nav-logo img{height:100px;width:auto}}
+@media(min-width:361px) and (max-width:400px){.nav-logo{gap:2px}.nav-logo-text{font-size:16.5px}}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garantie-section,.abo-section,.bz-section,.ba-section{padding-left:18px;padding-right:18px}}
+@media(max-width:640px){table.aip-table caption{max-width:calc(100vw - 50px)}}
+@media(max-width:560px){.form-row{gap:0}}
+@media(max-width:480px){.abo-row th{font-size:10px;letter-spacing:.2px}.bk-btn-main{max-width:calc(100% - 28px)}.bk-header{gap:8px}.bk-header>:last-child{white-space:nowrap;flex-shrink:0}}
+@media(max-width:400px){.bk-incl{text-align:left}}
+@media(max-width:360px){.hero h1{font-size:26px;letter-spacing:-1px;overflow-wrap:break-word;hyphens:manual}.stat-item{padding:28px 10px}.stat-big{font-size:32px}.stat-lbl,.stat-desc{overflow-wrap:anywhere;hyphens:auto}.dash-inner{height:auto;min-height:330px}.bk-svc{padding:9px 8px}.bk-svc-hint{overflow-wrap:break-word;hyphens:auto}.bk-price-row{flex-wrap:wrap;gap:8px 10px}.bk-breakdown-line{gap:8px}}
+
+@media(max-width:900px){.hero{gap:0;grid-template-areas:none;grid-template-rows:none}.hero>*{grid-area:auto}.hero .hero-act{margin-bottom:22px}.hero>.hero-text,.hero>.hero-top.hero-text{display:contents}.hero-text>*{order:2}.hero-text>.hero-badge{order:0;justify-self:start}.hero-text>h1,.hero-text>.hero-sub:not(.hero-mehr){order:0}.hero-text>.hero-sub:not(.hero-mehr){margin-bottom:22px}.hero>.hero-right{order:1;margin-bottom:26px}.hero-text>.hero-mehr{margin-bottom:22px}.hero>.hero-rest{order:3}}
+@media(min-width:901px){.hero-text>.hero-sub:has(+ .hero-mehr){margin-bottom:12px}}
+
+.hero-badge{letter-spacing:.2px;font-size:10.5px}
+
+.ls-section .section-tag+h2+p,.bezirk-glas-section .section-tag+h2+p{text-align:left}
+
+.cky-consent-container .cky-consent-bar{background:#0a1628!important;border-color:rgba(6,182,212,.35)!important}
+.cky-consent-container .cky-notice .cky-title{color:#fff!important;font-size:15px;line-height:1.3;margin-bottom:4px}
+.cky-consent-container .cky-notice-des,.cky-consent-container .cky-notice-des p{color:#cbd5e1!important;font-size:13px;line-height:1.45}
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn{font-size:13.5px;font-weight:700;line-height:1.2;min-height:40px;padding:8px 14px;border-radius:10px;border-width:1px}
+.cky-consent-container .cky-btn-accept,.cky-consent-container .cky-btn-reject,.cky-modal .cky-btn-accept,.cky-modal .cky-btn-reject{background:#06b6d4!important;border-color:#06b6d4!important;color:#04121f!important}
+.cky-consent-container .cky-btn-customize{color:#e2e8f0!important;border-color:rgba(148,163,184,.55)!important}
+.cky-modal .cky-preference-center{background:#0a1628!important}
+.cky-modal .cky-btn-preferences{background:transparent!important;border-color:rgba(148,163,184,.55)!important;color:#e2e8f0!important}
+.cky-modal .cky-footer-shadow{background:linear-gradient(180deg,rgba(10,22,40,0) 0%,#0a1628 100%)!important}
+.cky-modal .cky-btn{border-radius:10px;font-weight:700}
+.cky-consent-container .cky-notice-content-wrapper{padding:14px 0 6px}
+.cky-consent-container .cky-notice-content-wrapper+div{padding:0 24px 8px!important}
+@media(max-width:768px){.cky-consent-container .cky-notice .cky-title,.cky-consent-container .cky-notice-des,.cky-consent-container .cky-notice-btn-wrapper{padding-left:16px;padding-right:16px}
+.cky-consent-container .cky-notice-btn-wrapper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn{width:100%;margin:0;order:0;padding:8px 6px}
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-customize{grid-column:1/-1;order:3;min-height:34px;padding:5px 6px}
+.cky-consent-container .cky-notice-content-wrapper+div{padding:0 16px 6px!important}}
+
+.bk-rooms,.bk-chips,.bk-lage{gap:7px!important}
+.bk-rooms>.bk-room,.bk-chips>.bk-chip,.bk-lage>.bk-lage-btn{flex:1 1 var(--kb,calc((100% - 14px)/3));min-width:0!important;min-height:42px!important;padding:6px 8px!important;border-radius:9px!important;font-size:13px!important;font-weight:600;line-height:1.25!important;text-align:center;align-content:center;overflow-wrap:break-word;text-wrap:balance;hyphens:none;box-sizing:border-box}
+.rk-haupt,.rk-zeit{display:flex!important;flex-wrap:wrap}
+.bk-rooms>.bk-room.sel,.bk-chips>.bk-chip[aria-pressed="true"],.bk-lage>.bk-lage-btn[aria-pressed="true"]{border-color:var(--c)!important;color:var(--c);background:var(--cs);box-shadow:inset 0 0 0 1px var(--c);font-weight:700}
+.bk-chips>.rk-genau{flex:1 1 100%}
+@media(hover:hover){.bk-rooms>.bk-room:hover,.bk-chips>.bk-chip:hover,.bk-lage>.bk-lage-btn:hover{border-color:var(--c)}}</style><script id="nfc-kacheln">document.addEventListener('DOMContentLoaded',function(){
+if(!window.ResizeObserver)return;var x=document.createElement('canvas').getContext('2d');
+function setz(w){var W=w.clientWidth;if(!W)return;var k=[].filter.call(w.children,function(e){return /(^| )bk-(room|chip|lage-btn)( |$)/.test(e.className)&&e.offsetParent}),n=k.length;if(!n)return;
+var L=0,Z=0;x.font='700 13px '+getComputedStyle(k[0]).fontFamily;k.forEach(function(e){var t=e.textContent.trim().replace(/\s+/g,' ');L=Math.max(L,x.measureText(t).width);t.split(/[ \/]/).forEach(function(q){Z=Math.max(Z,x.measureText(q).width)})});
+function passt(z){return Math.floor((W+7)/(z+20+7))}
+var m=passt(n<4?Math.max(Z,L/2+6):L),c=1,i;for(i=Math.min(n,m,6);i>1;i--){var q=n%i;if(!q||n%2&&q>=i/2){c=i;break}}
+if(c<2&&n>1&&passt(Math.max(Z,L/2+6))>1)c=2;
+w.style.setProperty('--kb','calc((100% - '+(c-1)*7+'px)/'+c+' - .5px)')}
+var ro=new ResizeObserver(function(l){l.forEach(function(x){setz(x.target)})});
+document.querySelectorAll('.bk-rooms,.bk-chips,.bk-lage').forEach(function(w){ro.observe(w);setz(w);new MutationObserver(function(){setz(w)}).observe(w,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style']})})
+});</script><style>html,body{background:transparent!important;margin:0!important;padding:0!important;overflow:hidden!important;min-height:0!important}
+body>.booking-card{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;max-width:none!important;width:100%!important;overflow:visible!important;transform:none!important;animation:none!important;opacity:1!important}
+body>.booking-card::before,body>.booking-card::after{display:none!important}
+body>.booking-card>.bk-header{display:none!important}
+body>.booking-card>.bk-body{padding:2px!important}
+.nfc-kunde-aus,#nfc-rest{display:none!important}</style></head><body><div class="booking-card">
+        <div class="bk-header">
+          <div>
+            <div class="bk-title">Preisrechner</div>
+          </div>
+          <div style="font-size:10px;color:var(--gr);font-weight:700;">✓ Unverbindlich</div>
+        </div>
+        <div class="bk-body">
+
+          <!-- Größe -->
+          <div>
+            <div class="bk-label">Objektgröße</div>
+            <div class="bk-rooms" id="bk-rooms">
+              <div class="bk-room sel" data-rooms="bis 100 m²" data-base="540">bis 100 m²</div>
+              <div class="bk-room" data-rooms="100 bis 200 m²" data-base="890">100-200 m²</div>
+              <div class="bk-room" data-rooms="200 bis 350 m²" data-base="1430">200-350 m²</div>
+              <div class="bk-room" data-rooms="350 bis 500 m²" data-base="2080">350-500 m²</div>
+              <div class="bk-room" data-rooms="500 bis 750 m²" data-base="2980">500-750 m²</div>
+              <div class="bk-room" data-rooms="über 750 m²" data-base="0" data-besichtigung="1">über 750 m²</div>
+            </div>
+          </div>
+
+          <!-- Verschmutzungsgrad -->
+          <div>
+            <div class="bk-label">Verschmutzungsgrad</div>
+            <div class="bk-services" id="bk-services">
+              <div class="bk-svc sel" data-svc="Intensivreinigung" data-mult="1.0">
+                <div class="bk-svc-name">Intensiv</div>
+                <div class="bk-svc-hint">starke, festgesetzte Verschmutzung</div>
+              </div>
+              <div class="bk-svc" data-svc="Extremreinigung" data-mult="1.5">
+                <div class="bk-svc-name">Extrem</div>
+                <div class="bk-svc-hint">extreme Verschmutzung, massive Rückstände</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extras -->
+          <div>
+            <div class="bk-label">Extras (optional)</div>
+            <div class="bk-extras" id="bk-extras">
+              <div class="bk-extra" data-extra-id="bau" data-extra-price="120">
+                <div class="bk-extra-check"></div>
+                <div class="bk-extra-txt">
+                  <div class="bk-extra-name">Bau- &amp; Feinstaubreinigung</div>
+                  <div class="bk-extra-price">+120 EUR</div>
+                </div>
+              </div>
+              <div class="bk-extra" data-extra-id="gastro" data-extra-price="90">
+                <div class="bk-extra-check"></div>
+                <div class="bk-extra-txt">
+                  <div class="bk-extra-name">Gastro-/Küchenfett intensiv</div>
+                  <div class="bk-extra-price">+90 EUR</div>
+                </div>
+              </div>
+              <div class="bk-extra" data-extra-id="kleber" data-extra-price="80">
+                <div class="bk-extra-check"></div>
+                <div class="bk-extra-txt">
+                  <div class="bk-extra-name">Kleber- &amp; Renovierungsrückstände</div>
+                  <div class="bk-extra-price">+80 EUR</div>
+                </div>
+              </div>
+              <div class="bk-extra" data-extra-id="sanitaer" data-extra-price="50">
+                <div class="bk-extra-check"></div>
+                <div class="bk-extra-txt">
+                  <div class="bk-extra-name">Kalk- &amp; Urinstein Sanitär intensiv</div>
+                  <div class="bk-extra-price">+50 EUR</div>
+                </div>
+              </div>
+              <div class="bk-extra" data-extra-id="abends" data-extra-price="150">
+                <div class="bk-extra-check"></div>
+                <div class="bk-extra-txt">
+                  <div class="bk-extra-name">Einsatz abends oder am Wochenende</div>
+                  <div class="bk-extra-price">+150 EUR</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fenster -->
+          <div>
+            <div class="bk-label">Fensterreinigung</div>
+            <div class="bk-fenster" id="bk-fenster">
+              <div class="bk-fenster-opt sel" data-fen-name="Ohne Fensterreinigung" data-fen-price="0">
+                <div class="bk-fenster-radio"></div>
+                <div style="flex:1"><div class="bk-fenster-label">Ohne Fensterreinigung</div></div>
+                <div class="bk-fenster-price">0 EUR</div>
+              </div>
+              <div class="bk-fenster-opt" data-fen-name="Paket S" data-fen-price="69">
+                <div class="bk-fenster-radio"></div>
+                <div style="flex:1"><div class="bk-fenster-label">Paket S</div><div style="font-size:10px;color:var(--mt);margin-top:1px">bis 8 Fenster</div></div>
+                <div class="bk-fenster-price">+69 EUR</div>
+              </div>
+              <div class="bk-fenster-opt" data-fen-name="Paket M" data-fen-price="109">
+                <div class="bk-fenster-radio"></div>
+                <div style="flex:1"><div class="bk-fenster-label">Paket M</div><div style="font-size:10px;color:var(--mt);margin-top:1px">9 bis 14 Fenster</div></div>
+                <div class="bk-fenster-price">+109 EUR</div>
+              </div>
+              <div class="bk-fenster-opt" data-fen-name="Paket L" data-fen-price="149">
+                <div class="bk-fenster-radio"></div>
+                <div style="flex:1"><div class="bk-fenster-label">Paket L</div><div style="font-size:10px;color:var(--mt);margin-top:1px">15 bis 20 Fenster</div></div>
+                <div class="bk-fenster-price">+149 EUR</div>
+              </div>
+            </div>
+            <div class="bk-hinweis">Kasten-, Sprossen- und bodentiefe Fenster zählen 1,5, kleine Kellerfenster 0,5. Mehr als 20 Fenster rechnen wir nach dem <a href="/fensterreinigung-berlin/#rechner">Fensterrechner</a>.</div>
+          </div>
+
+          <!-- Preis -->
+          <div class="bk-price-box">
+            <div class="bk-price-row">
+              <div>
+                <div class="bk-price-lbl">Ihr Richtpreis</div>
+                <div class="bk-price-val" id="bk-price">540,00</div>
+                <div class="bk-price-unit">EUR inkl. MwSt.</div>
+              </div>
+              <div style="text-align:right">
+                <div class="bk-price-lbl">inkl.</div>
+                <div style="font-size:10px;color:var(--gr);font-weight:600">✓ Spezialmittel</div>
+                <div style="font-size:10px;color:var(--gr);font-weight:600;margin-top:2px">✓ Nachbesserung</div>
+              </div>
+            </div>
+            <div class="bk-breakdown" id="bk-breakdown"></div>
+            <div style="margin-top:8px;font-size:9px;color:var(--mt);line-height:1.4">Unverbindliche Sofort-Schätzung. Bei extremer Verschmutzung nennen wir den Festpreis nach kurzer Einschätzung anhand weniger Fotos.</div>
+          </div>
+
+          <!-- WA Button -->
+          <a class="bk-btn" id="bk-wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span class="bk-btn-main">Angebot per WhatsApp senden</span>
+            <span class="bk-btn-sub">Antwort in unter 2 Stunden</span>
+          </a>
+
+          <a class="bk-btn bk-btn-alt" id="bk-email-btn" href="#anfrage">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span class="bk-btn-main">Per E-Mail anfragen</span>
+            <span class="bk-btn-sub">Richtpreis wird ins Formular übernommen</span>
+          </a>
+
+        </div>
+      </div><div id="nfc-rest" aria-hidden="true">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a> <nav> <div class="nav-inner"> <a href="https://nautilus-facility.de/" class="nav-logo"> <span class="nav-logo-text"><span style="color:var(--c)">Nautilus</span> Facility Cleaning</span> </a> <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button> <ul class="nav-links"> <li><a href="https://nautilus-facility.de/bueroreinigung-berlin/">Büroreinigung</a></li> <li><a href="https://nautilus-facility.de/praxisreinigung-berlin/">Praxisreinigung</a></li> <li><a href="https://nautilus-facility.de/kanzleireinigung-berlin/">Kanzleireinigung</a></li> <li><a href="https://nautilus-facility.de/treppenhausreinigung-berlin/">Treppenhaus</a></li> <li><a href="https://nautilus-facility.de/winterdienst-berlin/">Winterdienst</a></li> <li><a href="https://nautilus-facility.de/reinigung-kosten-berlin/">Preise</a></li><li><a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Gewerbe-Sonderreinigung%20in%20Berlin%20anfragen." class="nav-cta" aria-label="WhatsApp" style="display:inline-flex;align-items:center;gap:7px">WhatsApp</a></li> </ul> </div>
+</nav>
+<span id="inhalt"></span> <section> <div class="hero"> <div class="reveal hero-text"> <div class="hero-badge"><div class="badge-dot"></div>Gewerbe-Sonderreinigung · Büro, Praxis, Gastronomie</div> <h1>Gewerbe-Sonderreinigung<br>für Büro, Praxis und<br><span class="accent">Gastronomie in Berlin.</span></h1> <p class="hero-sub">Festgesetztes Fett in der Gastronomie, Kalk und Urinstein im Sanitär, Bau-, Kleber- und Renovierungsrückstände in Büros, Praxen und Gewerbeflächen.</p>
+<p class="hero-sub hero-mehr">Wir arbeiten außerhalb Ihrer Betriebszeiten, mit Chemie und Technik für Rückstände, an denen der laufende Turnus scheitert. Richtpreis im Rechner, Festpreisangebot in 24 Stunden.</p> <p style="font-size:13.5px;color:var(--mt);margin:-22px 0 30px">Für Wohnung oder Haus: <a href="https://nautilus-facility.de/sonderreinigung-berlin/" style="color:var(--c)">Sonderreinigung privat</a></p> <div class="hero-btns"> <a href="#anfrage" class="btn-primary">Angebot anfragen&nbsp;→</a> <a href="tel:+4917622844636" class="btn-ghost"> 0176 2284 4636</a> </div> </div> <div class="hero-right reveal"> <div class="dash-glow"></div> </div> </div>
+</section> <section class="ba-section reveal" id="ergebnis"><div class="ba-wrap" style="max-width:1100px"><div class="section-tag">Ergebnis</div><h2>Vorher und Nachher: Metallgitter in der Gastronomie</h2><p class="ba-sub">Ziehen Sie den Regler nach links oder rechts und vergleichen Sie selbst.</p><div class="vnm-grid"><div class="vnm-item"><div class="ba-slider vnm"><div class="ba-img ba-after"><span class="ba-tag ba-tag-b">NACHHER</span></div><div class="ba-img ba-before"><span class="ba-tag">VORHER</span></div><input type="range" min="0" max="100" value="45" aria-label="Vorher-Nachher-Vergleich, waagerecht ziehen"><div class="ba-handle"></div></div><p class="ba-cap">Vorher: Fett- und Staubbelag an den Metallgittern über dem Tresen. Nachher: die Gitter nach unserer Sonderreinigung im selben Restaurant.</p></div></div></div></section><script>(function(){document.querySelectorAll('.ba-slider.vnm').forEach(function(sl){var b=sl.querySelector('.ba-before'),h=sl.querySelector('.ba-handle'),r=sl.querySelector('input'),d=false;function setP(p){p=Math.max(0,Math.min(100,p));b.style.clipPath='inset(0 '+(100-p)+'% 0 0)';h.style.left=p+'%';r.value=Math.round(p)}function fx(e){var q=sl.getBoundingClientRect();setP((e.clientX-q.left)/q.width*100)}sl.addEventListener('pointerdown',function(e){d=true;try{sl.setPointerCapture(e.pointerId)}catch(_){}fx(e)});sl.addEventListener('pointermove',function(e){if(d)fx(e)});sl.addEventListener('pointerup',function(){d=false});sl.addEventListener('pointercancel',function(){d=false});r.addEventListener('input',function(){setP(+this.value)})})})();</script>
+<section class="einsatz-section reveal"><div class="einsatz-wrap"><div class="section-tag">Aus unseren Einsätzen</div><h2>So sieht unsere Arbeit aus</h2><p class="einsatz-sub">Fotos aus unseren Aufträgen in Berlin.</p><div class="nfc-carousel" aria-label="Bilder aus unseren Einsätzen"><div class="nfc-dots"><button type="button" class="nfc-dot on" aria-label="Bild 1"></button><button type="button" class="nfc-dot" aria-label="Bild 2"></button><button type="button" class="nfc-dot" aria-label="Bild 3"></button><button type="button" class="nfc-dot" aria-label="Bild 4"></button><button type="button" class="nfc-dot" aria-label="Bild 5"></button></div></div></div></section><script>(function(){document.querySelectorAll('.nfc-carousel').forEach(function(c){var s=c.querySelectorAll('img'),d=c.querySelectorAll('.nfc-dot'),i=0,t=null;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');}function start(){if(t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},3000)}function stop(){clearInterval(t);t=null}d.forEach(function(el,k){el.addEventListener('click',function(){stop();go(k);start()})});var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop()},{passive:true});c.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));}x0=null;start()},{passive:true});document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});start()});})();</script>
+<section class="seo-section reveal"> <div class="section-tag">Gewerbe-Sonderreinigung Berlin</div> <h2>Für Flächen, die am nächsten<br>Morgen wieder arbeiten müssen.</h2> <p>Nautilus Facility Cleaning ist Ihr Ansprechpartner für Gewerbe-Sonderreinigung in Berlin: in <a href="https://nautilus-facility.de/bueroreinigung-berlin/" style="color:var(--c)">Büros</a>, <a href="https://nautilus-facility.de/praxisreinigung-berlin/" style="color:var(--c)">Praxen</a>, Gastronomie, Läden und Lagerflächen. Typische Anlässe sind verharztes Fett in der Betriebsküche, Kalk und Urinstein in Mitarbeiter- und Kundentoiletten, Feinstaub nach einem Umbau und Kleberreste nach dem Auszug des Vormieters. Wir planen den Einsatz um Ihren Betrieb herum und dokumentieren jeden Raum. Steht die Fläche noch voll, räumen wir sie vorher mit der <a href="https://nautilus-facility.de/gewerbe-entruempelung-berlin/" style="color:var(--c)">Gewerbe-Entrümpelung</a> zum Festpreis leer.</p>
+</section> <section class="stats-section"> <div class="stats-grid reveal"> <div class="stat-item"> <span class="stat-big"><span class="counter" data-target="24">24</span><span class="a unit">Std</span></span> <div class="stat-lbl">Bis zum Festpreis-Angebot</div> <div class="stat-desc">Gewerbe, Antwort in 2 Stunden</div> </div><div class="stat-item"> <span class="stat-big"><span class="counter" data-target="100">100</span><span class="a">%</span></span> <div class="stat-lbl">Festpreis-Prinzip</div> <div class="stat-desc">Kein Stundenlohn, keine Nachforderung</div> </div><div class="stat-item"> <span class="stat-big"><span class="counter" data-target="20">20</span><span class="a">+</span></span> <div class="stat-lbl">Betreute Objekte</div> <div class="stat-desc">In Berlin aktiv</div> </div><div class="stat-item"> <span class="stat-big"><span class="counter" data-target="4.9" data-decimals="1">4,9</span><span class="a" style="color:#f59e0b;margin-left:3px">★</span></span> <div class="stat-lbl">Google-Bewertung</div> <div class="stat-desc">Echte Google-Bewertungen</div> </div> </div>
+</section> <section class="ls-section reveal"> <div class="ls-wrap"><div class="section-tag">Gewerbe-Sonderreinigung Berlin</div> <h2>Sonderreinigung für Praxis, Ladenlokal, Büro und Betriebsküche</h2> <p><strong>Praxisauflösung und Praxisübergabe.</strong> Wenn eine Praxis abgegeben oder geschlossen wird, geht es nicht nur um Sauberkeit, sondern um einen dokumentierten Zustand. Wir reinigen Behandlungsräume, Sterilisations- und Aufbereitungsbereich, Labor, Anmeldung, Wartezone und Sanitär, entfernen Klebespuren von Geräteaufstellflächen, Wandschutzleisten und Bodenmarkierungen und stellen die Flächen für den Nachnutzer oder den Vermieter her. Die Reinigung erfolgt raumweise mit Protokoll je Raum und Datum. Für die vollständige <a href="https://nautilus-facility.de/praxisaufloesung-berlin/" style="color:var(--c);text-decoration:none">Reinigung nach Praxisauflösung</a> haben wir eine eigene Leistungsseite, dort finden Sie Umfang und Festpreise.</p> <p><strong>Arbeiten nach Ihrem Hygieneplan.</strong> In Praxen, Therapieeinrichtungen und Betrieben mit Hygienevorgaben arbeiten wir auf Wunsch nach Ihrem Hygieneplan, nicht nach unserem. Das heißt konkret: Ihre freigegebenen Mittel, Ihre Dosierung, Ihre Einwirkzeiten, Ihre Tuch- und Wischbezugssystematik. Wir dokumentieren Fläche, Mittel, Datum und ausführende Person, damit Sie die Ausführung bei einer Begehung belegen können.</p> <details class="ls-more"><summary>Mehr dazu lesen</summary> <p><strong>Ladenlokal nach Mieterwechsel.</strong> Zwischen Auszug des Vormieters und Ihrem Umbau liegt der Zustand, den Ihnen niemand vorher gezeigt hat: Kleberreste von Werbebeschriftung auf Schaufenster und Glastüren, Bohrlöcher und Dübelränder an den Wänden, Klebeband und Doppelklebeband auf Böden und Regalflächen, Rückstände von Warensicherungsanlagen, Nikotin in Lagerräumen. Wir bringen die Fläche in einen Zustand, in dem Ihr Ladenbauer anfangen kann, und arbeiten nach dem Umbau erneut, wenn Sie die Fläche eröffnungsfertig brauchen.</p> <p><strong>Baustellenanschluss im laufenden Objekt.</strong> Wenn im Bestandsobjekt umgebaut wird, während nebenan gearbeitet wird, entsteht Feinstaub, den keine Unterhaltsreinigung auffängt. Er sitzt auf Aktenordnern, in Lüftungsgittern, auf Serverschränken und Bildschirmen und wird über die Lüftung weiterverteilt. Wir schließen an das letzte Gewerk an, reinigen von oben nach unten, saugen mit Feinstaubfiltern und übergeben die Fläche wieder nutzbar. Auf Wunsch koordinieren wir uns direkt mit Ihrer Bauleitung, statt über drei Ecken.</p> <p><strong>Betriebsküche und Gastronomie.</strong> Verharztes Fett an Dunstabzug, Fettfangfiltern, Fritteusenumfeld, Fliesenspiegel, Deckenpaneelen und Bodenfugen ist nicht mit Zeit zu lösen, sondern mit anderer Chemie und Temperatur. Wir arbeiten außerhalb Ihrer Öffnungszeiten und übergeben die Küche betriebsbereit, mit Fotodokumentation für Ihre Eigenkontrolle nach HACCP.</p> </details> </div> <div class="ls-wrap"> <h2>Objektübergabe an den Vermieter und Abwicklung mit Ihrer Buchhaltung</h2> <p><strong>Objektübergabe.</strong> Wenn eine Gewerbefläche an den Vermieter zurückgeht, entscheidet der übergebene Zustand über die Kaution, über Nachforderungen und häufig über die Frage, ob die Fläche als vertragsgemäß zurückgegeben gilt. Wir richten den Einsatz auf den Rückgabetermin aus, nicht auf unseren Kalender, und legen den letzten Arbeitstag bewusst mit Puffer, damit beim gemeinsamen Rundgang noch nachgearbeitet werden kann. Sie erhalten ein Übergabeprotokoll mit Datum, Umfang und Fotos je Raum, das Sie Ihrem Vermieter oder Ihrer Rechtsabteilung unverändert weiterreichen können. Bei mehreren Einheiten oder Etagen dokumentieren wir getrennt, damit im Streitfall nachvollziehbar ist, welcher Bereich in welchem Zustand übergeben wurde.</p> <details class="ls-more"><summary>Mehr dazu lesen</summary> <p><strong>Zeitfenster.</strong> In Gewerbeobjekten arbeiten wir grundsätzlich außerhalb Ihrer Betriebszeiten: abends nach Ladenschluss, nachts in der Gastronomie, am Wochenende in Büros und Kanzleien, in Praxen am behandlungsfreien Nachmittag oder am Samstag. Die Zugangsregelung, also Schlüssel, Transponder, Alarmcode oder Begleitung durch Ihren Objektbetreuer, klären wir vor dem ersten Einsatz schriftlich. Für die Gewerbe-Sonderreinigung berechnen wir keinen Wochenendzuschlag.</p> <p><strong>Rechnung und Buchhaltung.</strong> Sie erhalten eine Rechnung mit ausgewiesener Umsatzsteuer, also Nettobetrag, 19 Prozent Mehrwertsteuer und Bruttosumme getrennt, mit unserer Steuernummer und Umsatzsteuer-Identifikationsnummer, damit der Vorsteuerabzug ohne Rückfrage durchgeht. Auf Wunsch trennen wir nach Kostenstellen, Filialen, Etagen oder Mietobjekten. Der § 35a EStG, also der Steuerbonus für haushaltsnahe Dienstleistungen, spielt bei gewerblichen Aufträgen keine Rolle, Ihre Kosten sind vollständig Betriebsausgabe. Bezahlt wird per Überweisung, den Verwendungszweck bildet ausschließlich die Rechnungsnummer.</p> <p><strong>Ihre Reaktionszeit.</strong> Antwort in 2 Stunden, verbindliches Festpreisangebot in 24 Stunden, auf Wunsch nach kostenfreier Besichtigung. Jeder Einsatz wird im Nautilus Dashboard mit Datum, Umfang und Foto dokumentiert und ist im Browser einsehbar, ohne App und ohne Anforderung per E-Mail.</p> </details> </div>
+</section> <section class="problem-section"> <div class="pv-inner"> <div class="reveal"> <div class="section-tag" style="color:var(--red)">Ohne Fachreinigung</div> <h2 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:4px">So leidet
+der Betrieb.</h2> <ul class="pv-list"><li class="bad"><span class="pv-icon icon-bad">✕</span>Der Fettfilm in der Betriebsküche wird mit jedem Arbeitstag zäher</li><li class="bad"><span class="pv-icon icon-bad">✕</span>Kalk und Urinstein in Kunden-WCs fallen Gästen und Patienten zuerst auf</li><li class="bad"><span class="pv-icon icon-bad">✕</span>Baufeinstaub zieht nach dem Umbau über Lüftung und Technik durchs Objekt</li><li class="bad"><span class="pv-icon icon-bad">✕</span>Kleberreste von Beschriftung und Belägen verzögern Eröffnung oder Rückgabe</li></ul> </div> <div class="reveal"> <div class="section-tag" style="color:var(--green)">Mit Nautilus Facility Cleaning</div> <h2 style="font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:4px">Wieder
+betriebsbereit.</h2> <ul class="pv-list"><li class="good"><span class="pv-icon icon-good">✓</span>Küche entfettet übergeben, mit Fotos für Ihre Eigenkontrolle</li><li class="good"><span class="pv-icon icon-good">✓</span>Sanitär entkalkt, Armaturen und Keramik wieder klar</li><li class="good"><span class="pv-icon icon-good">✓</span>Feinstaub von oben nach unten aufgenommen, Arbeitsplätze nutzbar</li><li class="good"><span class="pv-icon icon-good">✓</span>Fläche rückgabe- oder eröffnungsfertig, Festpreis vorab schriftlich</li></ul> </div> </div>
+</section> <section class="dashboard-section" id="prinzip"> <div class="dashboard-section-inner"> <div class="reveal"> <div class="section-tag">Das Reinigungsprinzip von Nautilus Facility Cleaning</div> <h2 style="font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px">Geplant, dokumentiert,<br>betriebsbereit.</h2> <p style="font-size:16px;color:var(--tx);max-width:560px;margin:0 auto">Eine Gewerbe-Sonderreinigung ist ein geplanter Einsatz mit Zeitfenster, Zugangsregelung und Abnahme. Reihenfolge, Chemie und Personal stehen vorher fest, damit Ihr Betrieb am nächsten Tag normal weiterläuft.</p> </div> <div class="db-features reveal" style="margin-top:44px"> <div class="db-feat"><div class="db-feat-icon" style="color:var(--c)"></div><div class="db-feat-title">Zeitfenster nach Ihrem Betrieb</div><div class="db-feat-desc">Abends, nachts oder am Wochenende, ohne Zuschlag für den Wochenendtermin. Schlüssel und Zugang regeln wir vorab schriftlich.</div></div> <div class="db-feat"><div class="db-feat-icon" style="color:var(--c)"></div><div class="db-feat-title">Chemie passend zur Fläche</div><div class="db-feat-desc">Fettlöser für Küche und Abzug, saure Reiniger für Kalk und Urinstein, eigene Mittel für Kleber, jeweils mit ausreichender Einwirkzeit.</div></div> <div class="db-feat"><div class="db-feat-icon" style="color:var(--c)"></div><div class="db-feat-title">Dokumentation je Raum</div><div class="db-feat-desc">Datum, Umfang und Fotos je Raum im Nautilus Dashboard, nutzbar gegenüber Vermieter, Eigenkontrolle oder Begehung.</div></div> <div class="db-feat"><div class="db-feat-icon" style="color:var(--c)"></div><div class="db-feat-title">Festpreis &amp; Abnahme</div><div class="db-feat-desc">Schriftlicher Festpreis vor Beginn, gemeinsamer Rundgang am Ende. Beanstandete Punkte aus dem vereinbarten Umfang arbeiten wir ohne Aufpreis nach.</div></div> </div> </div>
+</section> <section class="services-section" id="leistungen"> <div class="services-inner"> <div class="reveal srv-head"> <div class="section-tag">Leistungsumfang</div> <h2>Was wir bei der Gewerbe-Sonderreinigung übernehmen</h2> <p class="section-sub">Die vier Einsatzarten, die in Berliner Gewerbeobjekten am häufigsten vorkommen. Jede lässt sich im Anschluss mit einer laufenden Reinigung kombinieren.</p> </div> <div class="srv-grid reveal"><div class="srv-card"> <div class="srv-icon"></div> <h3>Betriebsküche &amp; Gastronomie</h3> <p>Fett an Dunstabzug, Filtern, Fliesenspiegel, Geräten und Bodenfugen, außerhalb der Öffnungszeiten gelöst und betriebsbereit übergeben.</p> </div><div class="srv-card"> <div class="srv-icon"></div> <h3>Sanitär in Büro, Praxis &amp; Laden</h3> <p>Kalk und Urinstein in Mitarbeiter-, Kunden- und Patiententoiletten, inklusive Armaturen, Trennwänden und Bodenabläufen.</p> </div><div class="srv-card"> <div class="srv-icon"></div> <h3>Bau- &amp; Feinstaub nach Umbau</h3> <p>Feinstaub auf Arbeitsplätzen, Technik, Lüftungsgittern und Ablagen, von oben nach unten aufgenommen und mit Feinstaubfiltern gesaugt.</p> </div><div class="srv-card"> <div class="srv-icon"></div> <h3>Kleber &amp; Beschriftung nach Mieterwechsel</h3> <p>Folienkleber an Schaufenstern und Glastüren, Klebeband und Markierungen auf Böden, Reste alter Beläge, schonend abgetragen.</p> </div></div> </div>
+</section> <section class="areas-section"> <div class="areas-inner reveal"> <div class="section-tag">Einsatzgebiete</div> <h2>Gewerbe-Sonderreinigung in Ihrem Berliner Bezirk</h2> <p class="areas-sub">Gewerbe-Sonderreinigungen übernehmen wir für Betriebe in allen Berliner Bezirken. Schwerpunkt sind Lichtenberg, Marzahn-Hellersdorf, Pankow, Prenzlauer Berg, Friedrichshain-Kreuzberg und Berlin-Mitte. Die Anfahrt innerhalb Berlins ist im Festpreis enthalten.</p> <div class="areas-grid"> <a class="area-link" href="https://nautilus-facility.de/reinigungsfirma-berlin-mitte/" title="Gewerbe-Sonderreinigung Berlin-Mitte">Berlin-Mitte<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/reinigungsfirma-prenzlauer-berg-berlin/" title="Gewerbe-Sonderreinigung Prenzlauer Berg">Prenzlauer Berg<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/reinigungsfirma-friedrichshain-kreuzberg-berlin/" title="Gewerbe-Sonderreinigung Friedrichshain-Kreuzberg">Friedrichshain-Kreuzberg<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/reinigungsfirma-pankow-berlin/" title="Gewerbe-Sonderreinigung Pankow">Pankow<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/reinigungsfirma-lichtenberg-berlin/" title="Gewerbe-Sonderreinigung Lichtenberg">Lichtenberg<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/reinigungsfirma-marzahn-hellersdorf-berlin/" title="Gewerbe-Sonderreinigung Marzahn-Hellersdorf">Marzahn-Hellersdorf<span>&rsaquo;</span></a> </div> <p class="areas-note">Ihr Standort liegt in einem anderen Bezirk? Wir kommen trotzdem, <a href="#anfrage">Objekt beschreiben</a>.</p> </div>
+</section> <div class="steps"> <div class="steps-inner"> <div class="steps-title">Von der Anfrage zum betriebsbereiten Objekt</div> <div class="steps-grid"> <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Objekt beschreiben</div><div class="step-desc">Fläche, Nutzung und Art der Rückstände nennen. Den Richtpreis zeigt der Rechner.</div></div></div> <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Angebot erhalten</div><div class="step-desc">Antwort in 2 Stunden, Festpreisangebot in 24 Stunden, auf Wunsch nach Besichtigung.</div></div></div> <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Einsatz außerhalb der Betriebszeit</div><div class="step-desc">Ein festes Team arbeitet im abgestimmten Zeitfenster mit geregeltem Zugang.</div></div></div> <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Abnahme und Protokoll</div><div class="step-desc">Gemeinsamer Rundgang, Nacharbeit im vereinbarten Umfang ohne Aufpreis, Dokumentation im Dashboard.</div></div></div> </div> </div>
+</div> <section class="testi-section"> <div class="testi-inner"> <div class="reveal"><h2>Das sagen unsere Kunden</h2></div> <div class="testi-grid reveal"> <div class="testi-card"><div class="testi-logo"></div><div class="testi-stars">★★★★★</div><p class="testi-text">„Sehr professioneller Reinigungsdienst. Die Abstimmung war von Anfang an klar und unkompliziert, die Reinigung wird verlässlich durchgeführt und das Büro ist konstant in einem ordentlichen Zustand.“</p><div class="testi-author">Kolja Z.</div></div> <div class="testi-card"><div class="testi-logo"></div><div class="testi-stars">★★★★★</div><p class="testi-text">„Was uns besonders positiv aufgefallen ist, war die gute Organisation von Anfang an. Die Kommunikation war klar, Rückfragen wurden schnell geklärt und die Umsetzung lief zuverlässig. Gerade im laufenden Betrieb ist es viel wert, wenn man sich darauf verlassen kann.“</p><div class="testi-author">Justin G.</div></div> <div class="testi-card"><div class="testi-logo"></div><div class="testi-stars">★★★★★</div><p class="testi-text">„Die Unterhaltsreinigung läuft absolut problemlos, es wird auf Wünsche eingegangen und die Kommunikation ist hervorragend.“</p><div class="testi-author">Waldemar K.</div></div> </div> </div> <p class="testi-mehr" style="text-align:center;margin:26px auto 0;font-size:14px;max-width:1100px"><a href="https://nautilus-facility.de/erfahrungen/" style="color:var(--c);text-decoration:none">Alle Kundenstimmen nach Leistung ansehen &rarr;</a></p>
+</section> <section class="aip-section"> <div class="aip-wrap"> <div class="section-tag">Preise</div> <h2>Was kostet eine Gewerbe-Sonderreinigung in Berlin?</h2> <p class="aip-answer">Eine Gewerbe-Sonderreinigung kostet in Berlin bei Nautilus Facility Cleaning ab 540 Euro brutto. Eine Fläche bis 100 Quadratmeter mit starker, festgesetzter Verschmutzung liegt bei 540 Euro, 100 bis 200 Quadratmeter bei 890 Euro. Bei massiven Rückständen steigen dieselben Flächenklassen auf 810 und 1.335 Euro.</p> <div class="aip-scroll" tabindex="0" role="region" aria-label="Preistabelle"><table class="aip-table"><caption>Festpreise Gewerbe-Sonderreinigung Berlin, brutto inklusive 19 % MwSt.</caption><thead><tr><th scope="col">Fläche</th><th scope="col">Intensivreinigung</th><th scope="col">Extremreinigung</th></tr></thead><tbody><tr><th scope="row">bis 100 m²</th><td>540 €</td><td>810 €</td></tr><tr><th scope="row">100 bis 200 m²</th><td>890 €</td><td>1.335 €</td></tr><tr><th scope="row">200 bis 350 m²</th><td>1.430 €</td><td>2.145 €</td></tr><tr><th scope="row">350 bis 500 m²</th><td>2.080 €</td><td>3.120 €</td></tr><tr><th scope="row">500 bis 750 m²</th><td>2.980 €</td><td>4.470 €</td></tr><tr><th scope="row">über 750 m²</th><td>nach Besichtigung</td><td>nach Besichtigung</td></tr></tbody></table></div> <p class="aip-note">Alle Beträge sind Bruttofestpreise inklusive Anfahrt innerhalb Berlins, Material und Entsorgung der Reinigungsabfälle. Netto entspricht das 454, 748 und 1.202 Euro bei starker Verschmutzung. Die Rechnung weist die Mehrwertsteuer gesondert aus. Sind Sie vorsteuerabzugsberechtigt, machen Sie sie in voller Höhe geltend. Arztpraxen, WEGs und Vermieter von Wohnraum sind das meist nicht, für sie ist der Bruttopreis maßgeblich. Der verbindliche Festpreis steht nach einer kostenfreien Besichtigung schriftlich fest, die Antwort auf Ihre Anfrage kommt innerhalb von 2 Stunden, das Angebot innerhalb von 24 Stunden.</p> <p class="aip-note aip-preislink">Alle Leistungen im Preisvergleich: <a href="https://nautilus-facility.de/reinigung-kosten-berlin/" style="color:var(--c);text-decoration:none">Reinigungskosten Berlin</a>.</p> </div>
+</section> <section class="faq-section"> <div class="faq-inner"> <div class="reveal"><h2>Häufige Fragen</h2></div> <div class="faq-item"><button class="faq-q">Was kostet eine Gewerbe-Sonderreinigung in Berlin?</button><div class="faq-a"><div class="faq-a-inner">Wir kalkulieren nach Nutzfläche und Verschmutzungsgrad. Bei starker, festgesetzter Verschmutzung kostet eine Fläche bis 100 m² 540 EUR, 100 bis 200 m² 890 EUR, 200 bis 350 m² 1.430 EUR, 350 bis 500 m² 2.080 EUR und 500 bis 750 m² 2.980 EUR, darüber nach Besichtigung. Bei extremer Verschmutzung mit massiven Rückständen liegen dieselben Flächenklassen bei 810, 1.335, 2.145, 3.120 und 4.470 EUR. Angegeben sind Bruttobeträge inklusive 19 Prozent Mehrwertsteuer. Die Rechnung weist die Mehrwertsteuer gesondert aus, bis 100 m² sind das 454 EUR netto. Sind Sie vorsteuerabzugsberechtigt, machen Sie die Mehrwertsteuer in voller Höhe geltend. Zusatzpositionen: Bau- und Feinstaubreinigung ab 120 EUR, Gastro- und Küchenfett intensiv ab 90 EUR (nach Fläche gestaffelt), Kleber- und Renovierungsrückstände 80 EUR, Kalk- und Urinstein im Sanitärbereich 50 EUR, Fensterreinigung je nach Fensterzahl 69, 109 oder 149 EUR. Sie erhalten eine Antwort in 2 Stunden und das verbindliche Festpreisangebot in 24 Stunden, auf Wunsch nach kostenfreier Besichtigung vor Ort.</div></div></div><div class="faq-item"><button class="faq-q">Wann braucht ein Betrieb eine Gewerbe-Sonderreinigung?</button><div class="faq-a"><div class="faq-a-inner">Wenn die laufende <a href="https://nautilus-facility.de/unterhaltsreinigung-berlin/">Unterhaltsreinigung</a> an einer Stelle seit Wochen nichts mehr bewegt: verharztes Fett in der Betriebsküche, Kalkschichten im Sanitär, Baufeinstaub nach einem Umbau oder Kleberreste nach dem Auszug des Vormieters. Dann braucht es einen einmaligen Einsatz mit anderer Chemie und mehr Zeit, danach hält der Turnus den Zustand.</div></div></div><div class="faq-item"><button class="faq-q">Reinigen Sie auch nach Bauarbeiten und Umbauten?</button><div class="faq-a"><div class="faq-a-inner">Ja. Nach Bau-, Umbau- oder Renovierungsarbeiten übernehmen wir die Bau- und Feinstaubreinigung, entfernen Mörtel-, Kleber- und Farbreste und übergeben die Flächen bezugsfertig.</div></div></div><div class="faq-item"><button class="faq-q">Übernehmen Sie Gastronomie- und Küchenreinigung?</button><div class="faq-a"><div class="faq-a-inner">Ja. Festgesetztes Fett an Fronten, Dunstabzug, Fliesen und Böden in Gastronomie- und Betriebsküchen lösen wir mit geeigneten Spezialmitteln und reduzieren damit auch anhaftende Gerüche.</div></div></div><div class="faq-item"><button class="faq-q">Entfernen Sie Kleberreste nach Mieterwechsel oder Ladenbau?</button><div class="faq-a"><div class="faq-a-inner">Ja. Folien- und Beschriftungskleber an Schaufenstern, Klebeband und Markierungen auf Böden sowie Silikon- und Farbreste nach dem Ladenbau tragen wir mit passenden Mitteln ab. Bei empfindlichen Oberflächen testen wir vorher an einer unauffälligen Stelle.</div></div></div><div class="faq-item"> <button class="faq-q">Übernehmen Sie auch Hygiene- und Desinfektionsreinigung in Gewerbeobjekten?</button> <div class="faq-a"><div class="faq-a-inner">Ja, auf Wunsch. In <a href="https://nautilus-facility.de/praxisreinigung-berlin/" style="color:var(--c);text-decoration:none">Arzt- und Zahnarztpraxen</a> und Betrieben mit Hygieneplan arbeiten wir nach Ihrem Plan, mit Ihren freigegebenen Mitteln, Ihrer Dosierung und Einwirkzeit. Wir dokumentieren Fläche, Mittel, Datum und ausführende Person je Einsatz im Dashboard. Den Umfang legen wir vorab im Angebot fest.</div></div> </div> <div class="faq-item"> <button class="faq-q">Entfernen Sie auch Gerüche, etwa nach Rauch oder Fett?</button> <div class="faq-a"><div class="faq-a-inner">Ja. Die Geruchsquelle, etwa Fett- oder Nikotinfilm, entfernen wir durch Tiefenreinigung der Flächen. Ist eine komplette Fläche vernikotinisiert, etwa nach jahrelangem Rauchen im Gastraum oder Büro, rechnen wir die <a href="https://nautilus-facility.de/nikotinreinigung-berlin/">Nikotinreinigung</a> netto ab 499 EUR je Objekt ab. Restgeruch in der Raumluft kann danach eine <a href="https://nautilus-facility.de/ozonbehandlung-berlin/" style="color:var(--c);text-decoration:none">Ozonbehandlung</a> zusätzlich mindern, netto ab 125 EUR je Raum.</div></div> </div> <div class="faq-item"><button class="faq-q">Ist vorab eine Besichtigung nötig?</button><div class="faq-a"><div class="faq-a-inner">Für kleinere Flächen reichen Fotos und eine kurze Beschreibung der Nutzung. Bei größeren Flächen, Betriebsküchen und Objekten im laufenden Betrieb kommen wir auf Wunsch zur kostenfreien Besichtigung. Danach steht der Festpreis schriftlich fest, Nachforderungen gibt es nicht.</div></div></div><div class="faq-item"><button class="faq-q">Muss ich Reinigungsmittel oder Geräte stellen?</button><div class="faq-a"><div class="faq-a-inner">Nein. Maschinen, Fettlöser, Entkalker, Kleberentferner und Verbrauchsmaterial bringen wir mit. Arbeiten Sie nach einem Hygieneplan, setzen wir Ihre freigegebenen Mittel ein. Von Ihnen brauchen wir nur den Zugang zum Objekt.</div></div></div><div class="faq-item"><button class="faq-q">Was ist, wenn ich mit der Reinigung nicht zufrieden bin?</button><div class="faq-a"><div class="faq-a-inner">Am Ende gehen wir die Fläche gemeinsam mit Ihnen oder Ihrem Objektbetreuer ab. Was dabei aus dem vereinbarten Umfang auffällt, arbeiten wir direkt nach, ohne Aufpreis. Das Ergebnis halten wir mit Fotos im Dashboard fest, damit es später nachvollziehbar bleibt.</div></div></div><div class="faq-item"><button class="faq-q">Sind Sie versichert?</button><div class="faq-a"><div class="faq-a-inner">Ja. Wir sind über eine Betriebshaftpflicht bei der Gothaer Allgemeine Versicherung AG abgesichert, für Personen-, Sach- und Vermögensschäden, einschließlich Schäden an fremden Schlüsseln und Schließanlagen. Eine Versicherungsbestätigung für Ihre Unterlagen senden wir Ihnen auf Anfrage zu.</div></div></div><div class="faq-item"><button class="faq-q">Welche Berliner Bezirke decken Sie ab?</button><div class="faq-a"><div class="faq-a-inner">Wir fahren Gewerbeobjekte in allen Berliner Bezirken an. Schwerpunkt sind Lichtenberg, Marzahn-Hellersdorf, Pankow, Prenzlauer Berg, Friedrichshain-Kreuzberg und Berlin-Mitte. Die Anfahrt innerhalb Berlins ist im Festpreis enthalten.</div></div></div><div class="faq-item"><button class="faq-q">Was ist der Unterschied zwischen Unterhaltsreinigung und Gewerbe-Sonderreinigung?</button><div class="faq-a"><div class="faq-a-inner">Die Unterhaltsreinigung hält den Zustand Ihrer Fläche im laufenden Turnus, meist wöchentlich oder 14-täglich, und ist auf Wiederholung und ein festes Zeitbudget je Einsatz kalkuliert. An festgesetztes Fett, Kalkschichten, Nikotinbelag, Kleberreste oder Baufeinstaub kommt sie bewusst nicht heran, weil das den Turnuspreis sprengen würde. Die Gewerbe-Sonderreinigung ist ein einmaliger Einsatz mit anderer Chemie, anderer Technik und längeren Einwirkzeiten. Sie stellt den Ausgangszustand her, den ein Turnus danach halten kann. Praktisch heißt das: Wenn Ihre Reinigungskraft seit Monaten dieselbe Stelle bearbeitet und die Stelle unverändert aussieht, ist es kein Leistungsproblem, sondern die falsche Leistungsart. Deshalb empfehlen wir, mit einer Sonderreinigung zu starten und danach in die Unterhaltsreinigung überzugehen, die laufenden Kosten sinken dadurch.</div></div></div> <div class="faq-item"> <button class="faq-q">Was ist der Unterschied zur privaten Sonderreinigung?</button> <div class="faq-a"><div class="faq-a-inner">Die Gewerbe-Sonderreinigung ist für Büros, Praxen, Gastronomie, Läden und Lagerflächen, mit Festpreis nach Fläche ab 540 EUR, Antwort in 2 Stunden und Angebot in 24 Stunden. Für Wohnungen und Häuser gibt es die private <a href="https://nautilus-facility.de/sonderreinigung-berlin/" style="color:var(--c);text-decoration:none">Sonderreinigung</a> mit Festpreis nach Zimmerzahl ab 226 EUR und Angebot in 30 Minuten.</div></div> </div><div class="faq-item"><button class="faq-q">Können wir die Reinigungskosten steuerlich geltend machen?</button><div class="faq-a"><div class="faq-a-inner">Für Unternehmen sind Reinigungskosten in voller Höhe als Betriebsausgabe abzugsfähig. Die ausgewiesene Mehrwertsteuer ziehen Sie als Vorsteuer ab, sofern Sie vorsteuerabzugsberechtigt sind; Arztpraxen, WEGs und Vermieter von Wohnraum sind das meist nicht. Die Rechnung weist die Mehrwertsteuer gesondert aus, auf Wunsch mit Ihrer Kostenstelle.</div></div></div><div class="faq-item"><button class="faq-q">Was ist im Festpreis enthalten?</button><div class="faq-a"><div class="faq-a-inner">Im Festpreis stecken die Arbeitszeit, sämtliche Reinigungsmittel, alle Geräte, die Anfahrt innerhalb Berlins und die gemeinsame Abnahme vor Ort. Was bei der Abnahme aus dem vereinbarten Umfang noch nicht passt, arbeiten wir sofort nach, ohne Aufpreis. Es gibt keine Zuschläge für Material, Entsorgung von Reinigungsabfällen oder Parkplatzsuche.</div></div></div><div class="faq-item"><button class="faq-q">Wie erfolgt die Abrechnung?</button><div class="faq-a"><div class="faq-a-inner">Wir rechnen nach dem Einsatz ab, ohne Vorkasse und ohne Kaution. Zahlung per Überweisung, Zahlungsziel drei Kalendertage. Die Rechnung weist die Mehrwertsteuer gesondert aus.</div></div></div><div class="faq-item"><button class="faq-q">Wie lange dauert ein Reinigungseinsatz?</button><div class="faq-a"><div class="faq-a-inner">Das hängt von Fläche und Verschmutzung ab. Den Zeitrahmen halten wir nach den Fotos oder der Besichtigung im Angebot fest. Größere Flächen planen wir so, dass Ihr Betrieb möglichst wenig unterbrochen wird, auf Wunsch abends oder am Wochenende.</div></div></div><div class="faq-item"><button class="faq-q">Muss jemand von uns während der Reinigung anwesend sein?</button><div class="faq-a"><div class="faq-a-inner">Nein. Nach der ersten Einweisung arbeiten wir eigenständig, in der Regel außerhalb Ihrer Betriebszeiten. Schlüssel und Zugangsdaten werden schriftlich protokolliert. Jeder Einsatz wird digital dokumentiert, sodass Sie auch ohne Anwesenheit sehen, was wann gereinigt wurde.</div></div></div> <div class="faq-ins-callout reveal"> <div class="faq-ins-icon" style="color:var(--green)"></div> <div> <div class="faq-ins-title">Betriebshaftpflicht für Gewerbeobjekte</div> <div class="faq-ins-text">Schäden an Einrichtung, Technik und Gebäude während des Einsatzes sind über unsere Betriebshaftpflicht abgedeckt, Schäden an fremden Schlüsseln und Schließanlagen eingeschlossen.</div> <div class="faq-ins-tags"> <span class="faq-ins-tag">Feste Teams</span> <span class="faq-ins-tag">Material und Maschinen inklusive</span> <span class="faq-ins-tag">Nacharbeit im vereinbarten Umfang</span> </div> </div> </div> </div>
+</section> <section class="contact-section" id="anfrage"> <div class="contact-inner"> <div class="contact-left reveal"> <div class="section-tag">Kostenlose Anfrage</div> <h2>Gewerbe-Sonderreinigung in Berlin, Angebot in 24&nbsp;Stunden</h2> <p>Beschreiben Sie Fläche, Nutzung und Rückstände, gern mit Fotos. Antwort innerhalb von 2 Stunden, verbindliches Festpreisangebot in der Regel binnen 24 Stunden. Rechnung mit ausgewiesener Mehrwertsteuer, auf Wunsch nach Kostenstelle.</p> <div class="contact-trust"> <div class="contact-trust-item"><div class="contact-trust-icon" style="color:var(--c)"></div>Schriftlicher Festpreis vor Einsatzbeginn</div> <div class="contact-trust-item"><div class="contact-trust-icon" style="color:var(--c)"></div>Einsatz außerhalb Ihrer Betriebszeiten</div> <div class="contact-trust-item"><div class="contact-trust-icon" style="color:var(--c)"></div>Dokumentation je Raum im Dashboard</div> <div class="contact-trust-item" style="align-items:flex-start"><div class="contact-trust-icon" style="color:var(--c);margin-top:2px;flex-shrink:0"></div>Alle Berliner Bezirke, Anfahrt im Festpreis</div> </div> <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Gewerbe-Sonderreinigung%20in%20Berlin%20anfragen." class="contact-wa" target="_blank" rel="noopener"> Lieber per WhatsApp anfragen </a> </div> <div class="contact-right reveal"> <div class="contact-form-box"> <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"> <div style="width:36px;height:36px;border-radius:10px;background:rgba(6,182,212,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c)"></div> <h3 style="margin:0">Kostenlos anfragen</h3> </div> <p class="form-sub">Alle Felder mit * sind Pflichtfelder. Antwort innerhalb von 2&nbsp;Stunden.</p> <form id="contactForm" novalidate><input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="_subject" value="Neue Anfrage über nautilus-facility.de"> <input type="hidden" name="service" value="Gewerbe-Sonderreinigung"> <div class="form-row"> <div class="form-group"><label for="cf-name"><span class="form-label-row">Name *</span></label><input type="text" id="cf-name" name="name" placeholder="Ihr vollständiger Name" required autocomplete="name"></div> <div class="form-group"><label for="cf-email"><span class="form-label-row">E-Mail *</span></label><input type="email" id="cf-email" name="email" placeholder="ihre@email.de" required autocomplete="email"></div> </div> <div class="form-row"> <div class="form-group"><label for="cf-phone"><span class="form-label-row">Telefonnummer</span></label><input type="tel" id="cf-phone" name="phone" placeholder="030 / 0176 …" autocomplete="tel"></div> <div class="form-group"><label for="cf-size"><span class="form-label-row">Objektgröße *</span></label> <select id="cf-size" name="Objektgröße" required> <option value="" disabled selected>Bitte wählen</option> <option>bis 100 m²</option><option>100 bis 200 m²</option><option>200 bis 350 m²</option><option>350 bis 500 m²</option><option>500 bis 750 m²</option><option>über 750 m²</option> </select> </div> </div> <div class="form-group"><label for="cf-art"><span class="form-label-row">Verschmutzungsgrad *</span></label> <select id="cf-art" name="Verschmutzungsgrad" required> <option value="" disabled selected>Bitte wählen</option> <option>Intensivreinigung</option><option>Extremreinigung</option><option>Noch nicht sicher</option> </select> </div> <div class="form-group"><label for="cf-msg"><span class="form-label-row">Weitere Hinweise</span></label><textarea id="cf-msg" name="message" placeholder="Art der Verschmutzung, z. B. Fett, Nikotin, Kleberreste, Extras, Wunschtermin. Gern mit Fotos …"></textarea></div> <label class="form-gdpr"><input type="checkbox" name="gdpr" id="cf-gdpr" required><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="https://nautilus-facility.de/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zu. *</span></label> <button type="submit" class="form-submit" id="cf-submit">Kostenlos anfragen →</button> <div class="form-feedback form-success" id="cf-success">✓ Ihre Anfrage wurde gesendet. Wir melden uns innerhalb von 2 Stunden bei Ihnen.</div> <div class="form-feedback form-error" id="cf-error">Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.</div> </form> </div> </div> </div>
+</section> <div class="ai-meta"> <p><strong>Zuletzt geprüft und aktualisiert am 5. Dezember 2026.</strong> Inhaltlich verantwortlich: <a href="https://nautilus-facility.de/ueber-uns/#philipp-de-boer">Philipp De Boer</a>, Geschäftsführer, Nautilus Facility Cleaning. Alle Preise sind Richtpreise inklusive Anfahrt in Berlin und Material. Der verbindliche Festpreis wird vor Auftragsbeginn schriftlich bestätigt.</p>
+</div>
+<footer> <div class="footer-grid"> <div class="footer-col"> <h4>Nautilus Facility Cleaning</h4> <p>Nautilus Facility Cleaning ist eine Reinigungsfirma aus Berlin für Privathaushalte, Gewerbe und Hausverwaltungen, ein Geschäftsbereich der Nautilus Security UG (haftungsbeschränkt). Alle Leistungen zum verbindlichen Festpreis, geführt von Geschäftsführer Philipp De Boer.</p> <p style="margin-top:8px;display:flex;align-items:center;gap:6px"> Vincent-van-Gogh-Straße 14, 13057 Berlin</p> <p style="margin-top:2px">Rund um die Uhr erreichbar</p> <p style="display:flex;align-items:center;gap:6px"> <a href="tel:+4917622844636" style="display:inline;margin:0">0176 2284 4636</a></p> <p style="display:flex;align-items:center;gap:6px"> <a href="mailto:kontakt@nautilus-facility.de" style="display:inline;margin:0">kontakt@nautilus-facility.de</a></p> </div> <div class="footer-col"> <h4>Privatkunden</h4> <a href="https://nautilus-facility.de/reinigung-nach-auszug-berlin/">Auszugsreinigung Berlin</a> <a href="https://nautilus-facility.de/uebergabereinigung-berlin/">Übergabereinigung Berlin</a> <a href="https://nautilus-facility.de/grundreinigung-berlin/">Grundreinigung Berlin</a> <a href="https://nautilus-facility.de/haushaltsreinigung-berlin/">Haushaltsreinigung Berlin</a> <a href="https://nautilus-facility.de/sonderreinigung-berlin/">Sonderreinigung Berlin</a> <a href="https://nautilus-facility.de/fensterreinigung-berlin/">Fensterreinigung Berlin</a> <a href="https://nautilus-facility.de/solarreinigung-berlin/">Photovoltaik-Reinigung Berlin</a> <a href="https://nautilus-facility.de/wintergartenreinigung-berlin/">Wintergartenreinigung Berlin</a> <a href="https://nautilus-facility.de/glasdachreinigung-berlin/">Glasdachreinigung Berlin</a> <a href="https://nautilus-facility.de/reinigung-nach-renovierung-berlin/">Reinigung nach Renovierung</a> <a href="https://nautilus-facility.de/ozonbehandlung-berlin/">Ozonbehandlung Berlin</a> <a href="https://nautilus-facility.de/nikotinreinigung-berlin/">Nikotinreinigung Berlin</a> <a href="https://nautilus-facility.de/parkettreinigung-berlin/">Parkettreinigung Berlin</a> <a href="https://nautilus-facility.de/winterdienst-berlin/">Winterdienst Berlin</a> <a href="https://nautilus-facility.de/entruempelung-berlin/">Entrümpelung Berlin</a> <a href="https://nautilus-facility.de/rohrreinigung-berlin/">Rohrreinigung Berlin</a> </div> <div class="footer-col"> <h4>Gewerbe</h4> <a href="https://nautilus-facility.de/bueroreinigung-berlin/">Büroreinigung Berlin</a> <a href="https://nautilus-facility.de/praxisreinigung-berlin/">Praxisreinigung Berlin</a> <a href="https://nautilus-facility.de/kanzleireinigung-berlin/">Kanzleireinigung Berlin</a> <a href="https://nautilus-facility.de/hausverwaltungen-berlin/">Reinigung für Hausverwaltungen</a> <a href="https://nautilus-facility.de/gebaeudereinigung-berlin/">Gebäudereinigung Berlin</a> <a href="https://nautilus-facility.de/unterhaltsreinigung-berlin/">Unterhaltsreinigung Berlin</a> <a href="https://nautilus-facility.de/glasreinigung-berlin/">Glasfassadenreinigung Berlin</a> <a href="https://nautilus-facility.de/bauendreinigung-berlin/">Bauendreinigung Berlin</a> <a href="https://nautilus-facility.de/gewerbe-sonderreinigung-berlin/">Sonderreinigung für Gewerbe</a> <a href="https://nautilus-facility.de/praxisaufloesung-berlin/">Praxisauflösung Berlin</a> <a href="https://nautilus-facility.de/treppenhausreinigung-berlin/">Treppenhausreinigung Berlin</a> <a href="https://nautilus-facility.de/parkettreinigung-berlin/#gewerbepreise">Parkettpflege für Gewerbe</a> <a href="https://nautilus-facility.de/winterdienst-berlin/#gewerbepreise">Winterdienst für Gewerbe</a> <a href="https://nautilus-facility.de/gewerbe-entruempelung-berlin/">Entrümpelung für Gewerbe</a> <a href="https://nautilus-facility.de/gewerbe-rohrreinigung-berlin/">Rohrreinigung für Gewerbe</a> </div> <div class="footer-col"> <h4>Ratgeber</h4> <a href="https://nautilus-facility.de/reinigung-kosten-berlin/">Reinigungskosten Berlin</a> <a href="https://nautilus-facility.de/checkliste-wohnungsuebergabe-berlin/">Checkliste Wohnungsübergabe</a> <a href="https://nautilus-facility.de/raeumpflicht-berlin/">Räumpflicht Berlin</a> </div> <div class="footer-col"> <h4>Unternehmen</h4> <a href="https://nautilus-facility.de/">Startseite</a><a href="https://nautilus-facility.de/reinigungsfirma-berlin/">Reinigungsfirma Berlin</a> <a href="https://nautilus-facility.de/ueber-uns/">Über uns</a> <a href="https://nautilus-facility.de/erfahrungen/">Erfahrungen und Bewertungen</a> <a href="https://nautilus-facility.de/en/" hreflang="en" lang="en">English</a> <a href="https://nautilus-facility.de/kontakt/">Kontakt</a> <a href="https://nautilus-facility.de/impressum/">Impressum</a> <a href="https://nautilus-facility.de/datenschutz/">Datenschutz</a> <a href="https://nautilus-facility.de/agb/">AGB</a> <a href="https://nautilus-facility.de/widerruf/">Widerruf</a> <a class="cky-banner-element" style="cursor:pointer">Cookie-Einstellungen</a> </div> </div> <div style="max-width:1100px;margin:0 auto 28px;border-top:1px solid var(--bd);padding-top:20px"> <h4 style="font-size:12px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px">Reinigungsfirma in Ihrem Bezirk</h4> <div style="display:flex;flex-wrap:wrap;gap:8px 16px"> <a href="https://nautilus-facility.de/reinigungsfirma-berlin-mitte/" style="font-size:12px;color:var(--mt)">Berlin-Mitte</a> <a href="https://nautilus-facility.de/reinigungsfirma-prenzlauer-berg-berlin/" style="font-size:12px;color:var(--mt)">Prenzlauer Berg</a> <a href="https://nautilus-facility.de/reinigungsfirma-friedrichshain-kreuzberg-berlin/" style="font-size:12px;color:var(--mt)">Friedrichshain-Kreuzberg</a> <a href="https://nautilus-facility.de/reinigungsfirma-pankow-berlin/" style="font-size:12px;color:var(--mt)">Pankow</a> <a href="https://nautilus-facility.de/reinigungsfirma-lichtenberg-berlin/" style="font-size:12px;color:var(--mt)">Lichtenberg</a> <a href="https://nautilus-facility.de/reinigungsfirma-marzahn-hellersdorf-berlin/" style="font-size:12px;color:var(--mt)">Marzahn-Hellersdorf</a> </div> </div> <div class="footer-bottom"> <p>© 2026 Nautilus Facility Cleaning · Alle Rechte vorbehalten</p> <p>Gewerbe-Sonderreinigung Berlin</p> </div>
+</footer>
+<script>
+
+
+window.addEventListener('scroll',()=>{document.querySelector('nav').classList.toggle('stuck',window.scrollY>50)});(function(){var t=document.querySelector('.nav-toggle'),n=document.querySelector('.nav-links');if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('active',o);t.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');t.classList.remove('active');t.setAttribute('aria-expanded','false');document.body.style.overflow='';});});}})();
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>item.classList.toggle('open'));
+});
+// Scroll reveal
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+// Animated counters
+function animateCounter(el){
+  const target=parseFloat(el.dataset.target);
+  const decimals=parseInt(el.dataset.decimals||'0');
+  const start=performance.now();
+  const update=now=>{
+    const p=Math.min((now-start)/1600,1);
+    const ease=1-Math.pow(1-p,3);
+    const val=ease*target;
+    el.textContent=decimals>0 ? val.toFixed(decimals).replace('.',',') : Math.round(val);
+    if(p<1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+const statsObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      statsObs.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+document.querySelectorAll('.stats-grid').forEach(el=>statsObs.observe(el));
+// Hero load reveal
+setTimeout(()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classList.add('visible')),80);
+// Steps Sequenz-Animation
+(function(){
+  const grid=document.querySelector('.steps-grid');
+  const steps=document.querySelectorAll('.step');
+  if(!grid||!steps.length)return;
+  const n=steps.length;
+  const segments=[0,25.3,50.7,76];
+  let cur=0,started=false;
+  function activate(i){
+    steps.forEach((s,idx)=>{
+      s.classList.remove('s-active','s-done');
+      if(idx<i)s.classList.add('s-done');
+      if(idx===i)s.classList.add('s-active');
+    });
+    grid.style.setProperty('--line-w',segments[i]+'%');
+  }
+  function startSequence(){
+    if(started)return;
+    started=true;
+    activate(0);
+    const timer=setInterval(()=>{
+      cur++;
+      if(cur>=n){
+        clearInterval(timer);
+        steps.forEach(s=>{s.classList.remove('s-active');s.classList.add('s-done');});
+        grid.style.setProperty('--line-w','76%');
+      }else{activate(cur);}
+    },1800);
+  }
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){startSequence();obs.unobserve(e.target);}});
+  },{threshold:0.65,rootMargin:'0px 0px -15% 0px'});
+  obs.observe(grid);
+})();
+// Contact form async submission
+(function(){
+  const form=document.getElementById('contactForm');
+  if(!form)return;
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const btn=document.getElementById('cf-submit');
+    const ok=document.getElementById('cf-success');
+    const err=document.getElementById('cf-error');
+    ok.style.display='none';err.style.display='none';
+    if(!form.checkValidity()){form.reportValidity();return;}
+    (function(){var sj=form.querySelector('[name="_subject"]'),a=form.querySelector('#cf-art')||form.querySelector('#cf-leistung');if(sj){sj.value='Neue Anfrage: '+((a&&a.value)?a.value:'Reinigung')+' | '+document.title.split('|')[0].trim();}})();
+    btn.disabled=true;btn.textContent='Wird gesendet …';
+    try{
+      const res=await fetch('https://formspree.io/f/mnjonren',{
+        method:'POST',
+        body:new FormData(form),
+        headers:{Accept:'application/json'}
+      });
+      if(res.ok){ok.style.display='block';form.reset();(window.dataLayer=window.dataLayer||[]).push({event:'anfrage_gesendet'});}
+      else{err.style.display='block';}
+    }catch(ex){err.style.display='block';}
+    finally{btn.disabled=false;btn.textContent='Kostenlos anfragen →';}
+  });
+})();
+// Dashboard: live-Uhrzeit + dynamische Daten
+(function(){
+  const days=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  function fmt(d){return days[d.getDay()]+', '+String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.';}
+  const now=new Date();
+  // Live-Zeit
+  const meta=document.querySelector('.db-content-meta');
+  if(meta)meta.textContent='Letzte Aktualisierung: Heute '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' Uhr';
+  // Nächstes Datum für Geplant-Zeile
+  function nextDay(d){const t=new Date();const diff=(d-t.getDay()+7)%7||7;t.setDate(t.getDate()+diff);return t;}
+  const plan=document.querySelector('.proto-badge.plan');
+  if(plan){const row=plan.closest('.db-table-row');if(row){const cells=row.querySelectorAll('span');if(cells[2])cells[2].textContent=fmt(nextDay(1));}}
+  // Heute/Gestern → korrektes Datum
+  function fmtCompact(d){return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.';}
+  document.querySelectorAll('[data-doff]').forEach(function(el){
+    const d=new Date();d.setDate(d.getDate()+parseInt(el.dataset.doff,10));
+    const time=el.dataset.time||'';
+    const suffix=el.dataset.suffix||'';
+    const isCard=el.classList.contains('db-obj-proto');
+    const dateStr=isCard?fmt(d):fmtCompact(d);
+    el.textContent=dateStr+(time?' '+time:'')+(suffix?' · '+suffix:'');
+  });
+})();
+
+// Gestaffelte Kaskade
+document.querySelectorAll('.stats-grid,.srv-grid,.testi-grid,.db-features').forEach(function(g){g.classList.add('stagger');});
+
+let state = {
+  rooms: 'bis 100 m²', base: 540, idx: 0,
+  service: 'Intensivreinigung', mult: 1.0,
+  extras: [],
+  fenster: {name:'Ohne Fensterreinigung', price:0}
+};
+// Rechner-Audit 25.10.2026: Grundpreise brutto, Extras nach Groesse gestaffelt, ueber 750 m2 nach Besichtigung
+const NFC_G = { leistung: 'Gewerbe-Sonderreinigung', art: 'Verschmutzungsgrad', staffel: { bau: [120, 200, 320, 450, 600], gastro: [90, 150, 240, 340, 450] } };
+function fmt(n) { var p = n.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1]; }
+function besichtigung() { return state.idx > 4; }
+function grundBrutto() { return Math.round(state.base * state.mult); }
+function extraPreis(e) {
+  if (NFC_G.staffel[e.id]) return NFC_G.staffel[e.id][Math.min(state.idx, 4)];
+  if (e.id === 'express') return Math.max(150, Math.round(grundBrutto() * 0.2));
+  return e.price;
+}
+function calcBrutto() { return grundBrutto() + state.extras.reduce((s, e) => s + extraPreis(e), 0) + state.fenster.price; }
+function calcNetto() { return calcBrutto() / 1.19; }
+
+function updateBreakdown() {
+  document.querySelectorAll('#bk-extras .bk-extra').forEach(function(x){
+    var e = { id: x.dataset.extraId, price: parseFloat(x.dataset.extraPrice) };
+    if (NFC_G.staffel[e.id] || e.id === 'express') x.querySelector('.bk-extra-price').textContent = '+' + extraPreis(e) + ' EUR';
+  });
+  const el = document.getElementById('bk-breakdown');
+  if (besichtigung()) {
+    el.innerHTML = `<div class="bk-breakdown-line"><span>Über 750 m²</span><span>Festpreis nach Besichtigung</span></div>`;
+    document.getElementById('bk-price').textContent = 'nach Besichtigung';
+    document.querySelector('.bk-price-unit').style.visibility = 'hidden'; // bk-unit-aus
+    return;
+  }
+  document.querySelector('.bk-price-unit').style.visibility = '';
+  let lines = `<div class="bk-breakdown-line"><span>Grundpreis (${state.rooms}, ${state.service})</span><span>${fmt(grundBrutto())} EUR</span></div>`;
+  state.extras.forEach(e => { lines += `<div class="bk-breakdown-line"><span>${e.name}</span><span>+${fmt(extraPreis(e))} EUR</span></div>`; });
+  if (state.fenster.price > 0) lines += `<div class="bk-breakdown-line"><span>${state.fenster.name}</span><span>+${fmt(state.fenster.price)} EUR</span></div>`;
+  lines += `<div class="bk-breakdown-line total"><span>Gesamt inkl. MwSt.</span><span>${fmt(calcBrutto())} EUR</span></div>`;
+  lines += `<div class="bk-breakdown-line"><span>entspricht netto</span><span>${fmt(calcNetto())} EUR</span></div>`;
+  el.innerHTML = lines;
+  document.getElementById('bk-price').textContent = fmt(calcBrutto());
+}
+
+function anfrageText() {
+  const extras = state.extras.length ? state.extras.map(e => e.name).join(', ') : 'Keine';
+  return 'Größe: ' + state.rooms + '\n' +
+    NFC_G.art + ': ' + state.service + '\n' +
+    'Extras: ' + extras + '\n' +
+    'Fensterreinigung: ' + state.fenster.name + '\n' +
+    'Richtpreis: ' + (besichtigung() ? 'nach Besichtigung' : fmt(calcBrutto()) + ' EUR inkl. MwSt. (' + fmt(calcNetto()) + ' EUR netto)');
+}
+function buildWAMsg() {
+  return encodeURIComponent(
+    `Hallo, ich möchte ein Angebot für eine ${NFC_G.leistung} in Berlin anfragen.\n` +
+    anfrageText() + '\n' +
+    `Fotos schicke ich mit. Welchen Termin können Sie mir anbieten?`
+  );
+}
+function updateWA() {
+  document.getElementById('bk-wa-btn').href = `https://wa.me/4917622844636?text=${buildWAMsg()}`;
+}
+
+(function(){
+  var emBtn = document.getElementById('bk-email-btn');
+  if(!emBtn) return;
+  emBtn.addEventListener('click', function(){
+    var msg = document.getElementById('cf-msg');
+    if(msg){
+      var alt = msg.value.replace(/Angebot aus dem Preisrechner:[\s\S]*?Richtpreis[^\n]*(\n|$)/, '').trim();
+      msg.value = 'Angebot aus dem Preisrechner:\n' + anfrageText() + (alt ? '\n\n' + alt : '');
+    }
+    var art = document.getElementById('cf-art');
+    if(art){
+      var ziel = NFC_G.leistung === 'Gewerbe-Sonderreinigung' ? state.service : (state.idx === 0 ? 'bis 100 m²' : (state.idx === 1 ? '100 bis 200 m²' : 'über 200 m²'));
+      for(var i=0;i<art.options.length;i++){ if(art.options[i].text===ziel){ art.selectedIndex=i; break; } }
+    }
+    var size = document.getElementById('cf-size');
+    if(size){ for(var j=0;j<size.options.length;j++){ if(size.options[j].text===state.rooms){ size.selectedIndex=j; break; } } }
+  });
+})();
+
+document.querySelectorAll('#bk-rooms .bk-room').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('#bk-rooms .bk-room').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel');
+    state.rooms = el.dataset.rooms;
+    state.base = parseInt(el.dataset.base);
+    state.idx = el.dataset.besichtigung ? 5 : Array.prototype.indexOf.call(document.querySelectorAll('#bk-rooms .bk-room'), el);
+    updateBreakdown(); updateWA();
+  });
+});
+document.querySelectorAll('#bk-services .bk-svc').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('#bk-services .bk-svc').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel');
+    state.service = el.dataset.svc;
+    state.mult = parseFloat(el.dataset.mult);
+    updateBreakdown(); updateWA();
+  });
+});
+document.querySelectorAll('#bk-extras .bk-extra').forEach(el => {
+  el.addEventListener('click', () => {
+    el.classList.toggle('sel');
+    const check = el.querySelector('.bk-extra-check');
+    const id = el.dataset.extraId;
+    const price = parseFloat(el.dataset.extraPrice);
+    const name = el.querySelector('.bk-extra-name').textContent;
+    if(el.classList.contains('sel')) {
+      check.textContent = '✓';
+      state.extras.push({id, name, price});
+    } else {
+      check.textContent = '';
+      state.extras = state.extras.filter(e => e.id !== id);
+    }
+    updateBreakdown(); updateWA();
+  });
+});
+document.querySelectorAll('#bk-fenster .bk-fenster-opt').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('#bk-fenster .bk-fenster-opt').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel');
+    state.fenster = {name: el.dataset.fenName, price: parseInt(el.dataset.fenPrice)};
+    updateBreakdown(); updateWA();
+  });
+});
+
+updateBreakdown(); updateWA();
+</script>
+<script>(function(){function f(){document.querySelectorAll('.db-large').forEach(function(e){if(window.innerWidth>600){e.style.transform='';e.style.width='';e.style.marginLeft='';e.style.marginBottom='';e.style.zoom='';return;}e.style.zoom='';e.style.transform='none';e.style.marginLeft='';e.style.marginBottom='';e.style.width='860px';var h=e.offsetHeight;var a=e.parentElement.clientWidth;var s=Math.min((a-24)/860,1);e.style.transformOrigin='top left';e.style.transform='scale('+s.toFixed(4)+')';e.style.marginLeft=Math.max(0,(a-860*s)/2).toFixed(1)+'px';e.style.marginBottom=(-(h*(1-s))).toFixed(1)+'px';});}window.addEventListener('load',f);window.addEventListener('resize',f);setTimeout(f,300);setTimeout(f,900);})();</script>
+<script>/* auditfix klick-events 25.10.2026 */document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';var ev=h.indexOf('wa.me')>-1?'whatsapp_klick':(h.indexOf('tel:')===0?'anruf_klick':(h.indexOf('mailto:')===0?'email_klick':null));if(ev){(window.dataLayer=window.dataLayer||[]).push({event:ev,link_seite:location.pathname});}},true);</script>
+</div><script>(function(){
+  var P=window.parent,F=window.frameElement,K=document.querySelector('body>.booking-card');if(!F)return;
+  document.querySelectorAll('[data-kunde]').forEach(function(b){var w=b.closest('.bk-services');if(w&&w.parentNode.parentNode===K.querySelector('.bk-body'))w.parentNode.classList.add('nfc-kunde-aus')});
+  if(location.hash==='#gewerbe'){var g=document.querySelector('[data-kunde="gewerbe"]');if(g)g.click()}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)!=='#')return;
+    e.preventDefault();
+    if(h==='#anfrage'){var m=document.getElementById('cf-msg');P.nfcAnfrage&&P.nfcAnfrage(F,m?m.value:'')}
+    else if(h.length>1)P.location.href='/gewerbe-sonderreinigung-berlin/'+h;
+  });
+  function hoch(){F.style.height=Math.ceil(K.getBoundingClientRect().height)+'px'}
+  new ResizeObserver(hoch).observe(K);hoch();
+  F.setAttribute('data-fertig','1');P.nfcRechnerFertig&&P.nfcRechnerFertig(F);
+})();</script></body></html>

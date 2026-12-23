@@ -1,0 +1,919 @@
+<!doctype html><html lang="de" class="js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Preisrechner</title><base target="_parent"><script>try{window.dataLayer=parent.dataLayer=parent.dataLayer||[]}catch(e){window.dataLayer=[]}</script><style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#06101f;--ink2:#0a1628;--ink3:#0f1e34;
+  --c:#06b6d4;--cs:rgba(6,182,212,.15);
+  --white:#f0f9ff;--tx:#cbd5e1;--mt:#94a3b8;
+  --bd:rgba(255,255,255,.07);
+  --green:#10b981;--yellow:#f59e0b;--red:#ef4444;
+  --sh:0 40px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04);--r:14px
+}
+body{background:var(--ink);color:var(--white);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;backdrop-filter:blur(24px);border-bottom:1px solid transparent;padding:0 48px;transition:all .3s}
+nav.stuck{background:rgba(4,12,24,.97);border-bottom-color:var(--bd)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:110px}
+.nav-logo{display:flex;align-items:center;gap:11px}
+.nav-logo img{height:100px;width:auto;display:block}
+.nav-logo-text{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:var(--tx);font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{padding:9px 20px!important;background:var(--c)!important;color:#000!important;border-radius:8px!important;font-weight:700!important}
+.nav-cta:hover{background:#22d3ee!important}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;background:none;border:0;cursor:pointer;padding:10px;z-index:60}.nav-toggle span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:.25s}.nav-toggle.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}.nav-toggle.active span:nth-child(2){opacity:0}.nav-toggle.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}@media(max-width:768px){nav{padding:0 18px}.nav-inner{height:84px}.nav-logo-text{font-size:16px;white-space:nowrap}.nav-toggle{display:flex}.nav-links{position:fixed;top:0;right:0;height:100dvh;width:min(82vw,330px);background:rgba(4,12,24,.98);border-left:1px solid var(--bd);flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:96px 26px 32px;transform:translateX(100%);transition:transform .3s ease;z-index:55;overflow-y:auto}.nav-links.open{transform:translateX(0)}.nav-links li{width:100%}.nav-links a{display:block;width:100%;padding:13px 0;font-size:16px}.nav-cta{width:100%;justify-content:center;margin-top:10px;padding:13px 20px!important}}
+/* BUTTONS */
+.btn-primary{padding:13px 26px;background:var(--c);color:#000;font-weight:700;font-size:14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-primary:hover{background:#22d3ee;transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.3)}
+.btn-ghost{padding:13px 26px;background:transparent;color:var(--white);font-weight:600;font-size:14px;border:1px solid var(--bd);border-radius:10px;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+/* HERO */
+.hero{padding:130px 48px 70px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:48px;padding:100px 24px 50px}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);border-radius:100px;font-size:11px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:1px;margin-bottom:26px}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--c);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:900;line-height:1.07;letter-spacing:-2.5px;margin-bottom:20px}
+.hero h1 .accent{color:var(--c)}
+.hero-sub{font-size:16px;color:var(--tx);line-height:1.75;margin-bottom:36px;max-width:460px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+/* HERO MINI DASHBOARD */
+.hero-right{position:relative}
+.dash-glow{position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(6,182,212,.22),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none}
+/* TRUST BAR */
+/* SEO INTRO */
+.section-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--c);margin-bottom:12px}
+.seo-section{padding:80px 48px;text-align:center}
+.seo-section h2{font-size:clamp(28px,3.5vw,42px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px}
+.seo-section p{font-size:16px;color:var(--tx);line-height:1.75;max-width:560px;margin:0 auto}
+/* STATS */
+.stats-section{padding:80px 48px;text-align:center}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:900px;margin:48px auto 0;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-item{padding:40px 28px;background:var(--ink2)}
+.stat-item:not(:last-child){border-right:1px solid var(--bd)}
+@media(max-width:700px){.stat-item:nth-child(2){border-right:none}.stat-item:nth-child(1),.stat-item:nth-child(2){border-bottom:1px solid var(--bd)}}
+.stat-big{font-size:clamp(36px,5vw,54px);font-weight:900;letter-spacing:-2px;display:block;line-height:1}
+.stat-big .a{color:var(--c)}
+.stat-lbl{font-size:13px;color:var(--mt);margin-top:8px}
+.stat-desc{font-size:11px;color:var(--tx);margin-top:4px}
+/* PAIN SOLUTION */
+.problem-section{padding:80px 48px;background:var(--ink2)}
+.pv-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media(max-width:700px){.pv-inner{grid-template-columns:1fr;gap:40px}}
+.pv-list{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.pv-list li{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:10px;font-size:14px;color:var(--tx)}
+.pv-list li.bad{background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.14)}
+.pv-list li.good{background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.14)}
+.pv-icon{font-size:13px;flex-shrink:0;margin-top:2px;font-weight:700}
+.icon-bad{color:var(--red)}
+.icon-good{color:var(--green)}
+/* SERVICES */
+.services-section{padding:80px 48px}
+.services-inner{max-width:1100px;margin:0 auto}
+.services-inner h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:10px;text-align:center}
+.services-inner .section-sub{font-size:16px;color:var(--tx);text-align:center;margin-bottom:44px}
+/* EINSATZGEBIETE */
+.areas-section{padding:80px 48px;border-top:1px solid var(--bd)}
+.areas-inner{max-width:1100px;margin:0 auto;text-align:center}
+.areas-inner h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px}
+.areas-sub{font-size:14px;color:var(--mt);line-height:1.7;max-width:640px;margin:0 auto 36px}
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+@media(max-width:700px){.areas-grid{grid-template-columns:1fr}.areas-section{padding:60px 24px}}
+.area-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;background:var(--ink2);border:1px solid var(--bd);border-radius:12px;font-size:14px;font-weight:600;color:var(--white);transition:all .2s}
+.area-link span{color:var(--c);font-size:18px;transition:transform .2s}
+.area-link:hover{border-color:rgba(6,182,212,.3);background:var(--ink3);transform:translateY(-2px)}
+.area-link:hover span{transform:translateX(3px)}
+.areas-note{font-size:13px;color:var(--mt);margin-top:28px}
+.areas-note a{color:var(--c);font-weight:600}
+/* STEPS / ABLAUF */
+.steps{background:var(--ink2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:80px 48px}
+.steps-inner{max-width:1100px;margin:0 auto}
+.steps-title{font-size:clamp(22px,3vw,36px);font-weight:800;text-align:center;margin-bottom:56px;letter-spacing:-.5px}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;--line-w:0%;--line-tr:width 0.7s ease}
+.steps-grid::before{content:'';position:absolute;top:26px;left:12%;right:12%;height:2px;background:rgba(6,182,212,.15);border-radius:2px}
+.steps-grid::after{content:'';position:absolute;top:26px;left:12%;height:2px;width:var(--line-w);max-width:76%;background:var(--c);border-radius:2px;box-shadow:0 0 8px var(--c),0 0 18px rgba(6,182,212,.5);transition:var(--line-tr);z-index:1}
+.step{text-align:center;padding:0 16px;position:relative;z-index:2}
+.step-num{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,rgba(6,182,212,.4),rgba(8,145,178,.3));border:2px solid rgba(6,182,212,.3);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--c);margin:0 auto 18px;transition:all 0.5s cubic-bezier(.34,1.56,.64,1)}
+.step-title{font-size:14px;font-weight:700;margin-bottom:7px;transition:color 0.4s}
+.step-desc{font-size:13px;color:var(--mt);line-height:1.65;transition:color 0.4s}
+.step.s-active .step-num{background:linear-gradient(135deg,var(--c),#0891b2);color:#000;box-shadow:0 0 0 5px rgba(6,182,212,.2),0 0 28px rgba(6,182,212,.6);transform:scale(1.12)}
+.step.s-active .step-title{color:var(--c)}
+.step.s-active .step-desc{color:var(--tx)}
+.step.s-done .step-num{background:linear-gradient(135deg,var(--c),#0891b2);color:#000;box-shadow:0 8px 20px rgba(6,182,212,.3)}
+.step.s-done .step-title{color:var(--white)}
+@media(max-width:700px){
+  .steps{padding:60px 24px}
+  .steps-grid{grid-template-columns:1fr;gap:0;padding-left:0}
+  .steps-grid::before{top:26px;left:25px;right:auto;width:2px;height:100%;background:rgba(6,182,212,.15)}
+  .steps-grid::after{top:26px;left:25px;right:auto;width:2px;height:var(--line-w);max-width:none;transition:height 0.7s ease}
+  .step{text-align:left;display:flex;gap:18px;align-items:flex-start;padding:0 0 32px;position:relative}
+  .step-num{margin:0;flex-shrink:0}
+  .step-content{flex:1}
+  .step-title{margin-bottom:4px}
+}
+/* TESTIMONIALS */
+.testi-section{padding:80px 48px;background:var(--ink2)}
+.testi-inner{max-width:1100px;margin:0 auto}
+.testi-inner h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;text-align:center;margin-bottom:44px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.testi-grid{grid-template-columns:1fr}}
+.testi-card{background:var(--ink);border:1px solid var(--bd);border-radius:13px;padding:26px;display:flex;flex-direction:column}
+.testi-text{color:var(--tx);font-size:13px;line-height:1.75;margin-bottom:16px;flex:1}
+.testi-stars{color:var(--yellow);font-size:13px;margin-bottom:12px}
+.testi-author{font-size:13px;font-weight:700}
+.testi-role{font-size:11px;color:var(--mt);margin-top:2px}
+.testi-meta{display:flex;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.testi-meta-item{font-size:10px;color:var(--mt);letter-spacing:.01em}
+.testi-meta-item+.testi-meta-item::before{content:"·";margin:0 7px;opacity:.4}
+/* FAQ */
+.faq-section{padding:80px 48px}
+.faq-inner{max-width:780px;margin:0 auto}
+.faq-inner h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;text-align:center;margin-bottom:40px}
+.faq-item{border-bottom:1px solid var(--bd);padding:18px 0}
+.faq-q{font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--white);background:none;border:none;font-family:inherit;width:100%;text-align:left;padding:0}
+.faq-q::after{content:'+';font-size:1.4rem;color:var(--c);flex-shrink:0;transition:transform .25s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1)}
+.faq-a-inner{overflow:hidden;color:var(--tx);font-size:13px;line-height:1.8;padding-top:0;transition:padding-top .4s cubic-bezier(.4,0,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-item.open .faq-a-inner{padding-top:10px}
+/* CTA */
+.cta-section{padding:100px 48px;text-align:center;background:linear-gradient(135deg,#060d1e 0%,#0a1f3a 50%,#060d1e 100%);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,.1),transparent 70%);transform:translate(-50%,-50%);pointer-events:none}
+.cta-inner{position:relative;z-index:1}
+.cta-inner h2{font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-2px;margin-bottom:16px}
+.cta-inner p{font-size:16px;color:var(--tx);max-width:500px;margin:0 auto 30px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-checks{display:flex;gap:24px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.cta-check{font-size:13px;color:var(--mt);display:flex;align-items:center;gap:7px}
+.cta-check-icon{color:var(--green);font-weight:700}
+/* FOOTER */
+footer{background:#030810;border-top:1px solid var(--bd);padding:40px 48px}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+.footer-col h4{font-size:13px;font-weight:700;margin-bottom:13px}
+.footer-col p,.footer-col a{font-size:12px;color:var(--mt);display:block;margin-bottom:6px;transition:color .2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{max-width:1100px;margin:0 auto;border-top:1px solid var(--bd);padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:12px;color:var(--mt)}
+/* FAQ INSURANCE CALLOUT */
+.faq-ins-callout{margin-top:28px;padding:18px 20px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.22);border-radius:12px;display:flex;align-items:flex-start;gap:14px}
+.faq-ins-icon{flex-shrink:0;line-height:0;display:flex;align-items:center;align-self:flex-start;height:21px}
+.faq-ins-title{font-size:13px;font-weight:700;color:var(--green);margin-bottom:5px}
+.faq-ins-text{font-size:12px;color:var(--mt);line-height:1.7}
+.faq-ins-tags{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.faq-ins-tag{font-size:11px;color:var(--tx);display:flex;align-items:center;gap:5px}
+.faq-ins-tag::before{content:'✓';color:var(--green);font-weight:700;font-size:12px}
+/* TESTIMONIAL LOGOS */
+.testi-logo{margin-bottom:14px}
+.testi-logo svg{display:block}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+/* CONTACT SECTION */
+.contact-section{background:var(--ink2);padding:96px 24px;border-top:1px solid var(--bd)}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact-left .section-tag{margin-bottom:18px}
+.contact-left h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;margin-bottom:20px;color:#f1f5f9}
+.contact-left p{color:var(--mt);line-height:1.7;margin-bottom:32px;font-size:.97rem}
+.contact-trust{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.contact-trust-item{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--tx)}
+.contact-trust-icon{width:32px;height:32px;border-radius:8px;background:rgba(6,182,212,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c)}
+.contact-wa{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:10px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);color:#25d366;font-size:.88rem;font-weight:600;text-decoration:none;transition:background .2s}
+.contact-wa:hover{background:rgba(37,211,102,.18)}
+.contact-form-box{background:rgba(255,255,255,.04);border:1px solid rgba(6,182,212,.22);border-radius:20px;padding:40px 36px;backdrop-filter:blur(12px);box-shadow:0 0 48px rgba(6,182,212,.06),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.contact-form-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);pointer-events:none}
+.form-label-row{display:inline-flex;align-items:center;gap:6px}
+.form-label-row svg{color:var(--mt);flex-shrink:0}
+.contact-form-box h3{font-size:1.1rem;font-weight:700;color:#f1f5f9;margin-bottom:6px}
+.contact-form-box .form-sub{font-size:.83rem;color:var(--mt);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.form-group{min-width:0}
+.form-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.form-group label{font-size:.8rem;font-weight:600;color:var(--mt);text-transform:uppercase;letter-spacing:.04em}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;color:#f1f5f9;font-family:inherit;font-size:.9rem;outline:none;transition:border-color .2s,background .2s;appearance:none;-webkit-appearance:none}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.form-group select option{background:#0f1e34;color:#f1f5f9}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--c);background:rgba(6,182,212,.06)}
+.form-group textarea{resize:vertical;min-height:90px;line-height:1.5}
+.form-gdpr{display:flex;align-items:flex-start;gap:10px;margin:18px 0;cursor:pointer}
+.form-gdpr input[type=checkbox]{width:18px;height:18px;accent-color:var(--c);flex-shrink:0;margin-top:2px;cursor:pointer}
+.form-gdpr span{font-size:.78rem;color:var(--mt);line-height:1.5}
+.form-gdpr a{color:var(--c);text-decoration:none}
+.form-submit{width:100%;padding:15px 20px;background:linear-gradient(135deg,var(--c),#0891b2);color:#000;border:none;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;transition:opacity .2s,transform .1s,box-shadow .2s;letter-spacing:.02em;box-shadow:0 4px 16px rgba(6,182,212,.3)}
+.form-submit:hover{opacity:.9;box-shadow:0 8px 24px rgba(6,182,212,.3)}
+.form-submit:active{transform:scale(.98)}
+.form-submit:disabled{opacity:.5;cursor:not-allowed}
+.form-feedback{display:none;border-radius:10px;padding:14px 18px;font-size:.88rem;margin-top:16px;font-weight:500}
+.form-success{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.form-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5}
+@media(max-width:900px){
+  .contact-inner{grid-template-columns:1fr;gap:40px}
+  .contact-form-box{padding:28px 22px}
+}
+@media(max-width:560px){
+  .form-row{grid-template-columns:1fr}
+}
+
+:root{--cb:#22d3ee;--gr:#10b981;--ink4:#0e2038;--am:#f59e0b;--rd:#f43f5e}.stat-big{white-space:nowrap}.stat-big .unit{font-size:.42em;font-weight:800;letter-spacing:0;margin-left:5px}.bk-btn.bk-btn-alt{background:transparent;color:var(--white);border:1px solid rgba(6,182,212,.4);margin-top:9px}.bk-btn.bk-btn-alt:hover{background:rgba(6,182,212,.1);border-color:var(--c);box-shadow:0 8px 24px rgba(6,182,212,.3);transform:translateY(-1px)}.stagger>*{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.stagger.visible>*{opacity:1;transform:none}.stagger.visible>*:nth-child(1){transition-delay:.04s}.stagger.visible>*:nth-child(2){transition-delay:.11s}.stagger.visible>*:nth-child(3){transition-delay:.18s}.stagger.visible>*:nth-child(4){transition-delay:.25s}.stagger.visible>*:nth-child(5){transition-delay:.32s}.stagger.visible>*:nth-child(6){transition-delay:.39s}@media(prefers-reduced-motion:reduce){.reveal,.stagger>*{transition:none;opacity:1;transform:none}}
+.btn-main{padding:14px 28px;background:var(--c);color:#000;font-weight:700;font-size:14px;border:none;border-radius:10px;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-main:hover{background:var(--cb);transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.3)}
+.hero-proof{margin-top:36px;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mt)}
+.proof-icos{display:flex}
+.proof-icos span{width:28px;height:28px;border-radius:50%;background:var(--ink4);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;margin-left:-7px}
+.proof-icos span:first-child{margin-left:0}
+.proof-dot{width:3px;height:3px;border-radius:50%;background:var(--mt)}
+/* BOOKING CARD */
+.booking-card{background:var(--ink2);border-radius:var(--r);border:1px solid var(--bd);box-shadow:var(--sh);overflow:hidden}
+.bk-header{background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(8,145,178,.08));border-bottom:1px solid var(--bd);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.bk-title{font-size:13px;font-weight:800;color:var(--white);display:flex;align-items:center;gap:8px}
+.bk-sub{font-size:11px;color:var(--tx)}
+.bk-body{padding:16px 20px;display:flex;flex-direction:column;gap:13px}
+.bk-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mt);margin-bottom:6px}
+.bk-services{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+.bk-svc{border-radius:9px;padding:10px 12px;cursor:pointer;border:1px solid var(--bd);transition:all .2s;background:var(--ink3);user-select:none}
+.bk-svc.sel{border-color:var(--c);background:var(--cs)}
+.bk-svc-name{font-size:11px;font-weight:700;color:var(--white)}
+.bk-svc.sel .bk-svc-name{color:var(--c)}
+.bk-svc-hint{font-size:9px;color:var(--mt);margin-top:2px}
+.bk-rooms{display:flex;gap:5px;flex-wrap:wrap}
+.bk-room{padding:6px 12px;border-radius:100px;border:1px solid var(--bd);font-size:11px;font-weight:600;color:var(--tx);cursor:pointer;background:var(--ink3);transition:all .2s;user-select:none}
+.bk-room.sel{border-color:var(--c);color:var(--c);background:var(--cs)}
+.bk-extras{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.bk-extra{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:7px;border:1px solid var(--bd);cursor:pointer;background:var(--ink3);transition:all .2s;user-select:none}
+.bk-extra.sel{border-color:rgba(6,182,212,.4);background:var(--cs)}
+.bk-extra-check{width:13px;height:13px;border-radius:3px;border:1.5px solid var(--mt);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:8px}
+.bk-extra.sel .bk-extra-check{background:var(--c);border-color:var(--c);color:#000;font-weight:900}
+.bk-extra-name{font-size:10px;font-weight:600;color:var(--white)}
+.bk-extra.sel .bk-extra-name{color:var(--c)}
+.bk-extra-price{font-size:9px;color:var(--mt)}
+.bk-fenster{display:flex;flex-direction:column;gap:5px}
+.bk-fenster-opt{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:7px;border:1px solid var(--bd);cursor:pointer;background:var(--ink3);transition:all .2s;user-select:none}
+.bk-fenster-opt.sel{border-color:var(--c);background:var(--cs)}
+.bk-fenster-radio{width:13px;height:13px;border-radius:50%;border:2px solid var(--mt);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;position:relative}
+.bk-fenster-opt.sel .bk-fenster-radio{border-color:var(--c)}
+.bk-fenster-radio::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--c);opacity:0;transition:opacity .15s;position:absolute}
+.bk-fenster-opt.sel .bk-fenster-radio::after{opacity:1}
+.bk-fenster-label{flex:1;font-size:10px;font-weight:600;color:var(--white)}
+.bk-fenster-opt.sel .bk-fenster-label{color:var(--c)}
+.bk-fenster-price{font-size:10px;font-weight:700;color:var(--tx);flex-shrink:0}
+.bk-fenster-opt.sel .bk-fenster-price{color:var(--c)}
+.bk-price-box{background:var(--ink3);border:1px solid rgba(6,182,212,.2);border-radius:10px;padding:12px 15px}
+.bk-price-row{display:flex;align-items:flex-end;justify-content:space-between}
+.bk-price-lbl{font-size:9px;color:var(--mt);margin-bottom:2px}
+.bk-price-val{font-size:26px;font-weight:900;color:var(--white);letter-spacing:-1px;line-height:1}
+.bk-price-unit{font-size:9px;color:var(--mt);margin-top:3px}
+.bk-breakdown{margin-top:7px;padding-top:7px;border-top:1px solid var(--bd);font-size:9px;color:var(--mt);display:flex;flex-direction:column;gap:2px}
+.bk-breakdown-line{display:flex;justify-content:space-between}
+.bk-breakdown-line.total{color:var(--tx);font-weight:700;margin-top:3px;padding-top:3px;border-top:1px solid var(--bd)}
+.bk-kaution{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--gr);font-weight:600}
+.bk-btn{background:#25d366;color:#06101f;border:none;border-radius:9px;padding:12px 16px;font-size:13px;font-weight:800;cursor:pointer;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:7px;row-gap:1px;transition:all .2s;text-decoration:none}
+.bk-btn:hover{background:#22c55e;transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.bk-btn svg{flex-shrink:0}
+.bk-btn-main{line-height:1.1}
+.bk-btn-sub{flex-basis:100%;text-align:center;font-size:9px;font-weight:500;opacity:.85}
+@media(max-width:600px){
+.bk-label{font-size:11px}
+.bk-svc-hint{font-size:12px}
+.bk-extra-name{font-size:12px}
+.bk-extra-price{font-size:12px}
+.bk-room{font-size:12px}
+.bk-price-lbl{font-size:11px}
+.bk-price-unit{font-size:11px}
+.bk-btn-sub{font-size:11px}
+.bk-breakdown{font-size:12px}
+.bk-kaution{font-size:11px}
+}
+/* == Wintergarten-Sektionen v4 19.08.2026 == */
+.wg-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+@media(max-width:760px){.wg-packs{grid-template-columns:1fr}}
+.wg-pack{position:relative;background:var(--ink2);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.wg-pack-hot{border-color:rgba(6,182,212,.45);background:linear-gradient(180deg,rgba(6,182,212,.07),var(--ink2) 55%)}
+.wg-pack-badge{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#000;background:var(--c);border-radius:99px;padding:4px 10px;margin-bottom:10px}
+.wg-pack-name{font-size:15px;font-weight:800;margin-bottom:2px}
+.wg-pack-lead{font-size:13px;color:var(--mt);margin-bottom:14px}
+.wg-pack-lead b{font-size:24px;color:var(--white);font-weight:900;letter-spacing:-.5px}
+.wg-pack-rows{display:flex;flex-direction:column}
+.wg-pack-rows>div{display:flex;justify-content:space-between;font-size:13px;color:var(--tx);padding:7px 0;border-top:1px solid var(--bd)}
+.wg-pack-rows>div>span:last-child{font-weight:800;color:var(--white)}
+/* Inklusiv-Chips statt Checklisten-Box */
+.wg-inkl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.wg-chip{font-size:12.5px;color:var(--tx);border:1px solid var(--bd);background:var(--ink2);border-radius:99px;padding:7px 14px;white-space:nowrap}
+.wg-extras{font-size:12.5px;color:var(--mt);margin-top:14px;text-align:center}
+/* Duo-Karten */
+.wg-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+@media(max-width:680px){.wg-duo{grid-template-columns:1fr}}
+.wg-duo-card{display:block;background:var(--ink2);border:1px solid rgba(6,182,212,.25);border-radius:14px;padding:18px 20px;color:inherit;transition:border-color .2s,transform .2s}
+a.wg-duo-card:hover{border-color:rgba(6,182,212,.6);transform:translateY(-2px)}
+.wg-duo-green{border-color:rgba(16,185,129,.3)}
+.wg-duo-tag{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--c);margin-bottom:8px}
+.wg-tag-green{color:var(--green)}
+.wg-duo-card p{font-size:13px;color:var(--tx);line-height:1.65;margin:0}
+.wg-duo-link{display:inline-block;font-size:12.5px;font-weight:700;color:var(--c);margin-top:10px}
+/* Sicherheits-Items statt Karten-Friedhof */
+.g-item{display:flex;gap:14px;text-align:left;align-items:flex-start}
+.g-item .g-ico{margin-bottom:0;flex-shrink:0}
+.g-item h3{font-size:15px;font-weight:800;margin:0 0 4px}
+.g-item p{font-size:12.5px;color:var(--mt);line-height:1.55;margin:0}
+.garantie-grid{gap:26px 22px}
+@media(max-width:900px){.garantie-grid{grid-template-columns:1fr 1fr;gap:20px 18px}}
+@media(max-width:600px){.garantie-grid{grid-template-columns:1fr}}
+@media(min-width:560px){.abo-wrap ul{display:grid!important;grid-template-columns:1fr 1fr;gap:7px 18px!important}}
+/* == Wintergarten-Typo 19.08.2026 (linksbuendige Lesespalte) == */
+.seo-section{text-align:left}
+.seo-section>.section-tag,.seo-section>h2,.seo-section>p{max-width:760px;margin-left:auto;margin-right:auto;display:block}
+.seo-section h2{margin-bottom:18px}
+.seo-section p{max-width:680px;margin-top:0;margin-bottom:18px;text-align:left}
+
+/* == auditfix formular 25.10.2026 == */
+@media(max-width:900px){.contact-inner{grid-template-columns:minmax(0,1fr)}.contact-left,.contact-right{min-width:0}.contact-trust-item{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:768px){.form-group input,.form-group select,.form-group textarea{font-size:16px}}
+#contactForm input,#contactForm select,#contactForm textarea{scroll-margin-top:110px}
+
+/* == auditfix technik 25.10.2026 == */
+.nav-logo{flex-shrink:0}.nav-logo-text{white-space:nowrap}
+@media(min-width:769px) and (max-width:1280px){.nav-links{gap:14px}.nav-links a{font-size:13px}.nav-logo-text{font-size:18px}.nav-logo img{height:64px;width:auto}.nav-links a.nav-cta{font-size:0!important;gap:0!important;padding:10px!important}.nav-links a.nav-cta svg{width:18px;height:18px}}
+@media(min-width:769px) and (max-width:1000px){nav{padding-left:20px!important;padding-right:20px!important}.nav-logo img{height:52px;width:auto}.nav-logo-text{font-size:16px}.nav-links{gap:10px}.nav-links a{font-size:12.5px}.nav-links li:nth-last-child(2){display:none}}
+@media(max-width:360px){.nav-logo{min-width:0;overflow:hidden}.nav-logo-text{font-size:15px}.nav-logo img{height:34px;width:auto}.nav-inner{padding:0 12px;gap:8px}.nav-toggle{flex:none}.hero,.hero-top,.hero-rest{padding-left:16px;padding-right:16px}.hero h1{font-size:clamp(28px,9vw,40px);overflow-wrap:anywhere;hyphens:auto}.hero-badge{white-space:normal}.hero>*{min-width:0}}
+footer .footer-col a{padding-top:5px;padding-bottom:5px}
+.faq-q{min-height:48px}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:#fff;color:#06101f;padding:10px 16px;border-radius:8px;font-weight:700}.skip-link:focus{left:8px}
+.aip-scroll:focus{outline:2px solid var(--c);outline-offset:2px}
+/* nfc-rechner2510 */
+.bk-lage{display:flex;gap:6px;flex-wrap:wrap}
+.bk-lage-btn{min-height:44px;padding:8px 14px;border-radius:100px;border:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--tx);cursor:pointer;background:var(--ink3);font-family:inherit}
+.bk-lage-btn[aria-pressed="true"]{border-color:var(--c);color:var(--c);background:var(--cs)}
+.bk-lage-btn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.bk-hinweis{font-size:10px;color:var(--mt);line-height:1.45;margin-top:6px}
+.bk-hinweis a{color:var(--c)}
+.bk-cnt-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--c);font-size:20px;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.bk-cnt-btn:focus-visible,.bk-cnt-in:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.bk-cnt-in{width:46px;height:44px;text-align:center;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx);font-size:16px;font-weight:700;-moz-appearance:textfield;appearance:textfield}
+.bk-cnt-in::-webkit-outer-spin-button,.bk-cnt-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+</style><style>html{overflow-x:clip}@media(max-width:600px){nav,.stats-section,.dashboard-section,.services-section,.areas-section,.testi-section,.faq-section,.problem-section,.seo-section,.cta-section,.contact-section,footer{padding-left:18px!important;padding-right:18px!important}}</style><style>@media(max-width:600px){.steps-grid::before,.steps-grid::after{display:none}.steps-grid .step-num{position:relative;z-index:2}.steps-grid .step:not(:last-child)::before{content:'';position:absolute;left:25px;top:26px;height:100%;width:2px;background:rgba(6,182,212,.2);z-index:1}}</style><style>@media(max-width:600px){.hero-badge{align-items:center;letter-spacing:.4px;font-size:10px}.badge-dot{flex-shrink:0}}</style><style>
+.bk-counthelp{font-size:10px;color:var(--mt);margin-top:6px}
+.bk-counthelp a{color:var(--gr);font-weight:700;text-decoration:underline;cursor:pointer}
+.bk-person{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px}
+.bk-person-ava{width:38px;height:38px;border-radius:50%;background:var(--gr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.bk-person-name{font-size:12px;font-weight:700}
+.bk-person-sub{font-size:11px;color:var(--mt)}
+.bk-person-sub a{color:var(--gr);font-weight:700}
+.bk-effektiv{margin-top:8px;font-size:10.5px;color:var(--gr);font-weight:600;line-height:1.4}
+.garantie-section{padding:80px 48px}
+.garantie-wrap{max-width:1100px;margin:0 auto;text-align:center}
+.garantie-wrap h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.5px;margin-bottom:34px}
+.garantie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.garantie-card{background:var(--ink2);border:1px solid var(--bd);border-radius:16px;padding:24px}
+.g-ico{width:40px;height:40px;border-radius:12px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.18);color:var(--c);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;margin-bottom:12px}
+.garantie-card h3{font-size:15.5px;font-weight:800;margin-bottom:6px}
+.garantie-card p{font-size:13px;color:var(--mt);line-height:1.55}
+@media(max-width:768px){.garantie-grid{grid-template-columns:1fr}}
+.abo-section{padding:60px 24px}
+.abo-wrap{max-width:760px;margin:0 auto;text-align:center}
+.abo-wrap h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-1px}
+.abo-sub{font-size:13.5px;color:var(--mt);margin:8px 0 20px}
+.abo-table{border:1px solid var(--bd);border-radius:16px;overflow:hidden;text-align:left}
+.abo-row{display:grid;grid-template-columns:1fr 1fr 1.4fr;padding:11px 18px;font-size:13.5px;border-bottom:1px solid var(--bd)}
+.abo-row:last-child{border-bottom:none}
+.abo-row span:last-child{color:var(--gr);font-weight:800}
+.abo-head{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mt);font-weight:700}
+.abo-head span:last-child{color:var(--mt)}
+.wg-row{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.1fr;gap:6px;padding:11px 16px;font-size:13px;border-bottom:1px solid var(--bd);align-items:center}
+.wg-row:last-child{border-bottom:none}
+.wg-row span:not(:first-child){text-align:right}
+.wg-row.wg-head{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mt);font-weight:700}
+.wg-row .wg-price{color:var(--gr);font-weight:800}
+@media(max-width:600px){.wg-row{font-size:11.5px;padding:10px 10px;gap:4px}.wg-row.wg-head{font-size:9px}}
+.recent-band{max-width:1100px;margin:0 auto;padding:14px 24px;font-size:12.5px;color:var(--mt);border-top:1px solid var(--bd)}
+.recent-band strong{color:inherit;font-weight:700}
+.recent-kw{opacity:.7}
+.sticky-cta{display:none}
+@media(max-width:768px){
+  body{padding-bottom:66px}
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#070e1c;border-top:1px solid rgba(245,158,11,.35);box-shadow:0 -6px 24px rgba(0,0,0,.45)}
+  .sc-price{flex:1;line-height:1.1}
+  .sc-price span{display:block;font-size:9px;color:rgba(255,255,255,.6);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .sc-price strong{font-size:18px;font-weight:800;color:#fff}
+  .sc-btn{padding:11px 14px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap}
+  .sc-call{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+  .sc-wa{background:var(--gr);color:#fff}
+}
+/* == Textlinks sichtbar 19.08.2026 == */
+.seo-section p a{color:var(--c);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:opacity .2s}
+.seo-section p a:hover{opacity:.75}
+/* == Vorher-Nachher-Slider 21.08.2026 == */
+.ba-section{padding:24px 24px 60px}
+.ba-wrap{max-width:760px;margin:0 auto;text-align:center}
+.ba-wrap h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-1px}
+.ba-sub{font-size:13.5px;color:var(--mt);margin:6px 0 18px}
+.ba-slider{position:relative;width:100%;max-width:430px;margin:18px auto 0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--bd)}
+.ba-img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ba-after{background:#eaf3fb}
+.ba-img-el{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-before{background:#cfc9ba;clip-path:inset(0 23% 0 0)}
+.ba-tag{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:99px}
+.ba-tag-r{left:auto;right:14px}
+.ba-slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba-handle{position:absolute;top:0;bottom:0;left:77%;width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.35);z-index:2;pointer-events:none}
+.ba-handle::after{content:"\25C2 \25B8";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:99px;padding:6px 9px;font-size:11px;color:#333;white-space:nowrap}
+/* == ai-seo meta 22.08.2026 == */
+.ai-meta{max-width:1100px;margin:0 auto;padding:26px 24px 34px;border-top:1px solid var(--bd,rgba(255,255,255,.07))}
+.ai-meta p{margin:0;font-size:12.5px;line-height:1.75;color:var(--mt,#94a3b8)}
+.ai-meta strong{color:var(--tx,#cbd5e1);font-weight:600}
+.ai-meta a{color:inherit;text-decoration:underline}
+/* mobile-compact */
+@media(max-width:600px){
+.seo-section,.services-section,.testi-section,.faq-section,.areas-section,.stats-section,.problem-section,.guarantee-section,.garantie-section,.turnus-section,.technik-section,.price-section,.lt-section,.bezirk-glas-section{padding-top:48px;padding-bottom:48px}
+.cta-section,.dashboard-section,.included-section,.local-section{padding-top:56px;padding-bottom:56px}
+.aip-section,.abo-section{padding-top:40px;padding-bottom:40px}
+.hero{padding-bottom:32px}
+.stats-grid{margin-top:24px}
+}
+@media(max-width:420px){.hero h1{font-size:32px;letter-spacing:-1.8px}}
+@media(max-width:480px){.bk-extras{grid-template-columns:1fr}}
+</style><style>/* nfc-foto */.nfc-foto{max-width:420px;margin:28px auto 8px;text-align:center}.nfc-foto img{width:100%;height:auto;border-radius:14px;border:1px solid var(--bd);display:block}.nfc-foto figcaption{font-size:13.5px;color:var(--mt);line-height:1.55;margin-top:10px}</style><style>/* ads:herosplit, Reihenfolge im Hero. Desktop unveraendert, mobil Rechner nach oben */
+.hero{grid-template-areas:"top calc" "rest calc";row-gap:0}
+.hero-top{grid-area:top}
+.hero-rest{grid-area:rest}
+.hero-right{grid-area:calc}
+.hero-top .hero-sub{margin-bottom:20px}
+@media(max-width:900px){.hero{grid-template-areas:"top" "calc" "rest";grid-template-columns:1fr;row-gap:28px;column-gap:0}}
+</style><style>/* glas-aussen:n100 Hero-Leerraum Desktop (Audit N100) */@media(min-width:901px){.hero{grid-template-rows:auto 1fr}.hero-top{align-self:end}.hero-rest{align-self:start}}</style><style>/* nfc-einsaetze */.einsatz-section{padding:8px 24px 56px}.einsatz-wrap{max-width:760px;margin:0 auto;text-align:center}.einsatz-wrap h2{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-1px;margin:0 0 8px}.einsatz-sub{font-size:13.5px;color:var(--mt);margin:0 0 18px}.nfc-carousel{position:relative;max-width:430px;margin:0 auto;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--bd);background:#0b1220}.nfc-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease}.nfc-carousel img.on{opacity:1}.nfc-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;z-index:2}.nfc-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);border:0;padding:0;cursor:pointer}.nfc-dot.on{background:#fff}@media(prefers-reduced-motion:reduce){.nfc-carousel img{transition:none}}</style><style>.section-tag{display:table;margin-left:auto;margin-right:auto;text-align:center}.section-tag+h2{text-align:center}.section-tag+h2+p{text-align:center}.local-obj-title,.srv-group-label{text-align:center}</style><style>html:not(.js) .reveal{opacity:1;transform:none}
+h1,h2,.steps-title,.ba-sub{text-wrap:balance}
+section h2,.steps-title{line-height:1.15}
+.testi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.testi-logo svg{max-width:100%;height:auto}
+.bk-breakdown-line{gap:12px}
+.bk-breakdown-line>:first-child{min-width:0;overflow-wrap:break-word}
+.bk-breakdown-line>:last-child:not(:first-child){white-space:nowrap;flex-shrink:0;text-align:right}
+.bk-price-val{white-space:nowrap}
+.bk-btn-main{text-align:center}
+table.aip-table caption{padding:2px 10px 10px}
+.services-inner>.reveal:has(+ *)>h2:last-child,.services-inner>.srv-head:has(+ *)>h2:last-child,.services-inner>h2:has(+ .srv-grid){margin-bottom:44px}
+.services-inner>.reveal:has(+ *)>.section-sub:last-child{margin-bottom:44px!important}
+.seo-section>p+p{margin-top:16px}
+.ba-section{padding:24px 24px 60px}
+.ba-wrap{margin-left:auto;margin-right:auto}
+.abo-row{column-gap:12px}
+.problem-section .section-tag+h3{text-align:center}
+.form-row{align-items:end}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.pv-list li{text-align:left}
+.garantie-section .def-lead>strong:only-child,.abo-section .def-lead>strong:only-child,.steps-inner .def-lead>strong:only-child{font-weight:400;color:var(--tx)!important}
+@media(max-width:900px){.testi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.testi-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:701px){.pv-inner{row-gap:0}.pv-inner>.reveal{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}.pv-inner .pv-list{align-self:start}}
+@media(min-width:701px) and (max-width:900px){.db-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){.db-features{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:768px){.nav-toggle{flex:none}.faq-a-inner,.testi-text,.srv-card p,.srv-card ul li,.step-desc,.db-feat-desc{font-size:15px}}
+@media(min-width:361px) and (max-width:768px){.nav-logo img{height:100px;width:auto}}
+@media(min-width:361px) and (max-width:400px){.nav-logo{gap:2px}.nav-logo-text{font-size:16.5px}}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garantie-section,.abo-section,.bz-section,.ba-section{padding-left:18px;padding-right:18px}}
+@media(max-width:640px){table.aip-table caption{max-width:calc(100vw - 50px)}}
+@media(max-width:560px){.form-row{gap:0}}
+@media(max-width:480px){.abo-row th{font-size:10px;letter-spacing:.2px}.bk-btn-main{max-width:calc(100% - 28px)}.bk-header{gap:8px}.bk-header>:last-child{white-space:nowrap;flex-shrink:0}}
+@media(max-width:400px){.bk-incl{text-align:left}}
+@media(max-width:360px){.hero h1{font-size:26px;letter-spacing:-1px;overflow-wrap:break-word;hyphens:manual}.stat-item{padding:28px 10px}.stat-big{font-size:32px}.stat-lbl,.stat-desc{overflow-wrap:anywhere;hyphens:auto}.dash-inner{height:auto;min-height:330px}.bk-svc{padding:9px 8px}.bk-svc-hint{overflow-wrap:break-word;hyphens:auto}.bk-price-row{flex-wrap:wrap;gap:8px 10px}.bk-breakdown-line{gap:8px}}
+
+@media(min-width:901px){.hero h1{font-size:min(49px,calc((100vw - 176px)/21))}}
+
+.hero-badge{letter-spacing:.2px;font-size:10.5px}
+
+.ba-tag{font-size:9px;letter-spacing:.3px;padding:4px 7px;top:12px;left:10px}.ba-tag-r{left:auto;right:6px}
+.seo-section p{text-align:center}
+
+.cky-consent-container .cky-consent-bar{background:#0a1628!important;border-color:rgba(6,182,212,.35)!important}
+.cky-consent-container .cky-notice .cky-title{color:#fff!important;font-size:15px;line-height:1.3;margin-bottom:4px}
+.cky-consent-container .cky-notice-des,.cky-consent-container .cky-notice-des p{color:#cbd5e1!important;font-size:13px;line-height:1.45}
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn{font-size:13.5px;font-weight:700;line-height:1.2;min-height:40px;padding:8px 14px;border-radius:10px;border-width:1px}
+.cky-consent-container .cky-btn-accept,.cky-consent-container .cky-btn-reject,.cky-modal .cky-btn-accept,.cky-modal .cky-btn-reject{background:#06b6d4!important;border-color:#06b6d4!important;color:#04121f!important}
+.cky-consent-container .cky-btn-customize{color:#e2e8f0!important;border-color:rgba(148,163,184,.55)!important}
+.cky-modal .cky-preference-center{background:#0a1628!important}
+.cky-modal .cky-btn-preferences{background:transparent!important;border-color:rgba(148,163,184,.55)!important;color:#e2e8f0!important}
+.cky-modal .cky-footer-shadow{background:linear-gradient(180deg,rgba(10,22,40,0) 0%,#0a1628 100%)!important}
+.cky-modal .cky-btn{border-radius:10px;font-weight:700}
+.cky-consent-container .cky-notice-content-wrapper{padding:14px 0 6px}
+.cky-consent-container .cky-notice-content-wrapper+div{padding:0 24px 8px!important}
+@media(max-width:768px){.cky-consent-container .cky-notice .cky-title,.cky-consent-container .cky-notice-des,.cky-consent-container .cky-notice-btn-wrapper{padding-left:16px;padding-right:16px}
+.cky-consent-container .cky-notice-btn-wrapper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn{width:100%;margin:0;order:0;padding:8px 6px}
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-customize{grid-column:1/-1;order:3;min-height:34px;padding:5px 6px}
+.cky-consent-container .cky-notice-content-wrapper+div{padding:0 16px 6px!important}}
+
+.bk-rooms,.bk-chips,.bk-lage{gap:7px!important}
+.bk-rooms>.bk-room,.bk-chips>.bk-chip,.bk-lage>.bk-lage-btn{flex:1 1 var(--kb,calc((100% - 14px)/3));min-width:0!important;min-height:42px!important;padding:6px 8px!important;border-radius:9px!important;font-size:13px!important;font-weight:600;line-height:1.25!important;text-align:center;align-content:center;overflow-wrap:break-word;text-wrap:balance;hyphens:none;box-sizing:border-box}
+.rk-haupt,.rk-zeit{display:flex!important;flex-wrap:wrap}
+.bk-rooms>.bk-room.sel,.bk-chips>.bk-chip[aria-pressed="true"],.bk-lage>.bk-lage-btn[aria-pressed="true"]{border-color:var(--c)!important;color:var(--c);background:var(--cs);box-shadow:inset 0 0 0 1px var(--c);font-weight:700}
+.bk-chips>.rk-genau{flex:1 1 100%}
+@media(hover:hover){.bk-rooms>.bk-room:hover,.bk-chips>.bk-chip:hover,.bk-lage>.bk-lage-btn:hover{border-color:var(--c)}}</style><script id="nfc-kacheln">document.addEventListener('DOMContentLoaded',function(){
+if(!window.ResizeObserver)return;var x=document.createElement('canvas').getContext('2d');
+function setz(w){var W=w.clientWidth;if(!W)return;var k=[].filter.call(w.children,function(e){return /(^| )bk-(room|chip|lage-btn)( |$)/.test(e.className)&&e.offsetParent}),n=k.length;if(!n)return;
+var L=0,Z=0;x.font='700 13px '+getComputedStyle(k[0]).fontFamily;k.forEach(function(e){var t=e.textContent.trim().replace(/\s+/g,' ');L=Math.max(L,x.measureText(t).width);t.split(/[ \/]/).forEach(function(q){Z=Math.max(Z,x.measureText(q).width)})});
+function passt(z){return Math.floor((W+7)/(z+20+7))}
+var m=passt(n<4?Math.max(Z,L/2+6):L),c=1,i;for(i=Math.min(n,m,6);i>1;i--){var q=n%i;if(!q||n%2&&q>=i/2){c=i;break}}
+if(c<2&&n>1&&passt(Math.max(Z,L/2+6))>1)c=2;
+w.style.setProperty('--kb','calc((100% - '+(c-1)*7+'px)/'+c+' - .5px)')}
+var ro=new ResizeObserver(function(l){l.forEach(function(x){setz(x.target)})});
+document.querySelectorAll('.bk-rooms,.bk-chips,.bk-lage').forEach(function(w){ro.observe(w);setz(w);new MutationObserver(function(){setz(w)}).observe(w,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style']})})
+});</script><style>html,body{background:transparent!important;margin:0!important;padding:0!important;overflow:hidden!important;min-height:0!important}
+body>.booking-card{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;max-width:none!important;width:100%!important;overflow:visible!important;transform:none!important;animation:none!important;opacity:1!important}
+body>.booking-card::before,body>.booking-card::after{display:none!important}
+body>.booking-card>.bk-header{display:none!important}
+body>.booking-card>.bk-body{padding:2px!important}
+.nfc-kunde-aus,#nfc-rest{display:none!important}</style></head><body><div class="booking-card" id="rechner" style="scroll-margin-top:90px">
+        <div class="bk-header">
+          <div>
+            <div class="bk-title">Preisrechner</div>
+          </div>
+          <div style="font-size:10px;color:var(--gr);font-weight:700;">✓ Unverbindlich</div>
+        </div>
+        <div class="bk-body">
+
+          <!-- Größe -->
+          <div>
+            <div class="bk-label">Größe (Grundfläche des Wintergartens)</div>
+            <div class="bk-rooms" id="bk-size">
+              <div class="bk-room sel" data-size="0">bis 12 m²</div>
+              <div class="bk-room" data-size="1">12 bis 20 m²</div>
+              <div class="bk-room" data-size="2">20 bis 30 m²</div>
+              <div class="bk-room" data-size="3">über 30 m²</div>
+            </div>
+            <div class="bk-counthelp">Die Grundfläche reicht, wir rechnen den Rest.</div>
+          </div>
+
+          <!-- Umfang -->
+          <div>
+            <div class="bk-label">Umfang</div>
+            <div class="bk-fenster" id="bk-scope">
+              <div class="bk-fenster-opt sel" data-scope="0">
+                <div class="bk-fenster-radio"></div>
+                <div class="bk-fenster-label">Seiten innen &amp; außen<div style="font-size:9px;color:var(--mt);font-weight:500">Glas, Rahmen, Falze</div></div>
+                <div class="bk-fenster-price">299 €</div>
+              </div>
+              <div class="bk-fenster-opt" data-scope="1">
+                <div class="bk-fenster-radio"></div>
+                <div class="bk-fenster-label">plus Dach außen<div style="font-size:9px;color:var(--mt);font-weight:500">unsere Empfehlung</div></div>
+                <div class="bk-fenster-price">399 €</div>
+              </div>
+              <div class="bk-fenster-opt" data-scope="2">
+                <div class="bk-fenster-radio"></div>
+                <div class="bk-fenster-label">komplett inkl. Dach innen<div style="font-size:9px;color:var(--mt);font-weight:500">alles, beidseitig</div></div>
+                <div class="bk-fenster-price">479 €</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beschattung -->
+          <div>
+            <div class="bk-label">Beschattung (Raffstores)</div>
+            <div class="bk-cnt-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--bd);border-radius:12px;background:var(--ink3)">
+              <div style="min-width:0"><div style="font-size:12px;font-weight:600;color:var(--tx)" id="bk-shades-l">Anzahl Raffstore-Elemente</div><div style="font-size:10px;color:var(--mt)">25 € je Element, beidseitig gereinigt, mehr als 12 nach Foto</div></div>
+              <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+                <button type="button" class="bk-cnt-btn" data-shade-step="-1" aria-label="Raffstores: eins weniger">&minus;</button>
+                <input type="number" class="bk-cnt-in" id="bk-shades-n" inputmode="numeric" min="0" max="12" step="1" value="0" aria-labelledby="bk-shades-l">
+                <button type="button" class="bk-cnt-btn" data-shade-step="1" aria-label="Raffstores: eins mehr">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rinne -->
+          <div>
+            <div class="bk-label">Extras (optional)</div>
+            <div class="bk-extras" id="bk-extras">
+              <div class="bk-extra" data-extra-id="rinne" data-extra-price="49">
+                <div class="bk-extra-check"></div>
+                <div class="bk-extra-txt">
+                  <div class="bk-extra-name">Dachrinne ausräumen (Laub, Moos)</div>
+                  <div class="bk-extra-price">+49 EUR</div>
+                </div>
+              </div>
+            </div>
+            <div class="bk-hinweis">Wetterschleier oder starker Algenbelag: Intensivbehandlung ab 89 EUR, Festpreis nach Foto.</div>
+          </div>
+
+          <!-- Lage -->
+          <div>
+            <div class="bk-label">Lage</div>
+            <div class="bk-services" id="bk-lage">
+              <div class="bk-svc sel" data-umland="0">
+                <div class="bk-svc-name">Berlin</div>
+                <div class="bk-svc-hint">Anfahrt inklusive</div>
+              </div>
+              <div class="bk-svc" data-umland="1">
+                <div class="bk-svc-name">Umland (Brandenburg)</div>
+                <div class="bk-svc-hint">+40 EUR Anfahrtpauschale</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preis -->
+          <div class="bk-price-box">
+            <div class="bk-price-row">
+              <div>
+                <div class="bk-price-lbl">Ihr Richtpreis</div>
+                <div class="bk-price-val" id="bk-price">299,00</div>
+                <div class="bk-price-unit" id="bk-price-unit">EUR inkl. MwSt.</div>
+              </div>
+              <div style="text-align:right">
+                <div class="bk-price-lbl">inkl.</div>
+                <div style="font-size:10px;color:var(--gr);font-weight:600">✓ Reinwasser, streifenfrei</div>
+                <div style="font-size:10px;color:var(--gr);font-weight:600;margin-top:2px">✓ Rahmen, Falze und Fensterbänke innen</div>
+                <div style="font-size:10px;color:var(--gr);font-weight:600;margin-top:2px">✓ Anfahrt und Material</div>
+              </div>
+            </div>
+            <div class="bk-breakdown" id="bk-breakdown"></div>
+            <div style="margin-top:8px;font-size:9px;color:var(--mt);line-height:1.4">Richtpreis bei normaler Verschmutzung und frei zugänglichen Flächen. Ihren verbindlichen Festpreis erhalten Sie nach einem Foto in 30 Minuten. Mit Rechnung und Überweisung sind 20 % der Arbeitskosten nach § 35a EStG absetzbar.</div>
+          </div>
+
+          <!-- WA Button -->
+          <a class="bk-btn" id="bk-wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span class="bk-btn-main">Foto senden, Festpreis in 30&nbsp;Min&nbsp;→</span>
+            <span class="bk-btn-sub">Ein Foto vom Wintergarten reicht</span>
+          </a>
+
+          <a class="bk-btn bk-btn-alt" id="bk-email-btn" href="#anfrage">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span class="bk-btn-main">Per E-Mail anfragen</span>
+            <span class="bk-btn-sub">Richtpreis wird ins Formular übernommen</span>
+          </a>
+
+          <!-- Ansprechpartner -->
+          <div class="bk-person">
+            <div class="bk-person-ava">PD</div>
+            <div>
+              <div class="bk-person-name">Ihr Ansprechpartner: Philipp De Boer</div>
+              <div class="bk-person-sub">Sie erreichen mich direkt: <a href="tel:+4917622844636">0176 2284 4636</a></div>
+            </div>
+          </div>
+
+        </div>
+      </div><div id="nfc-rest" aria-hidden="true">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a> <nav> <div class="nav-inner"> <a href="https://nautilus-facility.de/" class="nav-logo"> <span class="nav-logo-text"><span style="color:var(--c)">Nautilus</span> Facility Cleaning</span> </a> <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button> <ul class="nav-links"> <li><a href="https://nautilus-facility.de/fensterreinigung-berlin/">Fensterreinigung</a></li> <li><a href="https://nautilus-facility.de/wintergartenreinigung-berlin/">Wintergarten</a></li> <li><a href="https://nautilus-facility.de/glasdachreinigung-berlin/">Glasdach</a></li> <li><a href="https://nautilus-facility.de/solarreinigung-berlin/">Photovoltaik</a></li> <li><a href="https://nautilus-facility.de/reinigung-kosten-berlin/">Preise</a></li><li><a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20m%C3%B6chte%20eine%20Wintergartenreinigung%20in%20Berlin%20anfragen.%20Ein%20Foto%20sende%20ich%20gleich%20mit." class="nav-cta" aria-label="WhatsApp" style="display:inline-flex;align-items:center;gap:7px">WhatsApp</a></li> </ul> </div>
+</nav>
+<span id="inhalt"></span> <section> <div class="hero"> <div class="reveal hero-top"> <div class="hero-badge"><div class="badge-dot"></div>Wintergartenreinigung Berlin · Reinwasser &amp; Festpreis</div> <h1>Wintergartenreinigung in&nbsp;Berlin.<br>Glasklar,<br><span class="accent">zum Festpreis.</span></h1> <p class="hero-sub">Seitenverglasung, Rahmen und Glasdach mit Reinwasser, streifenfrei, zum Festpreis vorab. Ihren Preis sehen Sie sofort im Rechner.</p> </div> <div class="reveal hero-rest"> <p class="hero-sub">Wir arbeiten mit entmineralisiertem Reinwasser und Teleskopsystem bis ca. 15 m, ohne Gerüst. Gearbeitet wird in der Regel komplett vom Boden, ohne Gewicht auf Glas und Profilen. Zahlung erst nach gemeinsamer Abnahme.</p> <div class="hero-btns"> <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20sende%20Ihnen%20gleich%20ein%20Foto%20meines%20Wintergartens%20f%C3%BCr%20einen%20Festpreis%20zur%20Reinigung." class="btn-primary" target="_blank" rel="noopener">Foto senden, Festpreis in 30 Min&nbsp;→</a> <a href="tel:+4917622844636" class="btn-ghost"> 0176 2284 4636</a> </div> </div> <div class="hero-right reveal"> <div class="dash-glow"></div> </div> </div>
+</section> <section class="ba-section reveal"> <div class="ba-wrap"> <div class="section-tag">Ergebnis</div> <h2>Der Unterschied ist sichtbar</h2> <p class="ba-sub">Glasdach eines Wintergartens in Berlin, vor und nach unserer Reinigung. Ziehen Sie den Regler und vergleichen Sie selbst.</p> <div class="ba-slider" id="ba-slider"> <div class="ba-img ba-after"><span class="ba-tag ba-tag-r">NACHHER</span></div> <div class="ba-img ba-before" id="ba-before"><span class="ba-tag">VORHER</span></div> <input type="range" min="0" max="100" value="77" id="ba-range" aria-label="Vorher-Nachher-Vergleich"> <div class="ba-handle" id="ba-handle"></div> </div> </div>
+</section>
+<section class="einsatz-section reveal"><div class="einsatz-wrap"><div class="section-tag">Aus unseren Einsätzen</div><h2>So sieht unsere Arbeit aus</h2><p class="einsatz-sub">Fotos aus unseren Aufträgen in Berlin.</p><div class="nfc-carousel" aria-label="Bilder aus unseren Einsätzen"><div class="nfc-dots"><button type="button" class="nfc-dot on" aria-label="Bild 1"></button><button type="button" class="nfc-dot" aria-label="Bild 2"></button><button type="button" class="nfc-dot" aria-label="Bild 3"></button><button type="button" class="nfc-dot" aria-label="Bild 4"></button></div></div></div></section><script>(function(){document.querySelectorAll('.nfc-carousel').forEach(function(c){var s=c.querySelectorAll('img'),d=c.querySelectorAll('.nfc-dot'),i=0,t=null;function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');}function start(){if(t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},3000)}function stop(){clearInterval(t);t=null}d.forEach(function(el,k){el.addEventListener('click',function(){stop();go(k);start()})});var x0=null;c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop()},{passive:true});c.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));}x0=null;start()},{passive:true});document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});start()});})();</script> <section class="seo-section reveal"> <div class="section-tag">Wintergartenreinigung Berlin</div> <h2>Wintergarten reinigen lassen in Berlin:<br>streifenfrei bis in die Dachspitze.</h2> <p>Nautilus Facility Cleaning reinigt Wintergärten in ganz Berlin und im Brandenburger Umland. Pollen, Wetterschleier und Grünbelag legen sich auf Dach und Seitenflächen, gerade auf Glasdächern entsteht mit der Zeit ein grauer Film, den Regen nicht löst. Wir entfernen diese Schicht mit entmineralisiertem Reinwasser, arbeiten die Profile in Handarbeit nach und nehmen auf Wunsch Beschattung und Rinnen gleich mit. Festpreis vorab, Zahlung erst nach gemeinsamer Abnahme.</p> <p style="margin-top:16px">Oft im selben Termin gebucht: <a href="https://nautilus-facility.de/fensterreinigung-berlin/">Fensterreinigung</a>, <a href="https://nautilus-facility.de/glasdachreinigung-berlin/">Glasdach- und Terrassendachreinigung</a> und <a href="https://nautilus-facility.de/solarreinigung-berlin/">Solarreinigung</a>.</p> </section> <section class="stats-section"> <div class="stats-grid reveal"> <div class="stat-item"> <span class="stat-big"><span class="counter" data-target="30">30</span><span class="a unit">Min</span></span> <div class="stat-lbl">Bis zum Festpreis-Angebot</div> <div class="stat-desc">Privatkunden, ab Ihrer Anfrage</div> </div><div class="stat-item"> <span class="stat-big"><span class="counter" data-target="15">15</span><span class="a" style="margin-left:4px">m</span></span> <div class="stat-lbl">Arbeitshöhe vom Boden</div> <div class="stat-desc">Per Reinwasser-Teleskopsystem</div> </div><div class="stat-item"> <span class="stat-big"><span class="counter" data-target="20">20</span><span class="a">+</span></span> <div class="stat-lbl">Betreute Objekte</div> <div class="stat-desc">In Berlin aktiv</div> </div><div class="stat-item"> <span class="stat-big"><span class="counter" data-target="4.9" data-decimals="1">4,9</span><span class="a" style="color:#f59e0b;margin-left:3px">★</span></span> <div class="stat-lbl">Google-Bewertung</div> <div class="stat-desc">Echte Google-Bewertungen</div> </div> </div>
+</section> <section class="seo-section reveal" id="lohnt-sich"> <div class="section-tag">Ehrliche Empfehlung</div> <h2>Wann lohnt sich die Reinigung?</h2> <p>Zweimal im Jahr ist der ideale Rhythmus: im Frühjahr nach dem Pollenflug und im Herbst, bevor das Licht knapp wird. Stehen Bäume in der Nähe, lohnt sich ein kürzerer Abstand. Der Wetterschleier aus Pollen, Staub und Grünbelag wird jedes Jahr hartnäckiger, nach der Reinigung bleibt Ihr Wintergarten dagegen deutlich länger klar.</p> <div style="max-width:640px;margin:28px auto 0;background:var(--ink2);border:1px solid rgba(6,182,212,.25);border-radius:14px;padding:24px 26px;text-align:left"> <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--c);margin-bottom:10px">Ein Wintergarten lebt vom Licht</div> <p style="font-size:14px;color:var(--tx);line-height:1.75;max-width:none;margin:0">Ein grauer Schleier auf dem Glasdach schluckt genau das, wofür Sie den Wintergarten gebaut haben: den freien Blick nach oben und die Helligkeit im Raum. Nach der Reinigung ist der Unterschied sofort sichtbar, gerade in den dunklen Monaten.</p> </div> <p style="margin-top:24px">Und genauso ehrlich: Sieht Ihr Wintergarten auf dem Foto noch sauber aus, sagen wir Ihnen das, und Sie sparen sich den Termin.</p>
+</section> <section class="abo-section reveal" id="preise"> <div class="abo-wrap"> <div class="section-tag">Festpreise</div> <h2>Wintergartenreinigung Preise und Kosten: ein Festpreis, alles drin</h2> <p class="abo-sub">Festpreis nach Größe und Umfang, brutto inkl. MwSt., Anfahrt in Berlin und Material inklusive. Im Brandenburger Umland plus 40 EUR Anfahrtpauschale. Ihren verbindlichen Festpreis erhalten Sie nach einem Foto in 30 Minuten.</p> <div class="wg-packs"> <div class="wg-pack"><div class="wg-pack-name">Seiten innen &amp; außen</div><div class="wg-pack-lead">bis 12 m² Grundfläche: <b>299&nbsp;€</b></div><div class="wg-pack-rows"><div><span>12 bis 20 m²</span><span>399 €</span></div><div><span>20 bis 30 m²</span><span>549 €</span></div></div></div> <div class="wg-pack wg-pack-hot"><div class="wg-pack-badge">Unsere Empfehlung</div><div class="wg-pack-name">Plus Dach außen</div><div class="wg-pack-lead">bis 12 m² Grundfläche: <b>399&nbsp;€</b></div><div class="wg-pack-rows"><div><span>12 bis 20 m²</span><span>549 €</span></div><div><span>20 bis 30 m²</span><span>749 €</span></div></div></div> <div class="wg-pack"><div class="wg-pack-name">Komplett inkl. Dach innen</div><div class="wg-pack-lead">bis 12 m² Grundfläche: <b>479&nbsp;€</b></div><div class="wg-pack-rows"><div><span>12 bis 20 m²</span><span>649 €</span></div><div><span>20 bis 30 m²</span><span>869 €</span></div></div></div>
+</div> <p style="font-size:13px;color:var(--mt);margin-top:14px;line-height:1.7">Anlagen ab 30 m² Grundfläche kalkulieren wir individuell. Ein Foto genügt, den verbindlichen Festpreis erhalten Sie in 30 Minuten.</p> <p style="font-size:13.5px;color:var(--tx);margin-top:12px;line-height:1.7"><strong>Grundfläche ist nicht Glasfläche.</strong> Wir rechnen nach dem Boden Ihres Wintergartens, ausmessen müssen Sie nichts. Mit Dach und allen Seiten sind 12 m² Grundfläche grob 35 m² Glas, 20 m² grob 50 m². Preise je Quadratmeter Glas wirken deshalb kleiner, landen am Ende aber im selben Bereich.</p> <div class="wg-duo"> <a class="wg-duo-card" href="https://nautilus-facility.de/glasdachreinigung-berlin/"><span class="wg-duo-tag">Nur ein Terrassendach?</span><p>Freistehende Glas- und Terrassendächer ohne Wintergarten reinigen wir ebenfalls, die Preise dafür stehen auf der eigenen Seite.</p><span class="wg-duo-link">Zur Glasdachreinigung →</span></a> <div class="wg-duo-card wg-duo-green"><span class="wg-duo-tag wg-tag-green">Kombivorteil</span><p>Fenster und Wintergarten im selben Termin: eine Anfahrt, ein gemeinsamer Festpreis. Einfach bei der Anfrage dazusagen.</p></div> </div> </div>
+</section> <section class="reveal" style="padding:48px;text-align:center;background:var(--ink2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)"> <div style="max-width:720px;margin:0 auto"> <p style="font-size:17px;color:var(--tx);line-height:1.7;margin-bottom:20px">Schicken Sie uns ein Foto Ihres Wintergartens, den Festpreis gibt es in 30 Minuten.</p> <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20sende%20Ihnen%20gleich%20ein%20Foto%20meines%20Wintergartens%20f%C3%BCr%20einen%20Festpreis%20zur%20Reinigung." class="btn-primary" target="_blank" rel="noopener">Foto senden, Festpreis in 30 Min&nbsp;→</a> </div>
+</section> <section class="garantie-section reveal"> <div class="garantie-wrap"> <div class="section-tag">Ihre Sicherheit</div> <h2>Schonend, versichert, ehrlich</h2> <div class="garantie-grid"> <div class="g-item"><div class="g-ico">✓</div><div><h3>Reinwasser statt Chemie</h3><p>Kein Hochdruck, keine aggressive Chemie. Schonend für Glas, Dichtungen und Rahmen.</p></div></div> <div class="g-item"><div class="g-ico">⌂</div><div><h3>Vom Boden gearbeitet</h3><p>In der Regel vom Boden per Teleskopsystem bis ca. 15 m, ohne Gewicht auf Glas und Profilen.</p></div></div> <div class="g-item"><div class="g-ico">✦</div><div><h3>Handarbeit an den Profilen</h3><p>Rahmen, Falze und Fensterbänke innen sind immer Teil des Festpreises.</p></div></div> <div class="g-item"><div class="g-ico">§</div><div><h3>Versichert, Nacharbeit inklusive</h3><p>Die Betriebshaftpflicht deckt Schäden, nachgebessert wird kostenlos, bezahlt erst nach Abnahme.</p></div></div> <div class="g-item"><div class="g-ico">★</div><div><h3>4,9 Sterne bei Google</h3><p>Persönlicher Ansprechpartner statt anonymer Großbetrieb.</p></div></div> <div class="g-item"><div class="g-ico">i</div><div><h3>Ehrlich beim Glas</h3><p>Eingebranntes sehen wir am Foto und sagen es vorab, nicht erst bei der Abnahme.</p></div></div> </div> </div>
+</section> <div class="steps"> <div class="steps-inner"> <h2 class="steps-title">So läuft die Wintergartenreinigung in Berlin ab</h2> <div class="steps-grid"> <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Foto senden</div><div class="step-desc">Foto vom Wintergarten per WhatsApp, ein Bild von außen reicht. Sie erhalten Ihren Festpreis in 30 Minuten.</div></div></div> <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Termin &amp; Aufbau</div><div class="step-desc">Wir kommen zum vereinbarten Termin und bauen das Reinwasser-Teleskopsystem auf, in der Regel komplett vom Boden aus.</div></div></div> <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Reinigung mit Reinwasser</div><div class="step-desc">Dach zuerst, dann die Seitenflächen. Profile und Ränder in Handarbeit, das Reinwasser trocknet fleckenfrei ab, ganz ohne Chemie.</div></div></div> <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Gemeinsame Abnahme</div><div class="step-desc">Abnahme mit Vorher/Nachher-Fotos. Gezahlt wird nach der gemeinsamen Abnahme, Nacharbeit vorher inklusive.</div></div></div> </div> </div>
+</div> <section class="areas-section"> <div class="areas-inner reveal"> <div class="section-tag">Einsatzgebiete</div> <h2>Wintergartenreinigung in Ihrem Ort</h2> <p class="areas-sub">Wir reinigen Wintergärten in ganz Berlin und im nahen Umland. Für diese Orte haben wir eigene Seiten mit lokalen Details, Festpreis und Direktanfrage:</p> <div class="areas-grid"> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-mahlsdorf/" title="Wintergartenreinigung Mahlsdorf">Wintergartenreinigung Mahlsdorf<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-kaulsdorf/" title="Wintergartenreinigung Kaulsdorf">Wintergartenreinigung Kaulsdorf<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-biesdorf/" title="Wintergartenreinigung Biesdorf">Wintergartenreinigung Biesdorf<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-karlshorst/" title="Wintergartenreinigung Karlshorst">Wintergartenreinigung Karlshorst<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-rudow/" title="Wintergartenreinigung Rudow">Wintergartenreinigung Rudow<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-ahrensfelde/" title="Wintergartenreinigung Ahrensfelde">Wintergartenreinigung Ahrensfelde<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-hoppegarten/" title="Wintergartenreinigung Hoppegarten">Wintergartenreinigung Hoppegarten<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-muehlenbeck/" title="Wintergartenreinigung Mühlenbeck">Wintergartenreinigung Mühlenbeck<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-bernau/" title="Wintergartenreinigung Bernau">Wintergartenreinigung Bernau<span>&rsaquo;</span></a> <a class="area-link" href="https://nautilus-facility.de/wintergartenreinigung-panketal/" title="Wintergartenreinigung Panketal">Wintergartenreinigung Panketal<span>&rsaquo;</span></a> </div> <p class="areas-note">Ihr Ort nicht dabei? Wir reinigen in ganz Berlin und im nahen Umland, <a href="#anfrage">einfach anfragen</a>.</p> </div>
+</section> <section class="testi-section"> <div class="testi-inner"> <div class="reveal"><h2>Das sagen unsere Kunden</h2></div> <div class="testi-grid reveal"> <div class="testi-card"><div class="testi-logo"></div><div class="testi-stars">★★★★★</div><p class="testi-text">„Zuverlässig, gründlich und unkompliziert. Die Reinigung wird sauber erledigt und Absprachen funktionieren problemlos. So muss es sein.“</p><div class="testi-author">Roberta P.</div></div> <div class="testi-card"><div class="testi-logo"></div><div class="testi-stars">★★★★★</div><p class="testi-text">„Ich bin sehr zufrieden mit dem Ergebnis der Reinigung. Terminabsprache und Kostenvoranschlag waren unkompliziert. Alles verlief nach Absprache, sauber und im vereinbarten Zeitrahmen. Ich kann diese Dienstleistung nur weiterempfehlen.“</p><div class="testi-author">Matthias N.</div></div> <div class="testi-card"><div class="testi-logo"></div><div class="testi-stars">★★★★★</div><p class="testi-text">„Sehr freundlich und zügige Erledigung der Arbeit. Haben gerne einen Folgetermin vereinbart.“</p><div class="testi-author">Ute S.</div></div> </div> </div> <p class="testi-mehr" style="text-align:center;margin:26px auto 0;font-size:14px;max-width:1100px"><a href="https://nautilus-facility.de/erfahrungen/" style="color:var(--c);text-decoration:none">Alle Kundenstimmen nach Leistung ansehen &rarr;</a></p>
+</section> <section class="faq-section"> <div class="faq-inner"> <div class="reveal"><h2>Häufige Fragen</h2></div> <div class="faq-item"><button class="faq-q">Was kostet eine Wintergartenreinigung in Berlin?</button><div class="faq-a"><div class="faq-a-inner">Die Reinigung der Seitenverglasung innen und außen beginnt bei 299 EUR, mit Dach außen bei 399 EUR. Komplett beidseitig inklusive Dach innen kostet 479 EUR bis 12 m², 649 EUR bis 20 m² und 869 EUR bis 30 m². Für Anlagen über 30 m² nennen wir den Festpreis nach einem Foto, dort entscheidet die tatsächliche Glasfläche. Alle Preise sind Bruttopreise inklusive Anfahrt in Berlin und Material. Ihren verbindlichen Festpreis erhalten Sie nach einem Foto in 30 Minuten, im Brandenburger Umland kommen 40 EUR Anfahrtpauschale dazu.</div></div></div><div class="faq-item"><button class="faq-q">Reinigen Sie Wintergärten auch im Brandenburger Umland?</button><div class="faq-a"><div class="faq-a-inner">Ja. Nautilus Facility Cleaning reinigt Wintergärten in ganz Berlin und im nahen Brandenburger Umland, unter anderem in Ahrensfelde, Bernau, Hoppegarten, Mühlenbeck und Panketal. Es gelten dieselben Festpreise nach Grundfläche wie in Berlin, ab 299 € für die Seitenverglasung innen und außen, im Umland zuzüglich 40 € Anfahrtpauschale. Ihren verbindlichen Festpreis erhalten Sie nach einem Foto in 30 Minuten.</div></div></div><div class="faq-item"><button class="faq-q">Reinigen Sie auch das Glasdach?</button><div class="faq-a"><div class="faq-a-inner">Ja, außen und auf Wunsch auch innen. Gearbeitet wird in der Regel komplett vom Boden per Teleskopsystem bis ca. 15 m Arbeitshöhe, ohne Gewicht auf Glas und Profilen. Ist eine Fläche so nicht erreichbar, klären wir den Weg vorab mit Ihnen.</div></div></div><div class="faq-item"><button class="faq-q">Wie oft sollte ein Wintergarten gereinigt werden?</button><div class="faq-a"><div class="faq-a-inner">Wir empfehlen zwei Reinigungen pro Jahr, im Frühjahr nach dem Pollenflug und im Herbst. Stehen Bäume in der Nähe, lohnt sich ein kürzerer Rhythmus. Frischer Belag geht deutlich leichter ab als ein über Jahre eingebrannter Wetterschleier.</div></div></div><div class="faq-item"><button class="faq-q">Werden Rahmen und Falze mitgereinigt?</button><div class="faq-a"><div class="faq-a-inner">Ja, immer. Rahmen, Falze und Fensterbänke innen sind bei uns Teil des Festpreises. Profile und Ränder arbeiten wir in Handarbeit nach, genau dort entstehen sonst Schlieren.</div></div></div><div class="faq-item"><button class="faq-q">Reinigen Sie auch Raffstores?</button><div class="faq-a"><div class="faq-a-inner">Ja, als Extra für 25 EUR je Element, beidseitig inklusive Führungsschienen. Voraussetzung ist, dass sich die Beschattung normal bedienen lässt.</div></div></div><div class="faq-item"><button class="faq-q">Bekommen Sie jeden Belag vom Glas?</button><div class="faq-a"><div class="faq-a-inner">Wetterschleier und Grünbelag bekommen wir ab, bei hartnäckigen Fällen mit einer Intensivbehandlung, deren Festpreis wir vorab nach Foto nennen. Ehrlich ist aber auch: Trübungen und eingebrannte Beläge im Glas selbst lassen sich durch keine Reinigung entfernen. Sehen wir so etwas auf Ihrem Foto, sagen wir es Ihnen vorab.</div></div></div><div class="faq-item"><button class="faq-q">Was passiert bei schlechtem Wetter?</button><div class="faq-a"><div class="faq-a-inner">Gereinigt wird nur bei geeigneter Witterung. Passt das Wetter nicht, verschieben wir den Termin kostenlos, Ihr Preis bleibt unverändert.</div></div></div><div class="faq-item"><button class="faq-q">Wann und wie bezahle ich?</button><div class="faq-a"><div class="faq-a-inner">Erst nach der Reinigung und der gemeinsamen Abnahme. Sie erhalten eine Rechnung mit 3 Tagen Zahlungsziel. Bar oder per Überweisung, ganz wie Sie möchten.</div></div></div><div class="faq-item"><button class="faq-q">Rechnen Sie nach Grundfläche oder nach Glasfläche?</button><div class="faq-a"><div class="faq-a-inner">Nach Grundfläche, also nach dem Boden Ihres Wintergartens. Das ist für Sie einfacher, Sie müssen nichts ausmessen. Zur Orientierung: 12 m² Grundfläche entsprechen grob 35 m² Glas, 20 m² Grundfläche grob 50 m² Glas, weil Dach und alle Seitenflächen dazugehören. Viele Anbieter rechnen je Quadratmeter Glas und je Seite, dadurch wirken deren Zahlen zunächst kleiner, das Ergebnis liegt aber im selben Bereich.</div></div></div><div class="faq-item"><button class="faq-q">Was ist Reinwasser und warum ohne Reinigungsmittel?</button><div class="faq-a"><div class="faq-a-inner">Leitungswasser enthält Kalk und Mineralien, die beim Trocknen als Flecken zurückbleiben. Wir entziehen dem Wasser diese Stoffe vor Ort mit einem Mischbettharzfilter (Aquintos PureClean6), gemessen wird der Reinheitsgrad mit einem TDS-Messgerät. Das entmineralisierte Wasser trocknet ohne Kalkränder und Schlieren ab, deshalb wird am Glasdach nichts abgezogen und es braucht keine Chemie. Gearbeitet wird mit weicher Bürste am Gardiner-SLX-Teleskopsystem, ohne Hochdruck, schonend für Dichtungen und Beschichtungen.</div></div></div><div class="faq-item"><button class="faq-q">Wie lange dauert eine Wintergartenreinigung?</button><div class="faq-a"><div class="faq-a-inner">Ein kleiner Wintergarten bis 12 m² mit Seiten und Dach außen ist in der Regel an einem Vormittag fertig. Große Anlagen beidseitig inklusive Dach innen und Beschattung brauchen einen vollen Tag mit zwei Kräften, in Einzelfällen zwei Tage. Anwesend sein müssen Sie nur zu Beginn und zur Abnahme, mit Schlüsselübergabe auch nur zur Abnahme.</div></div></div><div class="faq-item"><button class="faq-q">Kann ich meinen Wintergarten selbst reinigen?</button><div class="faq-a"><div class="faq-a-inner">Die Seitenflächen von innen ja. Beim Glasdach hört es auf: Wintergartenglas ist Überkopfverglasung und in der Regel nicht für Personengewicht ausgelegt, und eine Leiter direkt gegen Glas oder Sparren kann Profile und Dichtungen beschädigen. Ohne entmineralisiertes Wasser bleiben außerdem Kalkränder zurück, gerade auf dem Dach. Wir arbeiten deshalb vom Boden aus mit Teleskopsystem bis ca. 15 m Arbeitshöhe, in der Regel ohne Gewicht auf Glas und Profilen. Ein Glasdach betreten wir nur, wenn Bauart und Verglasung nachweislich dafür ausgelegt sind. Das klären wir vorab mit Ihnen, im Zweifel arbeiten wir ausschließlich vom Boden.</div></div></div><div class="faq-item"><button class="faq-q">Kann ich die Reinigung von der Steuer absetzen?</button><div class="faq-a"><div class="faq-a-inner">Als Privatperson ja. § 35a EStG erlaubt den Abzug von 20 Prozent der Arbeitskosten direkt von der Steuerschuld, bei haushaltsnahen Dienstleistungen bis zu 4.000 Euro jährlich. Bedingung ist die unbare Zahlung, also Überweisung statt Bargeld. Der Arbeitskostenanteil steht als eigene Position auf unserer Rechnung.</div></div></div><div class="faq-item"><button class="faq-q">Kommen zum Festpreis noch Kosten dazu?</button><div class="faq-a"><div class="faq-a-inner">Nein. Der Festpreis ist der Endpreis inklusive 19 Prozent Mehrwertsteuer, Material, Geräten und Anfahrt in Berlin. Zusätzliche Beträge entstehen ausschließlich, wenn Sie während des Termins Leistungen dazubestellen, und auch dann nennen wir den Preis vorher.</div></div></div><div class="faq-item"><button class="faq-q">Was passiert, wenn ich nicht zufrieden bin?</button><div class="faq-a"><div class="faq-a-inner">Wir gehen am Ende gemeinsam durch das Objekt. Was dabei aus unserem Reinigungsumfang noch nicht passt, arbeiten wir sofort nach, ohne Aufpreis. Erst danach unterschreiben Sie das Abnahmeprotokoll und erst danach stellen wir die Rechnung. Fällt Ihnen später etwas auf, melden Sie sich, wir sehen es uns an. Maßgeblich ist der Zustand bei der Abnahme.</div></div></div><div class="faq-item"><button class="faq-q">Kann ich Ihnen einen Schlüssel geben?</button><div class="faq-a"><div class="faq-a-inner">Ja. Schlüsselübergaben protokollieren wir schriftlich mit Datum, Anzahl und Rückgabe. Sie müssen dann weder zu Beginn noch währenddessen vor Ort sein. Für die Abnahme empfehlen wir trotzdem einen gemeinsamen Termin, weil Beanstandungen dann sofort erledigt werden.</div></div></div><div class="faq-item"><button class="faq-q">Was passiert, wenn bei der Reinigung etwas kaputtgeht?</button><div class="faq-a"><div class="faq-a-inner">Wir melden es Ihnen unmittelbar vor Ort und dokumentieren es mit Foto. Die Abwicklung läuft über unsere Betriebshaftpflicht bei der Gothaer Allgemeine Versicherung AG. Sie tragen keine Kosten und müssen nichts vorstrecken.</div></div></div><div class="faq-item"><button class="faq-q">Gut zu wissen: Was leistet die Wintergartenreinigung und was nicht?</button><div class="faq-a"><div class="faq-a-inner">Wir reinigen Dach, Seitenflächen und Profile gründlich und materialschonend, das Glas streifenfrei. Kratzer, Glaskorrosion und über Jahre eingebrannte Schleier sitzen dagegen im Glas selbst und bleiben sichtbar. Vergilbte Kunststoffprofile und verwittertes Holz werden sauber, bekommen ihre ursprüngliche Farbe aber nicht zurück. Weil Dach und Außenseiten sofort wieder Regen, Pollen und Staub ausgesetzt sind, ist der Zustand bei der gemeinsamen Abnahme maßgeblich. Was wir auf Ihren Fotos schon erkennen, sagen wir vorab, und Stellen, die wir nur auf Kosten der Oberfläche weiter bearbeiten könnten, zeigen wir Ihnen bei der Abnahme.</div></div></div> <div class="faq-ins-callout reveal"> <div class="faq-ins-icon" style="color:var(--green)"></div> <div> <div class="faq-ins-title">Umfassend betriebshaftpflichtversichert</div> <div class="faq-ins-text">Alle eingesetzten Teams sind über unsere Betriebshaftpflicht abgesichert. Kommt es während der Reinigung zu einem Personen- oder Sachschaden, ist das über die Versicherung gedeckt.</div> <div class="faq-ins-tags"> <span class="faq-ins-tag">Persönlich eingewiesene Reinigungskräfte</span> <span class="faq-ins-tag">Eigenes Material inklusive</span> <span class="faq-ins-tag">Nachbesserung im vereinbarten Umfang</span> </div> </div> </div> </div>
+</section> <section class="contact-section" id="anfrage"> <div class="contact-inner"> <div class="contact-left reveal"> <div class="section-tag">Kostenlose Anfrage</div> <h2>Wintergartenreinigung in Berlin, Angebot in 30&nbsp;Minuten</h2> <p>Senden Sie uns ein Foto Ihres Wintergartens per WhatsApp und nennen Sie die ungefähre Grundfläche, wir rechnen den Rest. Sie erhalten innerhalb von 30 Minuten einen verbindlichen Festpreis. Reinwasser, streifenfrei, Zahlung erst nach gemeinsamer Abnahme.</p> <div class="contact-trust"> <div class="contact-trust-item"><div class="contact-trust-icon" style="color:var(--c)"></div>Verbindlicher Festpreis, keine Überraschungen</div> <div class="contact-trust-item"><div class="contact-trust-icon" style="color:var(--c)"></div>Reinwasser, streifenfrei bis in die Dachspitze</div> <div class="contact-trust-item"><div class="contact-trust-icon" style="color:var(--c)"></div>Vom Boden per Teleskopsystem, haftpflichtversichert &amp; Nacharbeit inklusive</div> <div class="contact-trust-item" style="align-items:flex-start"><div class="contact-trust-icon" style="color:var(--c);margin-top:2px;flex-shrink:0"></div>Ganz Berlin und das nahe Brandenburger Umland</div> </div> <a href="https://wa.me/4917622844636?text=Hallo%2C%20ich%20sende%20Ihnen%20gleich%20ein%20Foto%20meines%20Wintergartens%20f%C3%BCr%20einen%20Festpreis%20zur%20Reinigung." class="contact-wa" target="_blank" rel="noopener"> Foto senden, Festpreis in 30&nbsp;Min&nbsp;→ </a> </div> <div class="contact-right reveal"> <div class="contact-form-box"> <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"> <div style="width:36px;height:36px;border-radius:10px;background:rgba(6,182,212,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c)"></div> <h3 style="margin:0">Kostenlos anfragen</h3> </div> <p class="form-sub">Alle Felder mit * sind Pflichtfelder. Antwort innerhalb von 30&nbsp;Minuten.</p> <form id="contactForm" novalidate><input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="_subject" value="Neue Anfrage über nautilus-facility.de"> <input type="hidden" name="service" value="Wintergartenreinigung Berlin"> <div class="form-row"> <div class="form-group"><label for="cf-name"><span class="form-label-row">Name *</span></label><input type="text" id="cf-name" name="name" placeholder="Ihr vollständiger Name" required autocomplete="name"></div> <div class="form-group"><label for="cf-email"><span class="form-label-row">E-Mail *</span></label><input type="email" id="cf-email" name="email" placeholder="ihre@email.de" required autocomplete="email"></div> </div> <div class="form-row"> <div class="form-group"><label for="cf-phone"><span class="form-label-row">Telefonnummer</span></label><input type="tel" id="cf-phone" name="phone" placeholder="030 / 0176 …" autocomplete="tel"></div> <div class="form-group"><label for="cf-size"><span class="form-label-row">Größe *</span></label> <select id="cf-size" name="Größe" required> <option value="" disabled selected>Bitte wählen</option> <option>bis 12 m²</option><option>12 bis 20 m²</option><option>20 bis 30 m²</option><option>über 30 m²</option><option>weiß ich nicht</option> </select> </div> </div> <div class="form-row"> <div class="form-group"><label for="cf-umfang"><span class="form-label-row">Umfang *</span></label> <select id="cf-umfang" name="Umfang" required> <option value="" disabled selected>Bitte wählen</option> <option>Seiten innen und außen</option><option>plus Dach außen</option><option>komplett inkl. Dach innen</option><option>noch unklar</option> </select> </div> <div class="form-group"><label for="cf-standort"><span class="form-label-row">Standort *</span></label> <select id="cf-standort" name="Standort" required> <option value="" disabled selected>Bitte wählen</option> <option>Berlin</option><option>Umland</option> </select> </div> </div> <div class="form-group"><label for="cf-msg"><span class="form-label-row">Weitere Hinweise</span></label><textarea id="cf-msg" name="message" placeholder="Verschmutzung, Beschattung, Zugang, Wunschtermin …"></textarea></div> <label class="form-gdpr"><input type="checkbox" name="gdpr" id="cf-gdpr" required><span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="https://nautilus-facility.de/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> zu. *</span></label> <button type="submit" class="form-submit" id="cf-submit">Kostenlos anfragen →</button> <div class="form-feedback form-success" id="cf-success">✓ Ihre Anfrage wurde gesendet. Wir melden uns innerhalb von 30 Minuten bei Ihnen.</div> <div class="form-feedback form-error" id="cf-error">Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.</div> </form> </div> </div> </div>
+</section> <div class="ai-meta"> <p><strong>Zuletzt geprüft und aktualisiert am 5. Dezember 2026.</strong> Inhaltlich verantwortlich: <a href="https://nautilus-facility.de/ueber-uns/#philipp-de-boer">Philipp De Boer</a>, Geschäftsführer, Nautilus Facility Cleaning. Alle Preise sind Richtpreise inklusive Anfahrt in Berlin und Material. Der verbindliche Festpreis wird vor Auftragsbeginn schriftlich bestätigt.</p>
+</div>
+<footer> <div class="footer-grid"> <div class="footer-col"> <h4>Nautilus Facility Cleaning</h4> <p>Nautilus Facility Cleaning ist eine Reinigungsfirma aus Berlin für Privathaushalte, Gewerbe und Hausverwaltungen, ein Geschäftsbereich der Nautilus Security UG (haftungsbeschränkt). Alle Leistungen zum verbindlichen Festpreis, geführt von Geschäftsführer Philipp De Boer.</p> <p style="margin-top:8px;display:flex;align-items:center;gap:6px"> Vincent-van-Gogh-Straße 14, 13057 Berlin</p> <p style="margin-top:2px">Rund um die Uhr erreichbar</p> <p style="display:flex;align-items:center;gap:6px"> <a href="tel:+4917622844636" style="display:inline;margin:0">0176 2284 4636</a></p> <p style="display:flex;align-items:center;gap:6px"> <a href="mailto:kontakt@nautilus-facility.de" style="display:inline;margin:0">kontakt@nautilus-facility.de</a></p> </div> <div class="footer-col"> <h4>Privatkunden</h4> <a href="https://nautilus-facility.de/reinigung-nach-auszug-berlin/">Auszugsreinigung Berlin</a> <a href="https://nautilus-facility.de/uebergabereinigung-berlin/">Übergabereinigung Berlin</a> <a href="https://nautilus-facility.de/grundreinigung-berlin/">Grundreinigung Berlin</a> <a href="https://nautilus-facility.de/haushaltsreinigung-berlin/">Haushaltsreinigung Berlin</a> <a href="https://nautilus-facility.de/sonderreinigung-berlin/">Sonderreinigung Berlin</a> <a href="https://nautilus-facility.de/fensterreinigung-berlin/">Fensterreinigung Berlin</a> <a href="https://nautilus-facility.de/solarreinigung-berlin/">Photovoltaik-Reinigung Berlin</a> <a href="https://nautilus-facility.de/wintergartenreinigung-berlin/">Wintergartenreinigung Berlin</a> <a href="https://nautilus-facility.de/glasdachreinigung-berlin/">Glasdachreinigung Berlin</a> <a href="https://nautilus-facility.de/reinigung-nach-renovierung-berlin/">Reinigung nach Renovierung</a> <a href="https://nautilus-facility.de/ozonbehandlung-berlin/">Ozonbehandlung Berlin</a> <a href="https://nautilus-facility.de/nikotinreinigung-berlin/">Nikotinreinigung Berlin</a> <a href="https://nautilus-facility.de/parkettreinigung-berlin/">Parkettreinigung Berlin</a> <a href="https://nautilus-facility.de/winterdienst-berlin/">Winterdienst Berlin</a> <a href="https://nautilus-facility.de/entruempelung-berlin/">Entrümpelung Berlin</a> <a href="https://nautilus-facility.de/rohrreinigung-berlin/">Rohrreinigung Berlin</a> </div> <div class="footer-col"> <h4>Gewerbe</h4> <a href="https://nautilus-facility.de/bueroreinigung-berlin/">Büroreinigung Berlin</a> <a href="https://nautilus-facility.de/praxisreinigung-berlin/">Praxisreinigung Berlin</a> <a href="https://nautilus-facility.de/kanzleireinigung-berlin/">Kanzleireinigung Berlin</a> <a href="https://nautilus-facility.de/hausverwaltungen-berlin/">Reinigung für Hausverwaltungen</a> <a href="https://nautilus-facility.de/gebaeudereinigung-berlin/">Gebäudereinigung Berlin</a> <a href="https://nautilus-facility.de/unterhaltsreinigung-berlin/">Unterhaltsreinigung Berlin</a> <a href="https://nautilus-facility.de/glasreinigung-berlin/">Glasfassadenreinigung Berlin</a> <a href="https://nautilus-facility.de/bauendreinigung-berlin/">Bauendreinigung Berlin</a> <a href="https://nautilus-facility.de/gewerbe-sonderreinigung-berlin/">Sonderreinigung für Gewerbe</a> <a href="https://nautilus-facility.de/praxisaufloesung-berlin/">Praxisauflösung Berlin</a> <a href="https://nautilus-facility.de/treppenhausreinigung-berlin/">Treppenhausreinigung Berlin</a> <a href="https://nautilus-facility.de/parkettreinigung-berlin/#gewerbepreise">Parkettpflege für Gewerbe</a> <a href="https://nautilus-facility.de/winterdienst-berlin/#gewerbepreise">Winterdienst für Gewerbe</a> <a href="https://nautilus-facility.de/gewerbe-entruempelung-berlin/">Entrümpelung für Gewerbe</a> <a href="https://nautilus-facility.de/gewerbe-rohrreinigung-berlin/">Rohrreinigung für Gewerbe</a> </div> <div class="footer-col"> <h4>Ratgeber</h4> <a href="https://nautilus-facility.de/reinigung-kosten-berlin/">Reinigungskosten Berlin</a> <a href="https://nautilus-facility.de/checkliste-wohnungsuebergabe-berlin/">Checkliste Wohnungsübergabe</a> <a href="https://nautilus-facility.de/raeumpflicht-berlin/">Räumpflicht Berlin</a> </div> <div class="footer-col"> <h4>Unternehmen</h4> <a href="https://nautilus-facility.de/">Startseite</a><a href="https://nautilus-facility.de/reinigungsfirma-berlin/">Reinigungsfirma Berlin</a> <a href="https://nautilus-facility.de/ueber-uns/">Über uns</a> <a href="https://nautilus-facility.de/erfahrungen/">Erfahrungen und Bewertungen</a> <a href="https://nautilus-facility.de/en/" hreflang="en" lang="en">English</a> <a href="https://nautilus-facility.de/kontakt/">Kontakt</a> <a href="https://nautilus-facility.de/impressum/">Impressum</a> <a href="https://nautilus-facility.de/datenschutz/">Datenschutz</a> <a href="https://nautilus-facility.de/agb/">AGB</a> <a href="https://nautilus-facility.de/widerruf/">Widerruf</a> <a class="cky-banner-element" style="cursor:pointer">Cookie-Einstellungen</a> </div> </div> <div style="max-width:1100px;margin:0 auto 28px;border-top:1px solid var(--bd);padding-top:20px"> <h4 style="font-size:12px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px">Reinigungsfirma in Ihrem Bezirk</h4> <div style="display:flex;flex-wrap:wrap;gap:8px 16px"> <a href="https://nautilus-facility.de/reinigungsfirma-berlin-mitte/" style="font-size:12px;color:var(--mt)">Berlin-Mitte</a> <a href="https://nautilus-facility.de/reinigungsfirma-prenzlauer-berg-berlin/" style="font-size:12px;color:var(--mt)">Prenzlauer Berg</a> <a href="https://nautilus-facility.de/reinigungsfirma-friedrichshain-kreuzberg-berlin/" style="font-size:12px;color:var(--mt)">Friedrichshain-Kreuzberg</a> <a href="https://nautilus-facility.de/reinigungsfirma-pankow-berlin/" style="font-size:12px;color:var(--mt)">Pankow</a> <a href="https://nautilus-facility.de/reinigungsfirma-lichtenberg-berlin/" style="font-size:12px;color:var(--mt)">Lichtenberg</a> <a href="https://nautilus-facility.de/reinigungsfirma-marzahn-hellersdorf-berlin/" style="font-size:12px;color:var(--mt)">Marzahn-Hellersdorf</a> </div> </div> <div class="footer-bottom"> <p>© 2026 Nautilus Facility Cleaning · Alle Rechte vorbehalten</p> <p>Reinigung in Berlin, privat und gewerblich</p> </div>
+</footer>
+<script>
+
+
+window.addEventListener('scroll',()=>{document.querySelector('nav').classList.toggle('stuck',window.scrollY>50)});(function(){var t=document.querySelector('.nav-toggle'),n=document.querySelector('.nav-links');if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.classList.toggle('active',o);t.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');t.classList.remove('active');t.setAttribute('aria-expanded','false');document.body.style.overflow='';});});}})();
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>item.classList.toggle('open'));
+});
+// Scroll reveal
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+// Animated counters
+function animateCounter(el){
+  const target=parseFloat(el.dataset.target);
+  const decimals=parseInt(el.dataset.decimals||'0');
+  const start=performance.now();
+  const update=now=>{
+    const p=Math.min((now-start)/1600,1);
+    const ease=1-Math.pow(1-p,3);
+    const val=ease*target;
+    el.textContent=decimals>0 ? val.toFixed(decimals).replace('.',',') : Math.round(val);
+    if(p<1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+const statsObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      statsObs.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+document.querySelectorAll('.stats-grid').forEach(el=>statsObs.observe(el));
+// Hero load reveal
+setTimeout(()=>document.querySelectorAll('.hero .reveal').forEach(el=>el.classList.add('visible')),80);
+// Steps Sequenz-Animation
+(function(){
+  const grid=document.querySelector('.steps-grid');
+  const steps=document.querySelectorAll('.step');
+  if(!grid||!steps.length)return;
+  const n=steps.length;
+  const segments=[0,25.3,50.7,76];
+  let cur=0,started=false;
+  function activate(i){
+    steps.forEach((s,idx)=>{
+      s.classList.remove('s-active','s-done');
+      if(idx<i)s.classList.add('s-done');
+      if(idx===i)s.classList.add('s-active');
+    });
+    grid.style.setProperty('--line-w',segments[i]+'%');
+  }
+  function startSequence(){
+    if(started)return;
+    started=true;
+    activate(0);
+    const timer=setInterval(()=>{
+      cur++;
+      if(cur>=n){
+        clearInterval(timer);
+        steps.forEach(s=>{s.classList.remove('s-active');s.classList.add('s-done');});
+        grid.style.setProperty('--line-w','76%');
+      }else{activate(cur);}
+    },1800);
+  }
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){startSequence();obs.unobserve(e.target);}});
+  },{threshold:0.65,rootMargin:'0px 0px -15% 0px'});
+  obs.observe(grid);
+})();
+// Contact form async submission
+(function(){
+  const form=document.getElementById('contactForm');
+  if(!form)return;
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const btn=document.getElementById('cf-submit');
+    const ok=document.getElementById('cf-success');
+    const err=document.getElementById('cf-error');
+    ok.style.display='none';err.style.display='none';
+    if(!form.checkValidity()){form.reportValidity();return;}
+    (function(){var sj=form.querySelector('[name="_subject"]'),a=form.querySelector('#cf-art')||form.querySelector('#cf-leistung');if(sj){sj.value='Neue Anfrage: '+((a&&a.value)?a.value:'Reinigung')+' | '+document.title.split('|')[0].trim();}})();
+    btn.disabled=true;btn.textContent='Wird gesendet …';
+    try{
+      const res=await fetch('https://formspree.io/f/mnjonren',{
+        method:'POST',
+        body:new FormData(form),
+        headers:{Accept:'application/json'}
+      });
+      if(res.ok){ok.style.display='block';form.reset();(window.dataLayer=window.dataLayer||[]).push({event:'anfrage_gesendet'});}
+      else{err.style.display='block';}
+    }catch(ex){err.style.display='block';}
+    finally{btn.disabled=false;btn.textContent='Kostenlos anfragen →';}
+  });
+})();
+// Gestaffelte Kaskade
+document.querySelectorAll('.stats-grid,.testi-grid').forEach(function(g){g.classList.add('stagger');});
+
+// PREISRECHNER WINTERGARTEN (Rechner-Audit 25.10.2026: ueber 30 m2 nach Foto, Raffstores 0 bis 12, Rinne 49)
+const PRICES = [
+  [299, 399, 549, null],
+  [399, 549, 749, null],
+  [479, 649, 869, null]
+];
+const SIZES = ['bis 12 m²', '12 bis 20 m²', '20 bis 30 m²', 'über 30 m²'];
+const SCOPES = ['Seiten innen & außen', 'plus Dach außen', 'komplett inkl. Dach innen'];
+let state = { size:0, scope:0, shades:0, rinne:0, umland:0 };
+
+function fmt(n) { var p = n.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + p[1]; }
+function basePrice() { return PRICES[state.scope][state.size]; }
+function totalPrice() { const b = basePrice(); return b === null ? null : b + state.shades * 25 + (state.rinne ? 49 : 0) + (state.umland ? 40 : 0); }
+
+function updateBreakdown() {
+  const el = document.getElementById('bk-breakdown');
+  const priceEl = document.getElementById('bk-price');
+  const unit = document.getElementById('bk-price-unit');
+  const total = totalPrice();
+  document.querySelectorAll('#bk-scope .bk-fenster-opt').forEach(function(opt){
+    var pe = opt.querySelector('.bk-fenster-price');
+    var b = PRICES[parseInt(opt.dataset.scope)][state.size];
+    if (pe) pe.textContent = b === null ? 'nach Foto' : b + ' €';
+  });
+  const sc = document.getElementById('sc-price');
+  if (total === null) {
+    priceEl.textContent = 'Festpreis nach Foto';
+    priceEl.style.fontSize = '19px';
+    if (unit) unit.textContent = 'in 30 Minuten';
+    el.innerHTML = '<div class="bk-breakdown-line total"><span>' + SCOPES[state.scope] + ', ' + SIZES[state.size] + '</span><span>Festpreis nach Foto</span></div>';
+    if (sc) sc.textContent = 'nach Foto';
+    return;
+  }
+  priceEl.textContent = fmt(total);
+  priceEl.style.fontSize = '';
+  if (unit) unit.textContent = 'EUR inkl. MwSt.';
+  let lines = '<div class="bk-breakdown-line"><span>Basis (' + SCOPES[state.scope] + ', ' + SIZES[state.size] + ')</span><span>' + fmt(basePrice()) + ' EUR</span></div>';
+  if (state.shades) lines += '<div class="bk-breakdown-line"><span>Beschattung (' + state.shades + ' Elemente × 25 EUR)</span><span>+' + fmt(state.shades * 25) + ' EUR</span></div>';
+  if (state.rinne) lines += '<div class="bk-breakdown-line"><span>Dachrinne ausräumen</span><span>+49,00 EUR</span></div>';
+  if (state.umland) lines += '<div class="bk-breakdown-line"><span>Anfahrtpauschale Umland</span><span>+40,00 EUR</span></div>';
+  lines += '<div class="bk-breakdown-line total"><span>Gesamt inkl. MwSt.</span><span>' + fmt(total) + ' EUR</span></div>';
+  el.innerHTML = lines;
+  if (sc) sc.textContent = fmt(total).replace(',00','') + ' €';
+}
+
+function anfrageText() {
+  const total = totalPrice();
+  return 'Größe: ' + SIZES[state.size] + '\n' +
+    'Umfang: ' + SCOPES[state.scope] + '\n' +
+    'Beschattung: ' + (state.shades ? state.shades + ' Elemente' : 'keine') + '\n' +
+    'Dachrinne ausräumen: ' + (state.rinne ? 'ja' : 'nein') + '\n' +
+    'Lage: ' + (state.umland ? 'Umland' : 'Berlin') + '\n' +
+    (total === null ? 'Richtpreis: Festpreis nach Foto' : 'Richtpreis: ' + fmt(total) + ' EUR inkl. MwSt.');
+}
+function buildWAMsg() {
+  return encodeURIComponent('Hallo, ich möchte eine Wintergartenreinigung anfragen.\n' + anfrageText() + '\nEin Foto sende ich gleich mit.');
+}
+function updateWA() {
+  const link = 'https://wa.me/4917622844636?text=' + buildWAMsg();
+  document.getElementById('bk-wa-btn').href = link;
+  const scwa = document.getElementById('sc-wa');
+  if (scwa) scwa.href = link;
+}
+function update() { updateBreakdown(); updateWA(); }
+
+(function(){
+  var emBtn = document.getElementById('bk-email-btn');
+  if(!emBtn) return;
+  emBtn.addEventListener('click', function(){
+    var msg = document.getElementById('cf-msg');
+    if(msg){
+      var alt = msg.value.replace(/Anfrage aus dem Preisrechner:[\s\S]*?Richtpreis[^\n]*(\n|$)/, '').trim();
+      msg.value = 'Anfrage aus dem Preisrechner:\n' + anfrageText() + (alt ? '\n\n' + alt : '');
+    }
+  });
+})();
+
+document.querySelectorAll('#bk-size .bk-room').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('#bk-size .bk-room').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel');
+    state.size = parseInt(el.dataset.size);
+    update();
+  });
+});
+document.querySelectorAll('#bk-scope .bk-fenster-opt').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('#bk-scope .bk-fenster-opt').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel');
+    state.scope = parseInt(el.dataset.scope);
+    update();
+  });
+});
+function setzeShades(v) {
+  v = parseInt(v, 10); if (isNaN(v) || v < 0) v = 0; if (v > 12) v = 12;
+  state.shades = v; const i = document.getElementById('bk-shades-n'); if (i && String(i.value) !== String(v)) i.value = v; update();
+}
+document.querySelectorAll('[data-shade-step]').forEach(el => el.addEventListener('click', () => setzeShades(state.shades + parseInt(el.dataset.shadeStep, 10))));
+(function(){ const i = document.getElementById('bk-shades-n'); if (!i) return; i.addEventListener('input', () => { if (i.value !== '') setzeShades(i.value); }); i.addEventListener('change', () => setzeShades(i.value)); })();
+document.querySelectorAll('#bk-extras .bk-extra').forEach(el => {
+  el.addEventListener('click', () => {
+    el.classList.toggle('sel');
+    const c = el.querySelector('.bk-extra-check'); if (c) c.textContent = el.classList.contains('sel') ? '✓' : '';
+    state.rinne = el.classList.contains('sel') ? 1 : 0;
+    update();
+  });
+});
+document.querySelectorAll('#bk-lage .bk-svc').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('#bk-lage .bk-svc').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel');
+    state.umland = parseInt(el.dataset.umland);
+    update();
+  });
+});
+
+updateBreakdown(); updateWA();
+</script>
+<div class="sticky-cta" id="sticky-cta"> <div class="sc-price"><span>Ihr Richtpreis</span><strong id="sc-price">299 €</strong></div> <a class="sc-btn sc-call" href="tel:+4917622844636">Anrufen</a> <a class="sc-btn sc-wa" id="sc-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div> <script>try{if(typeof updateBreakdown==="function")updateBreakdown();if(typeof updateWA==="function")updateWA();if(typeof update==="function")update();if(typeof renderAll==="function")renderAll();}catch(e){}</script>
+<script>(function(){
+  var range=document.getElementById('ba-range'),before=document.getElementById('ba-before'),handle=document.getElementById('ba-handle');
+  if(!range||!before||!handle)return;
+  range.addEventListener('input',function(){
+    before.style.clipPath='inset(0 '+(100-this.value)+'% 0 0)';
+    handle.style.left=this.value+'%';
+  });
+})();</script>
+<script>/* auditfix klick-events 25.10.2026 */document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';var ev=h.indexOf('wa.me')>-1?'whatsapp_klick':(h.indexOf('tel:')===0?'anruf_klick':(h.indexOf('mailto:')===0?'email_klick':null));if(ev){(window.dataLayer=window.dataLayer||[]).push({event:ev,link_seite:location.pathname});}},true);</script>
+</div><script>(function(){
+  var P=window.parent,F=window.frameElement,K=document.querySelector('body>.booking-card');if(!F)return;
+  document.querySelectorAll('[data-kunde]').forEach(function(b){var w=b.closest('.bk-services');if(w&&w.parentNode.parentNode===K.querySelector('.bk-body'))w.parentNode.classList.add('nfc-kunde-aus')});
+  if(location.hash==='#gewerbe'){var g=document.querySelector('[data-kunde="gewerbe"]');if(g)g.click()}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)!=='#')return;
+    e.preventDefault();
+    if(h==='#anfrage'){var m=document.getElementById('cf-msg');P.nfcAnfrage&&P.nfcAnfrage(F,m?m.value:'')}
+    else if(h.length>1)P.location.href='/wintergartenreinigung-berlin/'+h;
+  });
+  function hoch(){F.style.height=Math.ceil(K.getBoundingClientRect().height)+'px'}
+  new ResizeObserver(hoch).observe(K);hoch();
+  F.setAttribute('data-fertig','1');P.nfcRechnerFertig&&P.nfcRechnerFertig(F);
+})();</script></body></html>

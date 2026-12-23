@@ -69,7 +69,7 @@ Zubuchbar je Reinigung: Fenster innen und Rahmen bis 6 Fenster 35 €, Backofen 
 
 ## Fensterreinigung
 
-Innen und außen, inklusive Rahmen, Falze und Fensterbänke. Seit August 2026 mit Reinwasser-Teleskopsystem bis rund 15 Meter Arbeitshöhe, ohne Gerüst und ohne Hubbühne. Im Brandenburger Umland plus 40 € Anfahrtspauschale.
+Innen und außen, inklusive Rahmen, Falze und Fensterbänke innen. Seit August 2026 mit Reinwasser-Teleskopsystem bis rund 15 Meter Arbeitshöhe, ohne Gerüst und ohne Hubbühne. Im Brandenburger Umland plus 40 € Anfahrtspauschale.
 
 | Fensterzahl | Einmalig | Im Halbjahres-Rhythmus je Termin |
 |---|---|---|

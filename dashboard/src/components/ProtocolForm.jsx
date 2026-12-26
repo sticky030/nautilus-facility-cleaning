@@ -20,6 +20,13 @@ export function ObjektWahl({ kunden, objekte, wert, onWahl, id = 'objekt' }) {
   )
 }
 
+// Ueberschrift des Hinweises: ganzer Text, wenn er kurz ist, sonst am Wortende gekuerzt mit vollem Text als Beschreibung
+export function kurzUndLang(text) {
+  const zeile = text.split('\n')[0]
+  const titel = zeile.length <= 90 ? zeile : zeile.slice(0, 80).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + ' …'
+  return { titel, beschreibung: titel === text ? null : text }
+}
+
 export async function benachrichtigen(art, id) {
   try { return (await funktion('benachrichtigung', { art, id })).gesendet ? ' Der Kunde wurde per E-Mail informiert.' : '' }
   catch (e) { return ` E-Mail an den Kunden nicht gesendet: ${e.message}` }
@@ -69,7 +76,7 @@ export default function ProtocolForm({ kunden, objekte, onFertig }) {
       let zusatz = ''
       if (f.maengel.trim() && f.melden) {
         const nr = pruefe(await supabase.rpc('next_beleg', { p_prefix: 'NFS' }))
-        const { error } = await supabase.from('schadensmeldungen').insert({ objekt_id: objekt.id, nummer: nr, titel: f.maengel.trim().split('\n')[0].slice(0, 90), beschreibung: f.maengel.trim(), behoben: false })
+        const { error } = await supabase.from('schadensmeldungen').insert({ objekt_id: objekt.id, nummer: nr, ...kurzUndLang(f.maengel.trim()), behoben: false })
         zusatz = error ? ' Der Hinweis konnte nicht angelegt werden, bitte von Hand melden.' : ` Hinweis ${nr} angelegt.`
       }
       const mail = await benachrichtigen('protokoll', p.id)

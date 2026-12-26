@@ -53,7 +53,7 @@ export default function PropertyDetail({ session, isAdmin }) {
       const { generateSchadenPDF } = await import('../lib/generatePDF')
       blobSpeichern(await generateSchadenPDF({
         objekt: o, kunde: d.kunde?.name, titel: s.titel, nummer: s.nummer, beschreibung: s.beschreibung,
-        datum: s.created_at.slice(0, 10), behoben: s.behoben, fotoUrls: (s.foto_pfade || []).map(p => urls[p]).filter(Boolean),
+        datum: s.created_at.slice(0, 10), behoben: s.behoben, dringend: s.dringend, fotoUrls: (s.foto_pfade || []).map(p => urls[p]).filter(Boolean),
       }), `${s.nummer || 'Hinweis'}.pdf`)
     } catch (e) { alert('PDF konnte nicht erstellt werden: ' + e.message) }
   }

@@ -259,15 +259,15 @@ export async function generateProtocolPDF({
 
   // Fotos
   if (fotoUrls.length > 0) {
-    doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38
+    if (y > 191) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38 }
     y = sectionTitle(doc, `DOKUMENTATIONSFOTOS (${fotoUrls.length})`, y)
     const cols = 2
     const fw = (PW - M * 2 - 6) / cols
-    const fh = 60
+    const fh = 57   // drei Reihen, also sechs Fotos je Seite
     for (let i = 0; i < fotoUrls.length; i++) {
       const col = i % cols
       if (col === 0 && i > 0) y += fh + 16
-      if (y + fh + 16 > 272) {
+      if (y + fh + 9 > 277) {
         doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38
         y = sectionTitle(doc, `DOKUMENTATIONSFOTOS (${fotoUrls.length})`, y)
       }
@@ -280,15 +280,15 @@ export async function generateProtocolPDF({
       doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(...MUTED)
       doc.text(`Foto ${i + 1}  ·  ${fmtDate(datum)}`, fx + 4, y + fh + 7)
     }
-    y += fh + 20
+    y += fh + 19
   }
 
   // Unterschrift Mitarbeiter (nur wenn vorhanden)
   if (signatureDataURL) {
-    if (y > 196) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38 }
+    if (y > 204) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Reinigungsprotokoll', datum, nr); y = 38 }
     y = sectionTitle(doc, 'UNTERSCHRIFT MITARBEITER', y)
     const sw = PW - M * 2
-    const sh = 40
+    const sh = 30
     doc.setFillColor(...WHITE); doc.setDrawColor(...BORDER); doc.setLineWidth(0.3)
     doc.roundedRect(M, y, sw, sh, 2, 2, 'FD')
     try { const uh = sh - 6, uw = uh * 500 / 150; doc.addImage(signatureDataURL, 'PNG', M + 6, y + 3, uw, uh) } catch { /* ohne Bild */ }
@@ -319,7 +319,7 @@ export async function generateProtocolPDF({
 // HINWEIS PDF (Schadensmeldung)
 // ─────────────────────────────────────────────────────────
 export async function generateSchadenPDF({
-  objekt, kunde, titel, beschreibung, datum, nummer = null, behoben = false, fotoUrl = null, fotoUrls = []
+  objekt, kunde, titel, beschreibung, datum, nummer = null, behoben = false, dringend = false, fotoUrl = null, fotoUrls = []
 }) {
   const fotos = (fotoUrls && fotoUrls.length) ? fotoUrls : (fotoUrl ? [fotoUrl] : [])
   const doc = neuesPdf()
@@ -358,16 +358,16 @@ export async function generateSchadenPDF({
   }
 
   if (fotos.length > 0) {
-    if (y > 190) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Hinweismeldung', d, nr); y = 38 }
+    if (y > (fotos.length === 1 ? 160 : 195)) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Hinweismeldung', d, nr); y = 38 }
     y = sectionTitle(doc, `FOTODOKUMENTATION (${fotos.length})`, y)
     const single = fotos.length === 1
     const cols = single ? 1 : 2
     const fw = single ? (PW - M * 2) : (PW - M * 2 - 6) / cols
-    const fh = single ? 95 : 62
+    const fh = single ? 95 : 57
     for (let i = 0; i < fotos.length; i++) {
       const col = i % cols
       if (col === 0 && i > 0) y += fh + 16
-      if (y + fh + 16 > 272) {
+      if (y + fh + 9 > 277) {
         doc.addPage(); bgPage(doc); drawHeader(doc, 'Hinweismeldung', d, nr); y = 38
         y = sectionTitle(doc, `FOTODOKUMENTATION (${fotos.length})`, y)
       }
@@ -380,13 +380,13 @@ export async function generateSchadenPDF({
       doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(...MUTED)
       doc.text(`Foto ${i + 1}  ·  ${fmtDate(d)}`, fx + 4, y + fh + 7)
     }
-    y += fh + 20
+    y += fh + 19
   }
 
-  if (y > 250) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Hinweismeldung', d, nr); y = 38 }
+  if (y > 252) { doc.addPage(); bgPage(doc); drawHeader(doc, 'Hinweismeldung', d, nr); y = 38 }
   y = sectionTitle(doc, 'STATUS', y)
   {
-    const label = behoben ? 'Behoben' : 'Offen, nicht behoben'
+    const label = behoben ? 'Behoben' : dringend ? 'Dringend, noch offen' : 'Offen'
     const col = behoben ? GREEN : RED
     const tint = behoben ? [236, 253, 245] : [254, 242, 242]
     doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5)

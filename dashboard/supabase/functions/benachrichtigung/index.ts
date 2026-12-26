@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     // deno-lint-ignore no-explicit-any
     const e = z as any
     const kunde = e?.objekte?.hausverwaltungen
-    const user = Deno.env.get('SMTP_BENUTZER'), pass = Deno.env.get('SMTP_PASSWORT')
+    const user = Deno.env.get('SMTP_BENUTZER')?.trim(), pass = Deno.env.get('SMTP_PASSWORT')?.trim()
     if (!kunde?.benachrichtigung || !kunde.email || !kunde.user_id || !user || !pass) return antwort({ gesendet: false })
 
     const objekt = e.objekte.name
@@ -48,6 +48,7 @@ Deno.serve(async (req) => {
     return antwort({ gesendet: true })
   } catch (e) {
     console.error('benachrichtigung', e)
-    return antwort({ fehler: 'Der Mailversand hat nicht geklappt.' }, 500)
+    const login = (e as { code?: string })?.code === 'EAUTH'
+    return antwort({ fehler: login ? 'Das Postfach-Passwort in Supabase stimmt nicht.' : 'Der Mailversand hat nicht geklappt.' }, 500)
   }
 })

@@ -6,6 +6,7 @@ import { EinsatzTabelle, PdfKnopf, Fotos } from '../components/Listen'
 import { einsaetze, ladeKunde, naechsterTermin, offeneHinweise } from '../lib/kundendaten'
 import { leistungVon } from '../lib/konstanten'
 import { signiert, blobSpeichern, dateienLoeschen } from '../lib/dateien'
+import { pdfModul } from '../lib/funktionen'
 import { tag, tagLang, wann, heuteISO } from '../lib/zeit'
 import { ArrowLeft, Download, CheckCheck, Trash2 } from 'lucide-react'
 
@@ -50,7 +51,7 @@ export default function PropertyDetail({ session, isAdmin }) {
   }
   async function hinweisPdf(s) {
     try {
-      const { generateSchadenPDF } = await import('../lib/generatePDF')
+      const { generateSchadenPDF } = await pdfModul()
       blobSpeichern(await generateSchadenPDF({
         objekt: o, kunde: d.kunde?.name, titel: s.titel, nummer: s.nummer, beschreibung: s.beschreibung,
         datum: s.created_at.slice(0, 10), behoben: s.behoben, dringend: s.dringend, fotoUrls: (s.foto_pfade || []).map(p => urls[p]).filter(Boolean),

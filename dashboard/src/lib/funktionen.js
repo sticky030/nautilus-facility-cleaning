@@ -15,3 +15,6 @@ export function pruefe({ data, error }) {
   if (error) throw new Error(error.message)
   return data
 }
+
+// PDF-Erzeugung erst bei Bedarf laden. Nach einem Deploy kennt eine alte, noch offene Seite die Datei nicht mehr.
+export const pdfModul = () => import('./generatePDF').catch(() => { throw new Error('Das Portal wurde gerade aktualisiert. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal.') })

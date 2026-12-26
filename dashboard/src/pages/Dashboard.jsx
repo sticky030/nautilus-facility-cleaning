@@ -7,6 +7,7 @@ import { ladeKunde, kundeMerken, uebersichtsZeilen, einsaetze, letztesProtokoll,
 import { gebietVon, leistungVon } from '../lib/konstanten'
 import { wann, uhr, heuteISO, monatLang, tag } from '../lib/zeit'
 import { blobSpeichern } from '../lib/dateien'
+import { pdfModul } from '../lib/funktionen'
 import { AlertTriangle, Download } from 'lucide-react'
 
 export default function Dashboard({ session, isAdmin }) {
@@ -152,7 +153,7 @@ function Berichte({ kunde, objekte }) {
   async function pdf() {
     setLaeuft(true)
     try {
-      const { generateBerichtPDF } = await import('../lib/generatePDF')
+      const { generateBerichtPDF } = await pdfModul()
       blobSpeichern(await generateBerichtPDF({ kunde, monat, zeilen, summe }), `Reinigungsbericht-${monat}.pdf`)
     } catch (e) { alert('Der Bericht konnte nicht erstellt werden: ' + e.message) }
     setLaeuft(false)

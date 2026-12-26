@@ -1,9 +1,9 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import SignaturePad from './SignaturePad'
 import { bereicheVon } from '../lib/konstanten'
 import { bildKlein, hochladen, dateienLoeschen } from '../lib/dateien'
-import { funktion, pruefe } from '../lib/funktionen'
+import { funktion, pruefe, pdfModul } from '../lib/funktionen'
 import { heuteISO } from '../lib/zeit'
 import { Meldung } from './Rahmen'
 
@@ -41,6 +41,7 @@ export default function ProtocolForm({ kunden, objekte, onFertig }) {
   const [m, setM] = useState({})
   const [runde, setRunde] = useState(0)
   const sig = useRef(null)
+  useEffect(() => { pdfModul().catch(() => {}) }, [])   // schon beim Oeffnen laden, damit beim Speichern nichts mehr fehlt
   const objekt = objekte.find(o => o.id === f.objekt)
   const liste = useMemo(() => bereicheVon(objekt), [objekt])
   const set = k => e => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
@@ -56,7 +57,7 @@ export default function ProtocolForm({ kunden, objekte, onFertig }) {
     try {
       const klein = []
       for (const d of fotos) klein.push(await bildKlein(d))
-      const { generateProtocolPDF } = await import('../lib/generatePDF')
+      const { generateProtocolPDF } = await pdfModul()
       const nummer = pruefe(await supabase.rpc('next_beleg', { p_prefix: 'NFD' }))
       const urls = klein.map(b => URL.createObjectURL(b))
       const pdf = await generateProtocolPDF({
